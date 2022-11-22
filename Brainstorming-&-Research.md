@@ -114,8 +114,7 @@ See feedback page for details.
             - need https
             - image tracking documentation
                 - [https://ar-js-org.github.io/AR.js-Docs/image-tracking/](https://ar-js-org.github.io/AR.js-Docs/image-tracking/)
-        - https://www.unitear.com/WebAR
-            - 
+         
         
 - Idea: send AR cards to people
 
