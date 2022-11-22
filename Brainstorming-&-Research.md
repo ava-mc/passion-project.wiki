@@ -92,7 +92,7 @@ See feedback page for details.
             - app: easily use gestures
         - apps can work faster (locally stored data)
     - [https://www.crowdbotics.com/blog/how-to-know-if-you-really-do-or-dont-need-a-mobile-app](https://www.crowdbotics.com/blog/how-to-know-if-you-really-do-or-dont-need-a-mobile-app)
-    - [https://clearbridgemobile.com/mobile-app-vs-mobile-website-which-is-the-better-option/#:~:text=Unlike mobile apps%2C which only,apps available in app stores](https://clearbridgemobile.com/mobile-app-vs-mobile-website-which-is-the-better-option/#:~:text=Unlike%20mobile%20apps%2C%20which%20only,apps%20available%20in%20app%20stores).
+    - [https://clearbridgemobile.com/mobile-app-vs-mobile-website-which-is-the-better-option](https://clearbridgemobile.com/mobile-app-vs-mobile-website-which-is-the-better-option/).
         - 
 
 - react native
@@ -103,7 +103,7 @@ See feedback page for details.
 - AR
     - [https://en.yeeply.com/blog/frameworks-sdks-augmented-reality-app/](https://en.yeeply.com/blog/frameworks-sdks-augmented-reality-app/)
         - marker based AR
-            - [https://digitalpromise.org/initiative/360-story-lab/360-production-guide/investigate/augmented-reality/getting-started-with-ar/types-of-ar/#:~:text=Marker-based AR&text=Maker-based AR works by,device using its camera feed](https://digitalpromise.org/initiative/360-story-lab/360-production-guide/investigate/augmented-reality/getting-started-with-ar/types-of-ar/#:~:text=Marker%2Dbased%20AR&text=Maker%2Dbased%20AR%20works%20by,device%20using%20its%20camera%20feed).
+            - [https://digitalpromise.org/initiative/360-story-lab/360-production-guide/investigate/augmented-reality/getting-started-with-ar/types-of-ar/](https://digitalpromise.org/initiative/360-story-lab/360-production-guide/investigate/augmented-reality/getting-started-with-ar/types-of-ar/).
     - AR on the web
         - [https://ar-js-org.github.io/AR.js-Docs/](https://ar-js-org.github.io/AR.js-Docs/)
             - image tracking
