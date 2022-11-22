@@ -122,7 +122,7 @@ See feedback page for details.
 - other cross platform app frameworks than react native
     - [https://www.aalpha.net/articles/cross-platform-app-developent-frameworks/](https://www.aalpha.net/articles/cross-platform-app-developent-frameworks/)
 
-- [https://www.intelivita.com/blog/augmented-reality-frameworks/#:~:text=Vuforia Engine is one of,UWP (Universal Windows Platform)](https://www.intelivita.com/blog/augmented-reality-frameworks/#:~:text=Vuforia%20Engine%20is%20one%20of,UWP%20(Universal%20Windows%20Platform)).
+- [https://www.intelivita.com/blog/augmented-reality-frameworks/](https://www.intelivita.com/blog/augmented-reality-frameworks/).
 
 
 **_Feedback moment 2_**
@@ -131,7 +131,7 @@ See feedback page for details.
 
 ### Further research
 - web AR vs native AR
-    - [https://rockpaperreality.com/insights/web-ar/why-web-based-ar-outperforms-apps/#:~:text=There are two primary ways,it a more effective choice](https://rockpaperreality.com/insights/web-ar/why-web-based-ar-outperforms-apps/#:~:text=There%20are%20two%20primary%20ways,it%20a%20more%20effective%20choice).
+    - [https://rockpaperreality.com/insights/web-ar/why-web-based-ar-outperforms-apps/](https://rockpaperreality.com/insights/web-ar/why-web-based-ar-outperforms-apps/).
         - Browsers now allow Web AR to use the camera, gyroscope, magnetometer, and accelerometer of devices, giving developers the tools needed to produce creative experiences.
         - key differences
             - app:
