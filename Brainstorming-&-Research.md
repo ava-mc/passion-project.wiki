@@ -92,8 +92,7 @@ See feedback page for details.
             - app: easily use gestures
         - apps can work faster (locally stored data)
     - [https://www.crowdbotics.com/blog/how-to-know-if-you-really-do-or-dont-need-a-mobile-app](https://www.crowdbotics.com/blog/how-to-know-if-you-really-do-or-dont-need-a-mobile-app)
-    - [https://clearbridgemobile.com/mobile-app-vs-mobile-website-which-is-the-better-option](https://clearbridgemobile.com/mobile-app-vs-mobile-website-which-is-the-better-option/).
-        - 
+        - https://clearbridgemobile.com/mobile-app-vs-mobile-website-which-is-the-better-option/
 
 - react native
     - [https://mmcgbl.com/top-react-native-features/](https://mmcgbl.com/top-react-native-features/)
