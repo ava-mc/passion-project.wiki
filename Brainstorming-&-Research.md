@@ -37,9 +37,12 @@
         - game for mums
         - find interesting way to teach maths
 
-## Feedback moment
-
 ## 22/11/22
+
+**_Feedback moment_1**
+See feedback page for details.
+
+### Researching and brainstorming
 - AR game → when scanning area → see the game play
 
 - [https://www.8thwall.com/?gclid=Cj0KCQiA4OybBhCzARIsAIcfn9ne3fRDjHydzZS3blPMjTWBK7rRX3IbZSAVHUfZXBC0_5siulQh6fcaAt__EALw_wcB](https://www.8thwall.com/?gclid=Cj0KCQiA4OybBhCzARIsAIcfn9ne3fRDjHydzZS3blPMjTWBK7rRX3IbZSAVHUfZXBC0_5siulQh6fcaAt__EALw_wcB)
@@ -122,10 +125,11 @@
 - [https://www.intelivita.com/blog/augmented-reality-frameworks/#:~:text=Vuforia Engine is one of,UWP (Universal Windows Platform)](https://www.intelivita.com/blog/augmented-reality-frameworks/#:~:text=Vuforia%20Engine%20is%20one%20of,UWP%20(Universal%20Windows%20Platform)).
 
 
-## Feedback moment 2
+**_Feedback moment 2_**
+See feedback page for details.
 
 
-## 22/11/22 (part 2)
+### Further research
 - web AR vs native AR
     - [https://rockpaperreality.com/insights/web-ar/why-web-based-ar-outperforms-apps/#:~:text=There are two primary ways,it a more effective choice](https://rockpaperreality.com/insights/web-ar/why-web-based-ar-outperforms-apps/#:~:text=There%20are%20two%20primary%20ways,it%20a%20more%20effective%20choice).
         - Browsers now allow Web AR to use the camera, gyroscope, magnetometer, and accelerometer of devices, giving developers the tools needed to produce creative experiences.
