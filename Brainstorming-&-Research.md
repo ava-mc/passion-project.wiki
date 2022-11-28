@@ -149,3 +149,147 @@ See feedback page for details.
             - Due to the constraints on hardware and network resources, WebAR experiences are generally slightly shorter and less detailed than traditional AR app experiences. For most use cases, however, WebAR more than compensates due to its accessibility on all smartphones. For extremely detailed scenes, however, one may prefer to develop a more expensive AR app.
 
 → these 2 articles were written by company that uses WebAR to create AR experiences, so they might be less positive about AR apps
+
+## 28/11/22
+### Brainstorming about the functionalities that I want
+- Scan a card/poster
+    - Need camera access/permissions
+- Create new content for a card or poster
+    - some text
+    - some (3D) figures/animations?
+    - AR
+- Send card to someone
+    - notifications
+- Receive/open card
+    - Saved cards that people sent to them
+
+
+
+### Comparing Progressive Web Apps with Apps
+
+- camera access
+    - PWA
+        - permissions on iOS
+        - 
+- sending card
+    - PWA:
+        - via link/QR code
+    - App: need an account already? need to download the app already
+- notifications
+    - PWA
+        - [https://binarapps.com/push-notifications-in-pwa-everything-you-need-to-know/](https://binarapps.com/push-notifications-in-pwa-everything-you-need-to-know/) (4/2/22)
+            - **Service Worker:**
+                - JS file **that runs separately from the main browser thread**
+                - **Notifications API and Push API**
+                - **Service Workers and HTTPS, as web push notifications can only be implemented on HTTPS enabled domains to prevent potential malicious attacks.**
+                - push notifications on iOS?
+                    - **in practice, no official support for push notifications from Apple**
+                    - work around
+                        - requires **application ID to be registered with the Apple Developer Portal with the approval of the relevant service**
+                        - via Apple Wallet
+                        - not simple or practical
+    - PWA push notifications for iOS
+        - [https://www.izooto.com/blog/ios-safari-push-notifications](https://www.izooto.com/blog/ios-safari-push-notifications)
+            - starting from 2023
+            - no Apple Developer Account needed anymore
+            - current ‘solution’: facebook messenger
+- saving cards
+    - if just a link or QR, what if they lose it?
+- create card
+    - add text
+    - choose from figures (3D)
+    - add pictures from your phone?
+- offline access
+    - 
+    
+- AR
+    - iOS
+        - [https://developer.apple.com/augmented-reality/](https://developer.apple.com/augmented-reality/)
+        
+- PWA vs App
+    - [https://www.teknicks.com/blog/pwa-progressive-web-app-vs-native-apps-which-is-better/](https://www.teknicks.com/blog/pwa-progressive-web-app-vs-native-apps-which-is-better/)
+        - PWA:
+            - pro:
+                - cheaper to develop
+                - only one version (responsive)
+                - update and deploy changes without needing approval
+                - more control over SEO
+                - more secure than normal websites (https)
+                - don’t require installation
+                - can add pwa to homescreen
+                - pwa can be shared with others via url
+                - can be used offline when downloaded to homescreen (via service workers)
+            - con
+                - people trust security of links less
+                - more latency and battery use
+                - some restrictions to accessing your device features (especially iOS)
+        - App
+            - con:
+                - need different version for different devices
+                - needs updates to maintain in each app store (updates need to be approved by app store)
+                - need to submit to different stores
+                - app needs to be easy to notice in app store (imagery, reviews, name, keywords)
+                - a lot of commitment to download an app
+                - uses local phone memory
+                - user needs to update app as well
+            - pro
+                - requirements of app stores increases your reliability
+                - web stores can promote your app
+                - people trust security of apps more, as they need to pass app store requirements
+                - hardware can deliver better experience
+                - faster
+                - more powerful
+                - can leverage platform specific tools/ take advantage of operating system features
+                - offline usage
+                - geofencing → combined with push notifications, can give real time updates
+                - faster loading time (does not depend on browser or internet connection, but on operating system of phone)
+                - credibility
+                - low latency
+                - better at exploiting device features like geofencing, sensor detection, and more.
+                
+
+app: better for complex product that needs increased control of the device, when security is vital, speed and UI, low latency
+
+send it to someone who doesn’t know it
+
+would you trust a random link?
+
+would you download an app just to see this?
+
+### FLOW/FEATURE BRAINSTORM
+- Sing up/ Log in
+    - how long can you keep logged in on a website vs app?
+- Only need to be logged in when you want to save or send a card/poster?
+    - sing in to save/send your creation
+- Create a new card/poster
+    - send it to someone
+- sent folder
+- inbox
+- template print out
+    - choose color, but a little text
+- scanner
+    - when card is recognised → asks which one you want to see
+        - saved cards
+        - received ones
+    - take a snapshot (real picture + AR)
+- favouriting creations
+- push notifications
+    - you received a card
+    - your card is delivered
+- ppsst someone sent you a secret message
+- a message only you two can see
+
+If you send it to someone who doesn’t know the product yet?
+
+→ better via a link?
+
+Look at it offline
+
+- camera access/permissions
+- push notifications
+- save creations
+- send creations to someone else
+- view creations and received cards offline
+- sign up
+- staying logged in
+-
