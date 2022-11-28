@@ -293,3 +293,118 @@ Look at it offline
 - sign up
 - staying logged in
 -
+
+### Further research
+PWA: pros and cons
+
+[https://www.d-tt.nl/en/articles/pwa-progressive-web-apps-pros-cons](https://www.d-tt.nl/en/articles/pwa-progressive-web-apps-pros-cons)
+
+- all devices
+- also via computer
+- push notifications only on android
+- can access camera
+- no installation required
+- can be opened directly via URL
+- can be added to phone home screen
+- user always has the most up to date version
+- uses less storage space
+- partial offline usage
+- SEO
+- cheaper
+
+CONS
+
+- user needs to visit the website itself to be able to save it to home screen (not accessible via app store)
+- fewer functionalities → can’t access contacts, calendar, bluetooth…
+- apple doesn’t support all functionalities yet (e.g. push notifications)
+- lower performance than apps
+
+[https://www.adjust.com/blog/native-app-vs-progressive-web-app/](https://www.adjust.com/blog/native-app-vs-progressive-web-app/)
+
+- PWA
+    - pros
+        - less storage space
+        - loading speed (service workers)
+        - unified user experience for all devices
+        - lower cost
+        - more online visibility
+        - 
+    - cons
+        - need to write native wrapper to put PWA on app store, much harder process + need valid proof that you are legal, registered business
+        - needs own security certification
+        - limited offline capabilities
+        - uses more battery power
+        - 
+- native app
+    - pros
+        - integration:
+            - can interact with other native apps
+            - e.g. connect with Facebook
+        - can integrate payment processing of app store
+        - app store visibility
+        - security
+            - easier to implement robust security features (app has access to necessary device information)
+        - more efficient on battery consumption
+    - cons
+        - more complex development
+        - maintenance
+        - not multi platform
+        - 
+
+Camera access/asking permissions
+
+[https://code-boxx.com/javascript-camera-pwa/](https://code-boxx.com/javascript-camera-pwa/)
+
+- PWA with camera access that works offline
+
+[https://stackoverflow.com/questions/61366147/how-to-store-camera-permission-in-ios-pwa](https://stackoverflow.com/questions/61366147/how-to-store-camera-permission-in-ios-pwa)
+
+- iOS problem with needing to keep reconfirming camera permissions
+
+[https://firt.dev/notes/pwa-ios/](https://firt.dev/notes/pwa-ios/)
+
+[https://docs.mendix.com/refguide/mobile/introduction-to-mobile-technologies/progressive-web-app/](https://docs.mendix.com/refguide/mobile/introduction-to-mobile-technologies/progressive-web-app/)
+
+PWAs have the following limitations on iOS:
+
+- Push notifications are not supported for PWAs on iOS
+- Offline data is not supported for PWAs on iOS
+
+[https://medium.com/arjs/why-web-apps-are-the-future-of-augmented-reality-c503e796a0c5](https://medium.com/arjs/why-web-apps-are-the-future-of-augmented-reality-c503e796a0c5)
+
+- it becomes harder to make people install apps on their phone
+- discoverability for apps is not that good
+- competition for screen time with the big apps
+- people delete apps quickly
+- WebAssembly
+- WebRTC (also iOS?)
+
+[https://scandiweb.com/blog/wp-content/uploads/2020/09/pwa-nativeApps_feature-comparison.pdf](https://scandiweb.com/blog/wp-content/uploads/2020/09/pwa-nativeApps_feature-comparison.pdf)
+
+[https://love2dev.com/pwa/ios/](https://love2dev.com/pwa/ios/)
+
+- iOS does not support push notifications for PWA
+
+[https://web.dev/file-system-access/](https://web.dev/file-system-access/)
+
+[https://developer.mozilla.org/en-US/docs/web/api/window/showopenfilepicker#browser_compatibility](https://developer.mozilla.org/en-US/docs/web/api/window/showopenfilepicker#browser_compatibility)
+
+- access file system via web app → limited browser compatibility
+
+AR
+
+[https://program-ace.com/blog/augmented-reality-sdk/](https://program-ace.com/blog/augmented-reality-sdk/)
+
+Software developer kits (SDK)
+
+- vuforia (unity)
+- wikitude (apps)
+- ARKit → apple
+- ARCore → google (android), compatible with vuforia
+- ARToolkit → open source, free, image tracking
+
+[https://www.g2.com/categories/ar-sdk](https://www.g2.com/categories/ar-sdk)
+
+[https://developer.vuforia.com/](https://developer.vuforia.com/)
+
+[https://matthiashamann.work/en/blog/article/ar-frameworks-in-comparison](https://matthiashamann.work/en/blog/article/ar-frameworks-in-comparison)
