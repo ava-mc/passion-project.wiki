@@ -408,3 +408,177 @@ Software developer kits (SDK)
 [https://developer.vuforia.com/](https://developer.vuforia.com/)
 
 [https://matthiashamann.work/en/blog/article/ar-frameworks-in-comparison](https://matthiashamann.work/en/blog/article/ar-frameworks-in-comparison)
+
+### Making choices
+USER JOURNEY
+
+MYSTERY MAIL
+
+- Receiver
+    - person receives mystery post card via mail
+    - QR code (and general link + unique code as alternative)
+    - goes to site via one of the links
+    - gets welcome message that says some mystery mail is waiting for them
+    - needs to give permission to access camera
+    - instructions on top of camera view to scan the post card
+    - scans post card with camera
+    - mystery message is shown with AR
+    - options
+        - take picture with your phone to save the message
+        - make account to save online for later
+        - send a card back/ create your own card
+        
+- Sender
+    - create a card with text and some 3D figurine choices
+    - can download (and print) card template if they want to try it out
+    - can save concept and edit later on
+    - can save
+    - can send to a friend
+        - enter address
+        - enter your own email address to get confirmation
+        - make account if they want to save their card
+        - can choose physical copy or email digital version (print out or just scan computer screen)
+        - 
+
+Final conclusion:
+
+As the user journey consists for a big part of users receiving a card, who do not know the product, it is less cumbersome to just scan a code or go to a site. 
+
+Maybe in a later stage → use this site as platform to encourage the app (more power for AR and allows for push notifications on iOS) 
+
+Only limitations for PWA are notifications, repeated camera permissions (iOS) and staying logged in (but log in is not required for MVP)
+
+→ can opt to just send email to themselves w 
+
+PWA: React vs Vue vs Angular
+
+[https://www.simicart.com/blog/pwa-frameworks/](https://www.simicart.com/blog/pwa-frameworks/)
+
+[https://bsscommerce.com/blog/best-pwa-framework-angular-vue-react/](https://bsscommerce.com/blog/best-pwa-framework-angular-vue-react/)
+
+PWA with React
+
+[https://create-react-app.dev/docs/making-a-progressive-web-app/](https://create-react-app.dev/docs/making-a-progressive-web-app/)
+
+[https://blog.logrocket.com/building-pwa-react/](https://blog.logrocket.com/building-pwa-react/)
+
+Service Workers
+
+[https://web.dev/learn/pwa/service-workers/](https://web.dev/learn/pwa/service-workers/)
+
+- can access cached data
+- 
+
+PWA with 8th wall → only for paying user
+
+[https://www.8thwall.com/docs/web/#progressive-web-apps](https://www.8thwall.com/docs/web/#progressive-web-apps)
+
+[https://www.iflexion.com/blog/progressive-web-app-framework](https://www.iflexion.com/blog/progressive-web-app-framework)
+
+[https://www.iflexion.com/blog/progressive-web-app-framework](https://www.iflexion.com/blog/progressive-web-app-framework)
+
+[https://ionicframework.com/docs/react/pwa](https://ionicframework.com/docs/react/pwa)
+
+AR for the web
+
+- [https://www.whatiswebar.com/](https://www.whatiswebar.com/)
+    - WebAR
+- [https://sumit-kr-sharma.medium.com/image-tracking-based-web-ar-web-ar-b8c935f6d1f7](https://sumit-kr-sharma.medium.com/image-tracking-based-web-ar-web-ar-b8c935f6d1f7)
+- React and Aframe
+    - [https://www.8thwall.com/8thwall/react-aframe](https://www.8thwall.com/8thwall/react-aframe)
+- [https://www.8thwall.com/webar](https://www.8thwall.com/webar)
+    - 
+- [https://npmtrends.com/aframe-react-vs-ar.js-vs-react-360](https://npmtrends.com/aframe-react-vs-ar.js-vs-react-360)
+
+![Untitled](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/1509b0eb-73a5-4919-907a-d948a2937fe5/Untitled.png)
+
+[https://lightit.io/blog/immersive-ar-web-application/](https://lightit.io/blog/immersive-ar-web-application/)
+
+AR.js with three js 
+
+[https://github.com/pmndrs/react-xr](https://github.com/pmndrs/react-xr)
+
+examples react with web AR
+
+- [https://codesandbox.io/examples/package/react-web-ar](https://codesandbox.io/examples/package/react-web-ar)
+
+AR.js
+
+[https://3sidedcube.com/en-us/ar-js-a-guide-to-developing-an-augmented-reality-web-app/#:~:text=it used for%3F-,AR.,13%2C000 stars on the AR](https://3sidedcube.com/en-us/ar-js-a-guide-to-developing-an-augmented-reality-web-app/#:~:text=it%20used%20for%3F-,AR.,13%2C000%20stars%20on%20the%20AR).
+
+![Untitled](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/73ab0bf3-c933-4274-9b2d-527fdf6e195d/Untitled.png)
+
+[https://ar-js-org.github.io/AR.js-Docs/image-tracking/](https://ar-js-org.github.io/AR.js-Docs/image-tracking/)
+
+→ allows for image tracking for free!!
+
+[https://rokkincat.com/blog/2019-05-28-browser-based-ar/](https://rokkincat.com/blog/2019-05-28-browser-based-ar/)
+
+AR =  marker-based (what we need for image tracking)
+
+- based on THREE.js, Aframe.js, and JSARToolKit5,
+- a bit outdated (deprecated JS syntax)
+
+AR js for react
+
+[https://github.com/artcom/react-three-arjs](https://github.com/artcom/react-three-arjs)
+
+[https://docs.zap.works/universal-ar/react-threejs/](https://docs.zap.works/universal-ar/react-threejs/)
+
+Vue and AR js
+
+[https://medium.com/tuitech/elevate-your-web-app-with-augmented-reality-422486ced2d4](https://medium.com/tuitech/elevate-your-web-app-with-augmented-reality-422486ced2d4)
+
+Vue XR
+
+[https://www.vuexr.com/about](https://www.vuexr.com/about)
+
+best web ar frameworks
+
+[https://www.banuba.com/blog/best-web-ar-platforms-and-tools](https://www.banuba.com/blog/best-web-ar-platforms-and-tools)
+
+zappar
+
+[https://zap.works/universal-ar/javascript/](https://zap.works/universal-ar/javascript/)
+
+- only for chrome and safari
+
+[https://createwebxr.com/webAR.html](https://createwebxr.com/webAR.html)
+
+three ar js
+
+[https://github.com/google-ar/three.ar.js](https://github.com/google-ar/three.ar.js)
+
+webXR
+
+[https://github.com/pmndrs/react-xr](https://github.com/pmndrs/react-xr)
+
+[https://www.npmjs.com/package/@react-three/xr](https://www.npmjs.com/package/@react-three/xr)
+
+react wrapper for AR js
+
+[https://github.com/artcom/react-three-arjs](https://github.com/artcom/react-three-arjs)
+
+[https://www.youtube.com/watch?v=Ew2YDRDGdiY](https://www.youtube.com/watch?v=Ew2YDRDGdiY)
+
+8th wall → price?
+
+zapworks, 8th wall → all not free
+
+does vuforia have web base AR option?
+
+[https://www.youtube.com/watch?v=8-upfseuBL4](https://www.youtube.com/watch?v=8-upfseuBL4)
+
+via zappar → not free
+
+A-frame vs AR js
+
+[https://sites.google.com/view/brown-vr-sw-review-2018/related-technology/webar-comparison-ar-js-vs-a-frame-ar](https://sites.google.com/view/brown-vr-sw-review-2018/related-technology/webar-comparison-ar-js-vs-a-frame-ar)
+
+AR.js : marker based
+
+both: webGL
+
+EasyAR
+
+[https://www.easyar.com/webar.html](https://www.easyar.com/webar.html)
