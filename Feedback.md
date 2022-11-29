@@ -20,3 +20,24 @@
     - vb 8th wall vs vuforia
     - look how far you get in different frameworks
 - be critical about articles (e.g. date)
+
+## 29/11/22
+
+- onderzoek naar AR
+- nog niet te veel aflijnen
+- nog wat onderzoek
+- hou dat open
+- vergelijking maken
+- kennis deling
+- mogelijkheden AR op web of native
+- animatie of niet in AR?
+- vergelijkende studie van AR technieken op het web
+- breed benaderen
+    - native vs PWA
+    - AR libraries vb web AR vs native,
+    - binnen AR
+    - marker based image tracking
+    - animatie of niet?
+    - feature vergelijking van technologieën
+    - onderzoeksvraag → deliverables
+    - kleine demo’s met bepaalde features
