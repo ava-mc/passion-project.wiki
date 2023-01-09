@@ -1,7 +1,7 @@
 # Feedback
-
-## 22/11/22
-### PART 1
+## Preliminary concept feedback during expert classes
+### 22/11/22
+#### PART 1
 - 8th wall (niantic → pokemon go): webAR framework
 - doesn't need to be an app -> why use react native instead of just web?
 - specify a bit more
@@ -10,7 +10,7 @@
 - make right choices
 - what does react native add as extra?
 
-### PART 2
+#### PART 2
 - website local storage?
 - still not convinced why native is better
 - why should the user have to install the app
@@ -21,7 +21,7 @@
     - look how far you get in different frameworks
 - be critical about articles (e.g. date)
 
-## 29/11/22
+### 29/11/22
 
 - onderzoek naar AR
 - nog niet te veel aflijnen
