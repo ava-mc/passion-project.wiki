@@ -41,3 +41,20 @@
     - feature vergelijking van technologieën
     - onderzoeksvraag → deliverables
     - kleine demo’s met bepaalde features
+
+## FIRST COACH MEETING - 9/1/23
+
+- It might be useful to first make a list of which features or properties you want to compare in this project. That way you have a clear view of where you want to go with this project.
+    - You can look for inspiration in other comparative studies.
+    - Vb [dev.to](http://dev.to/), medium
+- React or vanilla JS can be okay for what you want to do. Start with frameworks you are familiar with first.
+- Will there be any backend? Maybe just work with querystring, so that you can have some customisation in your link, without needing a real backend (vb name, message…)
+- Not everything you want to compare, needs to be in your end product (vb notifications…)
+- You could look into:
+    - how long it took you to set up
+    - how is the documentation
+    - how big/helpful is the community
+    - (actual features can easily be compared via documenation)
+- You can turn Notion into a blog ([feather.so](http://feather.so/), simple.ink)
+- It seems like a good idea to keep a daily blog (even just for yourself) and maybe make weekly summaries of what you learned and your findings. The final result will probably be a fully written article, you could post this on medium or [dev.to](http://dev.to/).
+- Next meeting: Friday 15h30
