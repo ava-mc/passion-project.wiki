@@ -434,7 +434,7 @@ I started exploring React Native (via Expo) yesterday, so I will start by contin
     - open on web
     - open on iOS simulator (XCode)
     
-    ![Untitled](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/bb320938-400d-48cc-aec0-695f95b24f20/Untitled.png)
+    ![image](https://user-images.githubusercontent.com/91590248/211615562-84a0cb34-6755-4d81-97a9-c3d1c4e73d06.png)
     
 
 BABYLON JS
