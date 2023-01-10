@@ -117,3 +117,328 @@ LOOKING INTO SOFTWARE COMPARISON ARTICLES
 - Idea:
     - I will probably have different comparison classes. → web vs native AR, comparisons within web AR, comparisons within native AR, general (pricing, documentation, level of difficulty …)
     - Need to take into account my own background: I start with knowledge of React, no knowledge of native, ….
+
+
+## Day 2 - 10/1/23
+
+### EXPLORING SOFTWARE COMPARISON ARTICLES
+
+[https://dev.to/software-comparisons](https://dev.to/software-comparisons)
+
+- First impression: comparing 2 things at a time
+- Idea:
+    - I will probably have different comparison classes. → web vs native AR, comparisons within web AR, comparisons within native AR, general (pricing, documentation, level of difficulty …)
+    - Need to take into account my own background: I start with knowledge of React, no knowledge of native, ….
+    
+
+Examples:
+
+1. [**web3.js vs ethers.js: a Comparison of Web3 Libraries**](https://dev.to/lparvinsmith/web3js-vs-ethersjs-a-comparison-of-web3-libraries-2ap5)
+    
+    This article compares 2 JS libraries with similar functionalities.
+    
+    - Quantitive comparison:
+        - release date, github stats (stars, contibrutors), bundle size
+    - API differences (methods, separation of roles)
+    - comparing actual functions that should deliver the same result (amount of code?) (side-by-side examples)
+    - support with other (open source) libraries/frameworks
+        - idea: maybe look how easily integrated in React? React wrappers?
+        
+2. [**Python GUI, PyQt vs TKinter**](https://dev.to/amigosmaker/python-gui-pyqt-vs-tkinter-5hdd)
+    
+    Article about comparing Python GUIs.
+    
+    - Advantages vs differences
+        - Learning resources
+        - code flexibility
+        - Ease to learn vs ease to master (learning curve)
+        - dependencies
+3. [**React vs Vue vs Angular vs Svelte**](https://dev.to/hb/react-vs-vue-vs-angular-vs-svelte-1fdm))
+    
+    Article comparing JS frontend frameworks.
+    
+    - popularity
+        - google trends, NPM trends, and the Stackoverflow 2020 survey results
+        - =/= larger community!
+    - community/resources
+        - spectrum chat
+        - gitter chat
+        - discord
+        - stackoverflow
+        - tutorials (paid/free), recentness of the tutorials
+    - performance (how do you perform these tests?)
+        - speed test
+            - use a set task and compare the speed to execute
+            - table with actions + speed
+            - slowdown geometric mean?
+        - startup test
+        - memory test
+        - 
+    - learning curve
+        - The way the author handled this factor seemed a bit subjective to me. The author kept estimating ‘probably a day to learn’, without any real ‘evidence’.
+    - real-world examples
+        - companies that use the framework
+    - open-source?
+    - release date
+    - who it’s developed by
+    
+4. [**JSX.Element vs ReactElement vs ReactNode**](https://dev.to/fromaline/jsxelement-vs-reactelement-vs-reactnode-2mh2))
+    
+    
+
+Ideas for comparison classes:
+
+GENERAL
+
+- How recently/frequently updated?
+- Github stats (how big is the community?)
+- Bundle size of packages
+- Side-by-side comparison of similar functions/features
+    - ease of implementation
+    - clarity of code
+    - length of code
+    - syntax?
+- Support/integration in other frameworks (mostly react/vanilla js?)
+- Keeping track of advantages/disadvantages I encounter.
+- Differences between the frameworks (without making a judgement about them already, just factual statements of differences)
+- Availability/clarity of Learning resources/documentation
+- Learning curve: Ease/Difficulty to learn
+    - Learning dependencies
+- Real world examples
+- github
+- open-source?
+- popularity
+    - google trends, NPM trends, and the Stackoverflow 2020 survey results
+    - =/= larger community!
+- community/resources
+    - spectrum chat
+    - gitter chat
+    - discord
+    - stackoverflow
+    - tutorials (paid/free), recentness of the tutorials
+- performance
+    - speed
+    - startup
+    - memory
+- Debugging?
+- 
+
+(my own thoughts:)
+
+- Price
+- Device range
+- Time I spent on learning it?
+- Pre-required knowledge → can it be implemented in any/many frameworks?
+- personal opinion of preference?
+
+SPECIFIC FOR AR
+
+- Accuracy of image tracking
+- Limitations/conditions for tracking image look
+- Device range
+- How far can you go?
+- Possibilities/qualities of animations?
+- Internet speed dependency
+- Possibility/memory usage of local storage/offline use
+- what happens in darker rooms?
+- link to camera quality?
+
+CHARACTERISTICS
+
+- name
+- summary of goal/purpose
+- price
+- use cases?
+- community size
+- amount of libraries/tools on top of this framework
+- 
+
+Note:
+
+- Mention (my own) prerequisites/previous knowledge to have clear view for learning curve/ difficulty to implement in known frameworks…
+- Sometimes it comes down to opinion, you could compare 2 things and note differences, without a ‘clear’ objective view of what is ‘better’.
+
+### EXPLORING AR
+
+1. [**XR, AR, VR, MR – what’s the difference?**](https://www.hyve.net/en/blog/all-about-virtual-reality/#:~:text=XR%20offers%20an%20experience%20for,overlaid%20on%20the%20real%20world)
+    - XR
+        - = extended reality, refers to all **combined real and virtual environments** and man-machine interactions
+        - umbrella term for AR, VR, …
+            - AR = augmented reality
+                - virtual information and **objects are overlaid on the real world**
+                - “This experience enriches the real world with digital details such as images, text and animations, which are accessed through AR glasses or via screens, tablets and smartphones. **Users are not isolated from the real world**, but can interact and see what is happening in front of them.”
+                - example: pokémon go, face filters (snapchat, instagram)
+            - VR = Virtual reality
+            - MR = Mixed reality
+        - Examples:
+            - Ikea AR functionality
+            - Rolex AR app
+            
+            → both are representative forms of XR
+            
+2. [**What is augmented reality (AR)?**](https://www.techtarget.com/whatis/definition/augmented-reality-AR)
+    - integration of digital information with the user's environment in real time
+    - information overlaid on top of real-world environment
+    - via smartphone or glasses
+    - term coined by Thomas Caudell in 1990
+    - Requires hardware components:
+        - processor
+        - sensors:
+            - camera, GPS (for user location), accelerometers, solid-state compasses (device orientation)
+        - display
+        - input device
+    - Can need a lot of processing power depending on computationally intensive program (data processing can be offloaded to different machine)
+    - tie data to augmented reality markers in the real world
+    - “When a computing device's AR app or browser plugin receives digital information from a known marker, it begins to execute the marker's code and layer the correct image or images.”
+    - AR vs VR
+        - “The biggest difference between AR and VR is that augmented reality uses the existing real-world environment and puts virtual information on top of it, whereas VR completely immerses users in a virtually rendered environment. While VR puts the user in a new, simulated environment, AR places the user in a sort of mixed reality.”
+    - Examples:
+        - Retail apps: to show items in user’s environment
+            - Target app
+        - Tools and Measurement apps: use AR to measure different 3D points in the user's environment
+            - Apple Measure app
+        - Entertainment and games
+            - Snapchat face filters
+            - Pokémon go
+        - Military
+        - Architecture
+        - Navigation
+        - Archaeology
+        - logistics training
+            - Google glasses (glasses device for AR)
+    - ARKit: Apple’s open source mobile AR development tool set
+        - Improved Depth API
+        - vb Target, Ikea
+    - ARCore: Android equivalent
+        - uses geospatial API with data from Google Earth 3D models, Street View image data from Google Maps
+        - improved Depth API
+3. [**What is augmented reality or AR?**](https://dynamics.microsoft.com/en-us/mixed-reality/guides/what-is-augmented-reality-ar/))
+    - AR = enhanced, interactive version of a real-world environment achieved through digital visual elements, sounds, and other sensory stimuli via holographic technology
+    - 3 features:
+        - combination of digital and physical worlds
+        - real-time interactions
+        - accurate 3D identification of virtual and real objects
+    - Types of virtual realities
+        - AR = Augmented reality
+            - overlay real-world views with digital elements
+            - limited interaction
+        - VR = Virtual reality
+            - immersive experiences, isolating user from real world
+            - via headset device
+        - MR = Mixed reality
+            - combining AR and VR elements
+            - digital objects can interact with the real world
+        - XR = Extended reality
+            - covers all types of technologies that enhance our senses
+            - includes AR, VR, MR
+    - Types of AR:
+        
+        Determines how you can display images and information.
+        
+        - marker-based
+            - uses image recognition to identify objects already programmes in your AR device or application
+            - Placing objects in view as points of reference helps AR device determine position and orientation of the camera.
+                - This is done by switching camera to greyscale and detecting a marker. This marker is then compared with all the other markers in its information bank. Once device finds a match, it uses that data to mathematically determine the pose and then can place the AR image in the right spot.
+        - markerless
+            - more complex
+            - no point on which your device will focus
+            - So, device must recognize items as they appear in view.
+            - Via recognition algorithm, device looks for colors, patterns, features to determine object and will orient itself via time, accelerometer, GPS and compass information. Then use camera to overlay an image within real-world surroundings.
+    - How does AR work?
+        - AI : most AR solutions need AI to work
+        - AR software: tools and apps used to access AR.
+        - Processing: usually using devices internal operating system
+        - Lenses: need lens or image platform to view content or images
+        - Sensors: AR system needs data about environment to align real and digital world. Camera captures info and sends it through software for processing.
+
+### CONSIDERING AR FRAMEWORKS
+
+From my research before the winter break, I already had some AR frameworks I wanted to look into.
+
+NATIVE:
+
+- ViroReact → for React native (based on ARKit and ARCore)
+- ARKit (iOS)
+- ARCore (Android)
+- Vuforia (Unity) (iOS + Android)
+
+WEB
+
+- A-frame
+- 8th Wall
+- AR.js
+- Zappar
+
+But, I also asked some people at In The Pocket, where I plan to do my internship next semester, for some recommendations of AR related frameworks that are used by them.
+
+I got the following recommendations:
+
+- Babylon.js (for web based solutions)
+- WebXR (https://github.com/immersive-web/webxr)
+- Vulkan
+- Unity + C#
+- 8th wall (web), with a warning for pricing for commercial use
+- AR.js (open source) (web)
+- Blippar (web)
+- Zappar (web)
+- Onirix (web)
+- AR Foundation (native: iOS + android via Unity)
+- ARKit (native iOS)
+- ARCore (native Android)
+
+FINAL SELECTION
+
+#### Web
+
+- 8th wall
+- AR js
+- Babylon.js + WebXR
+- (Zappar)
+
+#### Native
+
+- ARCore (react native)
+- ARKit (swift + react native)
+- unity
+
+DEMO GOAL
+
+Receiver:
+
+- scan QR code (with info of message content)
+- Use physical card as image marker to show message
+- Maybe have animated figure?
+
+Sender:
+
+- Create secret message
+    - Add text/name
+    - add image (maybe animated)
+    - maybe choose from different possible marker images??
+- Create QR code to send to someone
+
+#### Some preliminary learning
+
+REACT NATIVE
+
+Since I will be looking into some native AR frameworks as well, (and leading up to my internship), I wanted to start learning React Native. I felt like this would be a good starting point to get into my first native coding project, since I have some experience with React already. 
+
+I started exploring React Native (via Expo) yesterday, so I will start by continuing this first tutorial.
+
+[https://docs.expo.dev/tutorial/introduction/](https://docs.expo.dev/tutorial/create-your-first-app/)
+
+- add the right assets
+- Installing dependencies (npx expo install react-dom react-native-web @expo/webpack-config)
+- to run development mode: npx expo start
+    - open app on phone via expo go app (scan QR code)
+    - open on web
+    - open on iOS simulator (XCode)
+    
+    ![Untitled](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/bb320938-400d-48cc-aec0-695f95b24f20/Untitled.png)
+    
+
+BABYLON JS
+
+(SWIFT)
+
+(UNITY)
