@@ -443,3 +443,110 @@ BABYLON JS
 (SWIFT)
 
 (UNITY)
+
+
+## Day 3 - 11/1/23
+
+#### Some preliminary learning
+
+REACT NATIVE
+
+[https://docs.expo.dev/tutorial/build-a-screen/](https://docs.expo.dev/tutorial/build-a-screen/)
+
+- Built in components
+    
+    [[Core Components](https://reactnative.dev/docs/components-and-apis)](https://reactnative.dev/docs/components-and-apis)
+    
+    [https://reactnative.dev/docs/libraries#finding-libraries](https://reactnative.dev/docs/libraries#finding-libraries)
+    
+
+problem while working: create-expo-app creates a git repo in a new folder. But, since I already had a git repo to keep track of all my code for my passion project, I needed to add this subfolder as a submodule to my git repo.
+
+- styling: in JS
+    - via style prop (camelCasing)
+    - [[Styling in React Native](https://reactnative.dev/docs/style)](https://reactnative.dev/docs/style)
+    
+    ![Untitled](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/e46dbb13-5618-41ce-8fd5-0521dd30e39f/Untitled.png)
+    
+- add an image: use ‘require’ to add static image from assets
+    
+    ![Untitled](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/6a17a7a0-3cd1-4592-a630-045d0bb615bc/Untitled.png)
+    
+- divide components into files
+    - components folder
+- Pressable component
+    - touch event on phone
+- different styling for different usage of same component
+    - theme prop
+    - icons from expo: @expo/vector-icons
+    - use in-line styling → last defined styles are used
+
+Adding functionalities
+
+- pick picture from device
+    - Expo SDK library expo-image-picker
+- use the picked image
+    - uri (Uniform Resource Identifier) of the image
+    - use a state variable
+    
+
+Creating a modal
+
+- presents content above the rest of your app
+- transparent instead of transparent=’true’!!
+
+Adding gestures
+
+- react native gesture handler library
+    - [https://docs.swmansion.com/react-native-gesture-handler/docs/](https://docs.swmansion.com/react-native-gesture-handler/docs/)
+
+Take Screenshots
+
+- react-native-view-shot and expo-media-library libraries
+- user permissions
+    - usePermissions hook → might be important for me with camera access!
+        - permission status
+        - requestPermission method
+        - on first load: permission is null → trigger requestPermission if it is null
+- `import { captureRef } from 'react-native-view-shot';`
+    - takes screenshot of a View and returns uri of picture
+    - put reference on the view you want to capture
+    - returns promise with uri
+
+Handle platform differences
+
+- browser can’t take screenshot via react-native-view-shot library
+- make exceptions to get same functionality on all platforms
+- for web: dom-to-image library
+- Platform module of React Native gives acces to info about platform on which app is running
+    - use Platform.OS to check
+- Problem: i needed to install some packages to use web option:
+    - npx expo install react-native-web@~0.18.9 react-dom@18.1.0 @expo/webpack-config@^0.17.2
+- Problem: seems like there are some problems with Modal on web
+    
+    
+
+status bar, splash screen, app icon
+
+- status bar
+    - expo-status-bar library
+    - <StatusBar> component
+    - change style of StatusBar component (light)
+- splash screen
+    - loading screen
+    - app.json file with path defined in splash.image property
+    - white bar on android → set background color for splash screen
+        - change this in app.json file
+        
+        ![Untitled](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/6b921b1c-4f40-460a-832a-0807ced388ef/Untitled.png)
+        
+    - prevent splash screen from disappearing very quickly → manually set this via expo-splash screen library (only use this for testing!)
+        - import * as SplashScreen from 'expo-splash-screen';
+        
+        SplashScreen.preventAutoHideAsync();
+        setTimeout(SplashScreen.hideAsync, 5000);
+- App icon
+    - same as splash image → path to icon.png in app.json (icon property)
+    
+
+Extra documentation: [https://docs.expo.dev/tutorial/follow-up/](https://docs.expo.dev/tutorial/follow-up/)
