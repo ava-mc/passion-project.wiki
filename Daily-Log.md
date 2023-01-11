@@ -466,11 +466,11 @@ problem while working: create-expo-app creates a git repo in a new folder. But, 
     - via style prop (camelCasing)
     - [[Styling in React Native](https://reactnative.dev/docs/style)](https://reactnative.dev/docs/style)
     
-    ![Untitled](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/e46dbb13-5618-41ce-8fd5-0521dd30e39f/Untitled.png)
-    
+    ![image](https://user-images.githubusercontent.com/91590248/211884051-13938887-4b43-42c3-a653-21b80cc704c7.png)
+
 - add an image: use ‘require’ to add static image from assets
     
-    ![Untitled](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/6a17a7a0-3cd1-4592-a630-045d0bb615bc/Untitled.png)
+    ![image](https://user-images.githubusercontent.com/91590248/211884121-ab6744cb-86db-4f2c-bd79-a515540a4616.png)
     
 - divide components into files
     - components folder
@@ -538,7 +538,7 @@ status bar, splash screen, app icon
     - white bar on android → set background color for splash screen
         - change this in app.json file
         
-        ![Untitled](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/6b921b1c-4f40-460a-832a-0807ced388ef/Untitled.png)
+        ![image](https://user-images.githubusercontent.com/91590248/211884226-38a16440-29bc-4474-935c-07cb4ee22016.png)
         
     - prevent splash screen from disappearing very quickly → manually set this via expo-splash screen library (only use this for testing!)
         - import * as SplashScreen from 'expo-splash-screen';
