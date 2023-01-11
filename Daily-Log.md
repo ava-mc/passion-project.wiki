@@ -242,6 +242,7 @@ SPECIFIC FOR AR
 - Possibility/memory usage of local storage/offline use
 - what happens in darker rooms?
 - link to camera quality?
+- Permissions camera access
 
 CHARACTERISTICS
 
