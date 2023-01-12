@@ -230,6 +230,7 @@ GENERAL
 - Time I spent on learning it?
 - Pre-required knowledge → can it be implemented in any/many frameworks?
 - personal opinion of preference?
+- download necessities?
 
 SPECIFIC FOR AR
 
@@ -550,3 +551,31 @@ status bar, splash screen, app icon
     
 
 Extra documentation: [https://docs.expo.dev/tutorial/follow-up/](https://docs.expo.dev/tutorial/follow-up/)
+
+## Day 4 - 12/1/23
+
+Plan for today: set up the ‘skeleton’ for my basic demo in React Native.
+
+### Reminder of functionalities:
+
+There are 2 parts of the app:
+
+- Sender
+    - Choose tracking image
+    - Create visuals on top of tracking image
+        - name
+        - message
+        - (animated) figures
+    - test out the design (think about session storage, how to not loose what they are working on, when page is refreshed or something)
+    - Create a QR code with the used data to send to someone
+- Receiver
+    - scan QR code with data
+    - use camera
+
+Random thought: since a web option is available with React Native, it might also work to look at the web AR in react native for the web app version?
+
+[https://necolas.github.io/react-native-web/](https://necolas.github.io/react-native-web/)
+
+### Wireframes
+
+I wanted to start making up the basic version (without the AR logic yet) of my demo app. So, to do this a bit more organised, I started with making some basic wireframes.
