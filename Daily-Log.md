@@ -580,4 +580,4 @@ Random thought: since a web option is available with React Native, it might also
 
 I wanted to start making up the basic version (without the AR logic yet) of my demo app. So, to do this a bit more organised, I started with making some basic wireframes.
 
-![image](https://user-images.githubusercontent.com/91590248/212043392-e1eb317e-d4dc-4fba-b0dd-dbd3a4c698b4.png)
+<img width="936" alt="image" src="https://user-images.githubusercontent.com/91590248/212043832-80a51c77-bfe4-4c26-b09f-515568e6156e.png">
