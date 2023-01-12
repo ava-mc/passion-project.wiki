@@ -579,3 +579,5 @@ Random thought: since a web option is available with React Native, it might also
 ### Wireframes
 
 I wanted to start making up the basic version (without the AR logic yet) of my demo app. So, to do this a bit more organised, I started with making some basic wireframes.
+
+![image](https://user-images.githubusercontent.com/91590248/212043392-e1eb317e-d4dc-4fba-b0dd-dbd3a4c698b4.png)
