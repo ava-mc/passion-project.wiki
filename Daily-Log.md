@@ -581,3 +581,40 @@ Random thought: since a web option is available with React Native, it might also
 I wanted to start making up the basic version (without the AR logic yet) of my demo app. So, to do this a bit more organised, I started with making some basic wireframes.
 
 <img width="936" alt="image" src="https://user-images.githubusercontent.com/91590248/212043832-80a51c77-bfe4-4c26-b09f-515568e6156e.png">
+
+### Trying to make the basic demo app in React Native
+
+- background image?
+    - [https://reactnative.dev/docs/imagebackground](https://reactnative.dev/docs/imagebackground)
+- Navigation between screens
+    - [https://reactnative.dev/docs/navigation](https://reactnative.dev/docs/navigation)
+    - via library
+        - npm install @react-navigation/native @react-navigation/native-stack
+    - [https://reactnavigation.org/docs/getting-started/](https://reactnavigation.org/docs/getting-started/)
+        - install dependencies:
+            - npx expo install react-native-screens react-native-safe-area-context
+        - wrap in navigator container
+            - don’t nest navigator containers, just use 1 at the root of your app
+        - React native doesn’t have built in global history stack (↔ web urls)
+        - native stack provides gestures from iOS and Android (↔ web)
+        - Install native stack navigator library
+            - npm install @react-navigation/native-stack
+            - depends on react-native-screens
+        - createNativeStackNavigator
+            - returns object with 2 properties (which are components)
+                - Screen
+                - Navigator
+                    - Navigator contains Screen elements as its children, to define configuration for routes
+        - NavigationContainer
+            - component that manages navigation tree
+            - contains navigation state
+            - render at root of app (App.js)
+                - must wrap all navigators structure
+        - Use parameters when going to a route
+            - Can this be a good option to give the info through the steps?
+- Horizontal scroll
+    - [https://rossbulat.medium.com/react-native-carousels-with-horizontal-scroll-views-60b0587a670c](https://rossbulat.medium.com/react-native-carousels-with-horizontal-scroll-views-60b0587a670c)
+        - ScrollView
+            - horizontal=true
+
+I'm struggling a bit to work quicker with React Native. Right now it's going very slowly.
