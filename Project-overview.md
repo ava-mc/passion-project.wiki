@@ -30,7 +30,7 @@ On the other side a person has received a postcard with a tracking image on the 
 #### Getting a feel of other comparative studies
 In the first week of working on this project I started by looking at other articles that compared different tech with each other. I did this to get a better idea and direction of which properties I want to look at while comparing the AR frameworks. This is a summary of some of the most important elements I want to keep in mind when comparing the frameworks:
 
-**GENERAL**
+##### **GENERAL**
 
 - Availability/Quality of resources and Documentation
 - Learning curve and prerequisites
@@ -45,14 +45,14 @@ In the first week of working on this project I started by looking at other artic
   - length of code
   - syntax?
 
-**AR SPECIFIC**
+##### **AR SPECIFIC**
 - Accuracy of image tracking
 - Limitations/conditions for tracking image design
 - Dependencies on internet speed
 - Dependencies on camera quality (darker room, worse camera)
 - Possibilities/quality of animated visuals.
 
-**WEB vs NATIVE**
+##### **WEB vs NATIVE**
 Since I want to compare AR frameworks in both web and native context, I will look into the limitations and benefits of both.
 
 #### Some AR background
