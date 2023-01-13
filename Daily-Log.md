@@ -618,3 +618,47 @@ I wanted to start making up the basic version (without the AR logic yet) of my d
             - horizontal=true
 
 I'm struggling a bit to work quicker with React Native. Right now it's going very slowly.
+
+
+## Day 5 - 13/1/23
+
+### Coach meeting
+
+- Make a blog with short weekly overviews and clear description of the goal. (Will check if github wiki is okay).
+- Don’t try to do too much, 1 framework for native and 1 for web will probably be enough work already
+- Focus on the final article and research aspect.
+- Github Student Developer Pack for free heroku credits
+- 
+
+### Setting up weekly blogpost + project overview
+
+### Working on React Native demo app
+
+- Image selection for tracking image
+- text input for message
+- tracking the message and image via  params that are passed through the navigation
+- creating a QR code
+    - [https://aboutreact.com/generation-of-qr-code-in-react-native](https://aboutreact.com/generation-of-qr-code-in-react-native/#:~:text=Generation%20of%20QR%20Code%20in%20React%20Native%20is%20very%20easy,for%20a%20two%2Ddimensional%20barcode)
+        - `react-native-svg`
+         and `react-native-qrcode-svg`
+         package
+            - !! some dependencies issues!! use this instead:
+                - `npm i -S react-native-svg react-native-qrcode-svg`
+        - QRCode component
+        - [https://www.npmjs.com/package/query-string](https://www.npmjs.com/package/query-string)
+            - to put params in querystring form
+            - what about urls in apps?
+                - [https://developer.android.com/studio/write/app-link-indexing](https://developer.android.com/studio/write/app-link-indexing)
+                - [https://docs.expo.dev/guides/linking/](https://docs.expo.dev/guides/linking/)
+                    - npm i expo-linking
+- Saving result to pdf
+    - [https://pspdfkit.com/guides/react-native/pdf-generation/from-html/?utm_source=google&utm_medium=paid_search&utm_campaign=hybrid&utm_content=react-native-html-to-pdf&utm_term=react native html to pdf&gclid=Cj0KCQiAn4SeBhCwARIsANeF9DInAdHi1ZywYg9zePJ_JHGNv6m-jlsm-upN9kTmnJUf2G27SA3jqv8aAq4vEALw_wcB](https://pspdfkit.com/guides/react-native/pdf-generation/from-html/?utm_source=google&utm_medium=paid_search&utm_campaign=hybrid&utm_content=react-native-html-to-pdf&utm_term=react%20native%20html%20to%20pdf&gclid=Cj0KCQiAn4SeBhCwARIsANeF9DInAdHi1ZywYg9zePJ_JHGNv6m-jlsm-upN9kTmnJUf2G27SA3jqv8aAq4vEALw_wcB)
+    - [https://docs.expo.dev/versions/latest/sdk/print/](https://docs.expo.dev/versions/latest/sdk/print/)
+        - seems difficult
+    - idea: create a View component with the right images (qr code + tracking image) and take a screenshot and convert this to pdf?
+    - 
+
+Some findings:
+
+- Extra steps are needed for scanning QR code:
+    - you need a URL that is linked to your app, but this only works when you already have the app installed.
