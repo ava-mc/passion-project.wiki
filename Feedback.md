@@ -54,7 +54,7 @@
     - how long it took you to set up
     - how is the documentation
     - how big/helpful is the community
-    - (actual features can easily be compared via documenation)
+    - (actual features can easily be compared via documentation)
 - You can turn Notion into a blog ([feather.so](http://feather.so/), simple.ink)
 - It seems like a good idea to keep a daily blog (even just for yourself) and maybe make weekly summaries of what you learned and your findings. The final result will probably be a fully written article, you could post this on medium or [dev.to](http://dev.to/).
 - Next meeting: Friday 15h30
