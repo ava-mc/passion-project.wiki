@@ -1,9 +1,9 @@
 # Project Overview
 ## Comparative study of AR frameworks
-###**Goal:**
+### **Goal:**
 Comparative research with feature analysis about AR functionalities in both web and native context. Specifically researching image tracking in marker based AR in different AR libraries.
 
-###**Deliverables:**
+### **Deliverables:**
 #### Comparative article/blog post
 In the end I hope to write an article about my comparative analysis of the (native and web) AR frameworks and libraries, based on the findings I will gather from working out a small demo in multiple frameworks. 
 
