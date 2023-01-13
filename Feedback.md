@@ -58,3 +58,11 @@
 - You can turn Notion into a blog ([feather.so](http://feather.so/), simple.ink)
 - It seems like a good idea to keep a daily blog (even just for yourself) and maybe make weekly summaries of what you learned and your findings. The final result will probably be a fully written article, you could post this on medium or [dev.to](http://dev.to/).
 - Next meeting: Friday 15h30
+
+## COACH MEETING - 13/1/23
+
+- Make a blog with short weekly overviews and clear description of the goal. (Will check if github wiki is okay).
+- Don’t try to do too much, 1 framework for native and 1 for web will probably be enough work already
+- Focus on the final article and research aspect.
+- Github Student Developer Pack for free heroku credits
+- 
