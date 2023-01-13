@@ -13,7 +13,7 @@ To compare the technologies I will work out small demos with a similar AR functi
 ##### Sender:
 On the sender side, you will be able to create your secret message post card, by choosing some text and some (possibly animated) visuals. The content of the card, along with the choice for tracking image, will be stored via a QR code. Once you have chosen your message, you get a printable pdf of the postcard, that has the tracking image and the QR code.
 
-**_Note:_** To not overcomplicate things, I will not work out a backend system, but keep the message rather simple, and store the details via a querystring in the QR code. This way you can customise the message, without loosing focus from the main goal.
+**_Note:_** To not overcomplicate things, I will not work out a backend system, but keep the message rather simple, and store the details via a querystring in the QR code. This way you can customise the message, without relying on a complicated backend or loosing focus from the main goal.
 
 ##### Receiver:
 On the other side a person has received a postcard with a tracking image on the front and a QR code on the back. First they scan the QR code to get the content of the secret message. And once this content has been read, they can view the secret message via AR on top of the tracking image at the frontside of the card.
