@@ -82,3 +82,14 @@ For this first week, I wanted to wait with actually diving into the AR framework
 
 #### React Native
 Since I have no prior experience with native app development, I started with exploring React Native. Since I do not have a lot of time for this project and I want to limit the learning curve for native development, I chose React Native, as I am already familiar with React and from my preliminary research, I already found some React wrappers for AR frameworks.
+
+##### Result of first React Native demo (without AR) in week 1
+
+
+Some first findings:
+
+- Camera permissions are fairly easy to get in React Native via the expo-camera library.
+
+     https://docs.expo.dev/versions/latest/sdk/camera/
+
+- The permissions are stored, so if you have given it once, it automatically remembers this.
