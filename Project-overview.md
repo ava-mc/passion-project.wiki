@@ -84,6 +84,9 @@ For this first week, I wanted to wait with actually diving into the AR framework
 Since I have no prior experience with native app development, I started with exploring React Native. Since I do not have a lot of time for this project and I want to limit the learning curve for native development, I chose React Native, as I am already familiar with React and from my preliminary research, I already found some React wrappers for AR frameworks.
 
 ##### Result of first React Native demo (without AR) in week 1
+[sender-demo-react-native.mp4](https://user-images.githubusercontent.com/91590248/212481003-5f9be2be-43d0-4c15-981e-7f9830ff58b9.mp4)
+
+[sender-demo-react-native.mp4](https://user-images.githubusercontent.com/91590248/212481232-7e77179d-4b34-45c3-909a-4c94a9c4efe3.mp4)
 
 
 Some first findings:
