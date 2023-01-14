@@ -662,3 +662,98 @@ Some findings:
 
 - Extra steps are needed for scanning QR code:
     - you need a URL that is linked to your app, but this only works when you already have the app installed.
+
+
+## Day 6 - 14/1/23
+
+### Still working on React Native demo version of my app
+
+Goals today:
+
+- pdf download
+- camera permissions
+- QR code scanning
+
+#### pdf
+
+I think the best way will by using the expo print package and using html to pdf. But, with added images for the card.
+
+- [https://docs.expo.dev/versions/latest/sdk/print/](https://docs.expo.dev/versions/latest/sdk/print/)
+- [https://stackoverflow.com/questions/68081396/how-to-add-image-to-pdf-file-and-print-in-react-native-expo](https://stackoverflow.com/questions/68081396/how-to-add-image-to-pdf-file-and-print-in-react-native-expo)
+    - you need to make a string with your html
+    - for iOS you need to convert the images in your html to base64, can’t handle local assets
+- need to take a screenshot of the QR code to put into the html file for the pdf
+    - [https://docs.expo.dev/tutorial/screenshot/](https://docs.expo.dev/tutorial/screenshot/)
+        - [https://stackoverflow.com/questions/54088873/convert-captured-image-to-base64-in-react-nativeexpo](https://stackoverflow.com/questions/54088873/convert-captured-image-to-base64-in-react-nativeexpo)
+    - solution: put it directly in base64 form
+- user permissions?
+    - Right now there seems to be no problem downloading a pdf file, but don’t I need to ask for permissions?
+    - [https://docs.expo.dev/versions/latest/sdk/media-library/](https://docs.expo.dev/versions/latest/sdk/media-library/)
+
+General notes:
+
+It seems like a lot of the time iOS needs some custom development.
+
+#### Making a QR code scanner in react native
+
+- [https://www.npmjs.com/package/react-native-qrcode-scanner](https://www.npmjs.com/package/react-native-qrcode-scanner)
+- [https://www.toptal.com/react-native/react-native-camera-tutorial](https://www.toptal.com/react-native/react-native-camera-tutorial)
+    - RNCamera (React Native Camera)
+- [https://snack.expo.dev/@eseg/simple-qr-code-scanner](https://snack.expo.dev/@eseg/simple-qr-code-scanner)
+- [https://javascript.plainenglish.io/qr-code-and-barcode-reader-app-using-react-native-expo-856ce6ce1df4](https://javascript.plainenglish.io/qr-code-and-barcode-reader-app-using-react-native-expo-856ce6ce1df4)
+
+#### Camera permissions
+
+- [https://blog.logrocket.com/react-native-permissions/](https://blog.logrocket.com/react-native-permissions/)
+- [https://www.npmjs.com/package/react-native-permissions](https://www.npmjs.com/package/react-native-permissions)
+- [https://docs.expo.dev/versions/latest/sdk/camera/](https://docs.expo.dev/versions/latest/sdk/camera/)
+    - this seems like the best option for me
+    - When testing it out, I noticed that the camera permissions are remembered when you give permission once.
+    
+    ![image](https://user-images.githubusercontent.com/91590248/212479288-bff380ed-89f3-4e2c-aeb0-82aad4ea237d.png)
+    
+    - there is a built in barcode method!
+        
+        ![image](https://user-images.githubusercontent.com/91590248/212479306-1bbaeb9a-4ffe-4901-bad8-9bb9ac1ddf65.png)
+        
+        ![image](https://user-images.githubusercontent.com/91590248/212479313-8a391ddc-ec00-4b7a-9c71-42a41545b028.png)
+        
+        ![image](https://user-images.githubusercontent.com/91590248/212479328-cd9e0f95-b4f4-44a4-91d4-6c8398ed7752.png) 
+       
+- [https://medium.com/@daboigbae/learn-react-native-camera-permissions-tutorial-735d37c75b65?source=topics_v2---------9-84--------------------da98073a_fdd3_4649_a141_9896d9ddafac-------17](https://medium.com/@daboigbae/learn-react-native-camera-permissions-tutorial-735d37c75b65?source=topics_v2---------9-84--------------------da98073a_fdd3_4649_a141_9896d9ddafac-------17)
+    - using react-native-permissions library
+        - https://github.com/zoontek/react-native-permissions
+- [https://dev.to/gautham495/asking-for-permissions-in-react-native-c87](https://dev.to/gautham495/asking-for-permissions-in-react-native-c87)
+- [https://www.freecodecamp.org/news/how-to-create-a-camera-app-with-expo-and-react-native/](https://www.freecodecamp.org/news/how-to-create-a-camera-app-with-expo-and-react-native/)
+
+- Problem:
+    - when navigating back after using camera, camera turns black
+    - possible solution:
+        
+        [https://github.com/expo/expo/issues/5952](https://github.com/expo/expo/issues/5952)
+        
+        - [https://reactnavigation.org/docs/1.x/with-navigation-focus/](https://reactnavigation.org/docs/1.x/with-navigation-focus/)
+    - Actual solution: using the isFocused property from react-navigation
+        - [https://reactnavigation.org/docs/use-is-focused/](https://reactnavigation.org/docs/use-is-focused/)
+            
+            ![image](https://user-images.githubusercontent.com/91590248/212479359-d0132b00-8f86-4525-b3bb-9027cd8b8105.png)
+            
+            ![image](https://user-images.githubusercontent.com/91590248/212479375-9cc26c8e-9c4a-42bb-b0fa-0d4bad40ce40.png)
+            
+            ![image](https://user-images.githubusercontent.com/91590248/212479390-25dab075-e195-48bd-9235-1f92fc3f8648.png)
+
+#### What I achieved today:
+- I managed to add a pdf with the resulting QR code and chosen image, so that you can print the card. (It works without permissions, are they still needed to save the pdfs? I think there might be some stored permissions from another expo project, so I should revisit this maybe.)
+- I used camera permissions to access the camera.
+- I was able to scan the created QR code via the Camera object (expo camera library) and show the chosen message and image.
+
+#### Some first findings:
+- Camera permissions are fairly easy to get in React Native via the expo-camera library.
+
+    https://docs.expo.dev/versions/latest/sdk/camera/
+- The permissions are stored, so if you have given it once, it automatically remembers this.
+
+#### Next steps:
+- Actually start implementing the AR functionality in my react native demo.
+  - Will it rely on the same camera functionality? Do you need separate permissions for the camera usage?
+
