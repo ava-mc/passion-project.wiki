@@ -747,6 +747,12 @@ It seems like a lot of the time iOS needs some custom development.
 - I used camera permissions to access the camera.
 - I was able to scan the created QR code via the Camera object (expo camera library) and show the chosen message and image.
 
+Full demo:
+
+[sender-demo-react-native.mp4](https://user-images.githubusercontent.com/91590248/212481003-5f9be2be-43d0-4c15-981e-7f9830ff58b9.mp4)
+
+[receiver-demo-react-native.mp4](https://user-images.githubusercontent.com/91590248/212481232-7e77179d-4b34-45c3-909a-4c94a9c4efe3.mp4)
+
 #### Some first findings:
 - Camera permissions are fairly easy to get in React Native via the expo-camera library.
 
