@@ -763,3 +763,128 @@ Full demo:
 - Actually start implementing the AR functionality in my react native demo.
   - Will it rely on the same camera functionality? Do you need separate permissions for the camera usage?
 
+
+## Day 9 - 17/1/23
+
+### Coach meeting
+
+- Project overview is good. Maybe just a bit more explanation about marker-based AR. Also for your final article, so that people who don’t know anything about it can still understand.
+    - If you find a good resource or blog, you can also just link to it, instead of writing it all out yourself.
+- Maybe put your repository on public, if you don’t mind your wiki being public.
+- For the problem with React Native routing to specific page with querystring: see it as a ‘nice-to-have’, if you have time left.
+- Maybe first make the web react demo skeleton, so that the ‘boring part’ is done and you can then just focus on AR itself for the rest of your time.
+- Don’t try to plan on using too many AR frameworks. See how much time you have.
+- If you can, add some choice for the AR design, not just text.
+    - Good that you thought about it already. Just see what is possible when you are trying it out.
+- Next meeting: Friday. Next week: Wednesday online. Still need to check for final week with the Integration Juries of the first years.
+- I seem to be on track.
+
+### Next JS
+
+I want to explore Next js for the web version of my app. Since I have some experience with Nuxt for Vue, it should be quite similar to work with and should normally make things like routing a lot easier.
+
+[https://nextjs.org/learn/foundations/about-nextjs?utm_source=next-site&utm_medium=homepage-cta&utm_campaign=next-website](https://nextjs.org/learn/foundations/about-nextjs?utm_source=next-site&utm_medium=homepage-cta&utm_campaign=next-website) 
+
+- [https://nextjs.org/learn/basics/create-nextjs-app](https://nextjs.org/learn/basics/create-nextjs-app)
+    - Some properties
+        - Framework to build React applications.
+        - page-based intuitive routing
+        - pre-rendering (SSR, SSG)
+        - Discord community
+    - Setup
+        - Need Node.js 10.13 or later
+        - create-next-app
+- [https://www.freecodecamp.org/news/nextjs-tutorial/](https://www.freecodecamp.org/news/nextjs-tutorial/)
+    - create-next-app app-name
+    - Sets up a new project with this structure:
+    
+    ![image](https://user-images.githubusercontent.com/91590248/212946467-752e790a-af23-4383-a145-b220bba3a73e.png)
+    
+    - Pages and styles folder
+        
+        ![image](https://user-images.githubusercontent.com/91590248/212946537-4eb17323-9aa4-4ee7-8294-ff2d60bd9870.png)
+        
+    - Pages and routing
+        - just make new file in pages folder
+        - no need for react router library anymore
+        - dynamic pages
+            - wrap file name in brackets
+            - Example: for filename [slug].js
+            
+            ![image](https://user-images.githubusercontent.com/91590248/212946584-a6c31719-80ab-4b75-ad4a-b3a9128539bc.png)
+            
+            - useRouter hook to access info about app location or history
+                - e.g. get query parameters
+        - Link component form ‘next/link’
+            - just use ‘href’ property to link to pages
+                
+                ![image](https://user-images.githubusercontent.com/91590248/212946686-429e984e-a3e8-4f20-9d7b-368b75827ca9.png)
+                
+            - you can add query by passing object to href prop
+                
+                ![image](https://user-images.githubusercontent.com/91590248/212946739-7a0da269-8098-46b7-87f4-10db5bad3a32.png)
+                
+            - Push to routes via .push method of useRouter hook
+        - SEO
+            - use Head component from next/head
+            - to add meta data
+        - API
+            - api folder for backend
+            - e.g. for data fetching
+
+Starting to create the demo skeleton in Next js
+
+- babel error
+    - Without changing anything in the default created next project, I get the following error about babel:
+        
+        ![image](https://user-images.githubusercontent.com/91590248/212946816-48363970-99a7-440e-9a98-79fd81e7cf9e.png)
+        
+    - Solution:
+        - [https://stackoverflow.com/questions/68163385/parsing-error-cannot-find-module-next-babel](https://stackoverflow.com/questions/68163385/parsing-error-cannot-find-module-next-babel)
+            
+            ![image](https://user-images.githubusercontent.com/91590248/212946889-be9b0e85-b9cf-4556-bce6-7a3e25a30dee.png)
+            
+        - `["next/babel","next/core-web-vitals"]`
+        - This has removed the error
+- Adding same page structure as React Native version
+    
+    ![image](https://user-images.githubusercontent.com/91590248/212946976-81f40a09-0b37-4432-980f-13638cb5819b.png)
+    
+- working with css modules
+    - for local styling in clear file structure
+- Horizontal scroll for image picker:
+    - [https://www.npmjs.com/package/react-horizontal-scrolling-menu](https://www.npmjs.com/package/react-horizontal-scrolling-menu)
+    - npm i react-horizontal-scrolling-menu
+- use MUI icons
+    - [https://mui.com/material-ui/material-icons/?query=arrow](https://mui.com/material-ui/material-icons/?query=arrow)
+    
+    ```
+    npm install @emotion/react
+    npm install @emotion/styled
+    ```
+    
+- To pass image through routing parameter: use public folder for image assets and just use the path to the image
+    - be careful with router!! you need to wait until router object is ready, before you can access the query that you passed through.
+    - there seems to be some problem with the loading time of the query parameters
+    - maybe it’s better to work with global states, and then in the end
+- Creating  QR code
+    - [https://www.npmjs.com/package/react-qr-code](https://www.npmjs.com/package/react-qr-code)
+    - [https://www.npmjs.com/package/next-qrcode](https://www.npmjs.com/package/next-qrcode)
+    - Need to get the current url
+        - doesn’t work via window.location
+        - [https://stackoverflow.com/questions/58022046/get-url-pathname-in-nextjs](https://stackoverflow.com/questions/58022046/get-url-pathname-in-nextjs)
+            - get path via useRoute hook
+    - hydration problem:
+        - what is rendered on the server and the client does not match:
+            - [https://stackoverflow.com/questions/55271855/react-material-ui-ssr-warning-prop-d-did-not-match-server-m-0-0-h-24-v-2](https://stackoverflow.com/questions/55271855/react-material-ui-ssr-warning-prop-d-did-not-match-server-m-0-0-h-24-v-2)
+            - I’m guessing this is because I get the url on the client side to pass to the QRCode, so this will differ on the initial server side render
+        - solution:
+            - add a useEffect (on mount) that changes a state ‘loaded’ to true, when the page is first rendered (adding empty array as dependency in useEffect)
+            - use conditional rendering of the QR code based on whether the page has loaded for the first time
+            - This solved the hydration issues
+- pdf download
+    - [https://medium.com/knowsi/exporting-pdfs-with-next-js-714735f0a473](https://medium.com/knowsi/exporting-pdfs-with-next-js-714735f0a473)
+    - [https://udithajanadara.medium.com/export-react-component-as-a-pdf-5afba8ba02ee](https://udithajanadara.medium.com/export-react-component-as-a-pdf-5afba8ba02ee)
+    - How should I ask for permission of the user to download a file?
+        - [https://www.appsloveworld.com/reactjs/100/53/how-to-ask-for-permission-to-download-files-on-nextjs](https://www.appsloveworld.com/reactjs/100/53/how-to-ask-for-permission-to-download-files-on-nextjs)
+
