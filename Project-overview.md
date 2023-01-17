@@ -18,7 +18,7 @@ On the sender side, you will be able to create your secret message post card, by
 ##### Receiver:
 On the other side a person has received a postcard with a tracking image on the front and a QR code on the back. First they scan the QR code to get the content of the secret message. And once this content has been read, they can view the secret message via AR on top of the tracking image at the frontside of the card.
 
-### Life Long learning
+### Life Long Learning
 In the mindset of 'Life Long Learning', I will try to explore some relevant frameworks (not related to AR), that I don't have experience with yet. Thinking for example about frameworks used in the work field or specifically at my internship work place. For example, I plan to explore React Native, Next JS,...
 
 ## Week 1
