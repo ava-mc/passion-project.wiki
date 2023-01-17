@@ -65,4 +65,18 @@
 - Don’t try to do too much, 1 framework for native and 1 for web will probably be enough work already
 - Focus on the final article and research aspect.
 - Github Student Developer Pack for free heroku credits
-- 
+
+
+### Coach meeting - 17/1/23
+
+- Project overview is good. Maybe just a bit more explanation about marker-based AR. Also for your final article, so that people who don’t know anything about it can still understand.
+    - If you find a good resource or blog, you can also just link to it, instead of writing it all out yourself.
+- Github wiki is okay for your blog.
+- Maybe put your repository on public, if you don’t mind your wiki being public.
+- For the problem with React Native routing to specific page with querystring: see it as a ‘nice-to-have’, if you have time left.
+- Maybe first make the web react demo skeleton, so that the ‘boring part’ is done and you can then just focus on AR itself for the rest of your time.
+- Don’t try to plan on using too many AR frameworks. See how much time you have.
+- If you can, add some choice for the AR design, not just text.
+    - Good that you thought about it already. Just see what is possible when you are trying it out.
+- Next meeting: Friday. Next week: Wednesday online. Still need to check for final week with the Integration Juries of the first years.
+- I seem to be on track.
