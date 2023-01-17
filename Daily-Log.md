@@ -888,3 +888,10 @@ Starting to create the demo skeleton in Next js
     - How should I ask for permission of the user to download a file?
         - [https://www.appsloveworld.com/reactjs/100/53/how-to-ask-for-permission-to-download-files-on-nextjs](https://www.appsloveworld.com/reactjs/100/53/how-to-ask-for-permission-to-download-files-on-nextjs)
 
+
+
+### Some first findings about web vs native:
+
+- Sharing info via page routing parameters is a bit more convoluted in Next Js vs React Native (because of the server side rendering that needs to wait for the client side to be loaded, before being able to access the query).
+- For web, we will be able to easily create a QR code that goes immediately to our web app on the right page and reads the info hidden in the querystring. (So, technically, a custom QR scanner in our app is not necessary if the user already has a built in QR scanner app. However, for a complete user flow, we will still add our own QR code scanner function on the receiver part of our app for the web version.).
+- In React Native, ‘require(path)’ for an image source, was easily translated and transferred via the query params. For Next JS, this did not easily transfer via querystring, so instead, I opted to use my public folder to store my assets, to have static defined paths to my images, and just send the path string via the query to share the info between the pages.
