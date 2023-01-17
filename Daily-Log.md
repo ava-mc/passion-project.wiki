@@ -421,7 +421,7 @@ Sender:
 
 #### Some preliminary learning
 
-REACT NATIVE
+Life long learning: REACT NATIVE
 
 Since I will be looking into some native AR frameworks as well, (and leading up to my internship), I wanted to start learning React Native. I felt like this would be a good starting point to get into my first native coding project, since I have some experience with React already. 
 
@@ -779,7 +779,7 @@ Full demo:
 - Next meeting: Friday. Next week: Wednesday online. Still need to check for final week with the Integration Juries of the first years.
 - I seem to be on track.
 
-### Next JS
+### Life long learning: Next JS
 
 I want to explore Next js for the web version of my app. Since I have some experience with Nuxt for Vue, it should be quite similar to work with and should normally make things like routing a lot easier.
 
