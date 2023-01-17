@@ -96,3 +96,10 @@ Some first findings:
      https://docs.expo.dev/versions/latest/sdk/camera/
 
 - The permissions are stored, so if you have given it once, it automatically remembers this.
+
+## Week 2
+### GOALS
+- Getting familiar with Next JS.
+- Setting up basic demo (without AR) for web version.
+- Some quick extra AR background about marker-based image tracking specifically.
+- Starting first experiments with AR.
