@@ -106,3 +106,32 @@ Some first findings:
 - Setting up basic demo (without AR) for web version.
 - Some quick extra AR background about marker-based image tracking specifically.
 - Starting first experiments with AR.
+
+### First Web version of Demo (no AR)
+Getting familiar with the basics of Next JS (https://nextjs.org/learn/basics/create-nextjs-app), didn't take very long, as I have some (very limited) experience with Nuxt for Vue. So, I decided not to follow a full tutorial, like I did with React Native/Expo, but just look into the set-up of a Next JS project, and immediately try to apply this to the web version of my basic demo app (without AR).
+
+I deployed the resulting web version of my demo app with Vercel. The result can be found here:
+
+https://passion-project-dusky.vercel.app/
+
+In general, when working out the web version in Next JS, I struggled the most with the following:
+- Hydration issues caused by Server Side Rendering:
+    Since Next (similar to Nuxt) pre-renders the pages of your app on the server, there can be some hydration issues, when the content that was rendered on the server, does not coincide with the content shown on the client side. This will most of the time happen when a certain component depends on info from the client(e.g. query string, ...). Most of the time I could easily solve this by combining a useEffect that changes some state, when the info from the client side is accessible, with a conditional rendering of the component, only when the necessary data from the state is available. 
+
+   The biggest issues I had was when one of the packages I used (for QR code scanner) depended on a client side feature (blob). Here I could not use the previous solution, seeing as the problem occurs the moment the package is imported in my file. So, to fix this, I had to separate the logic of the QR code scanner to a separate component, where the QR scanner package was imported. And then, in my page component, dynamically import this QR component, while explicitly setting SRR to false. (I found this solution here: https://blog.bitsrc.io/using-non-ssr-friendly-components-with-next-js-916f38e8992c).
+
+### Some native vs web findings:
+- Sharing info via page routing parameters is a bit more convoluted in Next Js vs React Native (because of the server side rendering that needs to wait for the client side to be loaded, before being able to access the query).
+- For web, we will be able to easily create a QR code that goes immediately to our web app on the right page and reads the info hidden in the querystring. (So, technically, a custom QR scanner in our app is not necessary if the user already has a built in QR scanner app. However, for a complete user flow, we will still add our own QR code scanner function on the receiver part of our app for the web version.).
+- In React Native, ‘require(path)’ for an image source, was easily translated and transferred via the query params. For Next JS, this did not easily transfer via querystring, so instead, I opted to use my public folder to store my assets, to have static defined paths to my images, and just send the path string via the query to share the info between the pages.
+- Qr code generation/download seems to happen faster for native app
+- No download permissions/file access needed to download final pdf, while in React Native, you needed to allow access to your file system, to be able to download a file. On web, this depends on your browser settings. 
+- On web: the camera permission depend on your browser AND OS
+    - chrome: will remember once you allow, even after refresh, but not when you close the window
+    - Firefox: gives the option to remember the permission, otherwise it will remember on refresh, not on window close
+    - Safari: asks again on every refresh
+    - chrome on iOS: asks on every refresh
+    - chrome on Android: same as on desktop
+- Chrome pdf download on iOS
+    - since each pdf gets the same name right now, it overwrites the downloaded file. So maybe, it’s better to add some sort of time stamp to it, so that you could create more than 1 card and download them all.
+- In general: In native app, you only need to give permission once.
