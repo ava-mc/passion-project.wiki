@@ -1050,3 +1050,24 @@ Starting to create the demo skeleton in Next js
     - chrome on Android: same as on desktop
 - Chrome pdf download on iOS
     - since each pdf gets the same name right now, it overwrites the downloaded file. So maybe, it’s better to add some sort of time stamp to it, so that you could create more than 1 card and download them all.
+
+
+### Marker-based vs Marker-less AR
+
+- [https://www.aircards.co/blog/markerless-vs-marker-based-ar-with-examples](https://www.aircards.co/blog/markerless-vs-marker-based-ar-with-examples)
+    - Augment Reality needs a trigger. There are options for this trigger:
+        - Marker-based
+            - Uses designated marker to activate AR experience (e.g. QR code, logo, image)
+            - Shapes need to be distinctive/recognisable for the camera to identify it in the environment.
+            - AR experience is tied to the marker: displays on top of it and moves along with it.
+        - Markerless
+            - doesn’t use a marker
+            - scans the real environment and places digital elements on recognisable feature
+                - e.g. flat surface
+            - not tied to a marker, but placement is based on geometry of objects.
+            - e.g. pokémon go, product placement apps
+        - Location-based
+            - = GPS-based = Geo-based
+            - depends on your physical location
+            - used in travel/tourist industries
+            - e.g. directional guidance, art installations in a city
