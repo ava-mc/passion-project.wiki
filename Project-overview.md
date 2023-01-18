@@ -110,7 +110,7 @@ Some first findings:
 ### First Web version of Demo (no AR)
 Getting familiar with the basics of Next JS (https://nextjs.org/learn/basics/create-nextjs-app), didn't take very long, as I have some (very limited) experience with Nuxt for Vue. So, I decided not to follow a full tutorial, like I did with React Native/Expo, but just look into the set-up of a Next JS project, and immediately try to apply this to the web version of my basic demo app (without AR).
 
-I deployed the resulting web version of my demo app with Vercel. The result can be found here:
+I deployed the resulting web version of my demo app with Vercel. I chose Vercel, since Next JS is closely linked to Vercel. This makes it very easy to deploy your Next JS project on Vercel, as you can link a certain folder of your github repo in Vercel, and Vercel will automatically recognise that it is a NEXT JS project and execute the right build methods to deploy your project and update it on each push to your main branch. The result can be found here:
 
 https://passion-project-dusky.vercel.app/
 
