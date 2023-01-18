@@ -1,7 +1,7 @@
 # Project Overview
 ## Comparative study of AR frameworks
 ### **Goal:**
-Comparative research with feature analysis about AR functionalities in both web and native context. Specifically researching image tracking in marker based AR in different AR libraries.
+Comparative research with feature analysis about AR functionalities in both web and native context. Specifically researching image tracking in marker based AR ([what is marker-based AR?](https://www.aircards.co/blog/markerless-vs-marker-based-ar-with-examples)) in different AR libraries.
 
 ### **Deliverables:**
 #### Comparative article/blog post
