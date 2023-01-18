@@ -895,3 +895,158 @@ Starting to create the demo skeleton in Next js
 - Sharing info via page routing parameters is a bit more convoluted in Next Js vs React Native (because of the server side rendering that needs to wait for the client side to be loaded, before being able to access the query).
 - For web, we will be able to easily create a QR code that goes immediately to our web app on the right page and reads the info hidden in the querystring. (So, technically, a custom QR scanner in our app is not necessary if the user already has a built in QR scanner app. However, for a complete user flow, we will still add our own QR code scanner function on the receiver part of our app for the web version.).
 - In React Native, ‘require(path)’ for an image source, was easily translated and transferred via the query params. For Next JS, this did not easily transfer via querystring, so instead, I opted to use my public folder to store my assets, to have static defined paths to my images, and just send the path string via the query to share the info between the pages.
+
+
+## Day 10 - 18/1/23
+
+### Pdf generation/download in React
+
+- [https://blog.logrocket.com/generating-pdfs-react/](https://blog.logrocket.com/generating-pdfs-react/)
+    - tells us how to create a pdf with pdf-react library
+    - To download:
+        - [https://stackoverflow.com/questions/51623836/how-do-i-download-a-pdf-file-onclick-with-react-pdf](https://stackoverflow.com/questions/51623836/how-do-i-download-a-pdf-file-onclick-with-react-pdf)
+        - [https://react-pdf.org/advanced#on-the-fly-rendering](https://react-pdf.org/advanced#on-the-fly-rendering)
+            - there’s a built in pdf download link
+    - browser support:
+        - [https://www.npmjs.com/package/react-pdf](https://www.npmjs.com/package/react-pdf)
+        - Need v5 for older browsers
+        - v4 for internet explorer 11
+    - problem:
+        - put Qrcode in the pdf
+            - need to convert to image (base64?)
+            - [https://stackoverflow.com/questions/56612023/react-create-a-qr-code-component-transform-it-into-a-base64-image](https://stackoverflow.com/questions/56612023/react-create-a-qr-code-component-transform-it-into-a-base64-image)
+            - [https://www.npmjs.com/package/qrcode-base64](https://www.npmjs.com/package/qrcode-base64)
+        - package to create base64 version of QR code
+            - [https://www.npmjs.com/package/qrcode-base64](https://www.npmjs.com/package/qrcode-base64)
+            - problem: it says type ‘gif’
+        - Final solution:
+            - [https://www.npmjs.com/package/qrcode](https://www.npmjs.com/package/qrcode)
+            - qrcode package
+            - can convert url to base64 png version of QR code
+                - `QRCode.toDataURL('the url that needs to be converted to QR', { errorCorrectionLevel: 'H' }, function (err, url) {
+                  console.log(url)
+                })`
+                - I can use this base64 result in both the pdf version and in my app itself.
+                - 
+- What about download permissions?
+    - Seems like I do not need to use any permissions to download a file in the browser
+    - The permissions are handled by the browser
+        
+        Example in safari:
+        
+        ![image](https://user-images.githubusercontent.com/91590248/213206675-2c97230e-1a44-4f71-bc42-82fe4bcef949.png)
+        
+        - If permission in browser is given once, it is remembered.
+    - 
+
+### Camera permissions/QR code scanner
+
+- [https://stackoverflow.com/questions/67062336/react-not-native-ask-camera-permission](https://stackoverflow.com/questions/67062336/react-not-native-ask-camera-permission)
+    - probably via navigator.getUserMedia
+- Qr code reader package
+    - [https://www.npmjs.com/package/react-qr-reader](https://www.npmjs.com/package/react-qr-reader)
+    - need extra package:
+        - npm i webrtc-adapter
+            - problem: this is still not working
+- [https://www.npmjs.com/package/react-camera-pro](https://www.npmjs.com/package/react-camera-pro)
+    - works with IOS, Android and webcam
+    - browser compatibility:
+        - [https://caniuse.com/stream](https://caniuse.com/stream)
+    - problem:
+        - need extra package styled-components
+        - doesn’t detect camera device
+- [https://www.npmjs.com/package/react-qr-scanner](https://www.npmjs.com/package/react-qr-scanner)
+    - with camera: only works via [[localhost](http://localhost/)](http://localhost) or https!
+    - works, but still a problem:
+        - If your refresh the Receiver page (where the QR code scanner is used), we get this error. But only if you refresh, not if you go through the link in the main menu…
+        - Uncaught ReferenceError: document is not defined
+            - [https://stackdiary.com/guides/referenceerror-document-is-not-defined/#:~:text=The "ReferenceError%3A document is not,such as in a Node](https://stackdiary.com/guides/referenceerror-document-is-not-defined/#:~:text=The%20%22ReferenceError%3A%20document%20is%20not,such%20as%20in%20a%20Node).
+                - it’s probably again a hydration issue. The camera uses the document property, but this is a client side property, so you can’t access this when it is first rendered on the server.
+
+### Trying to deploy the basic web demo
+
+- I will try with vercel, since next js makes this very easy. (Vercel automatically uses the ‘next build’ process when it detects a next js project)
+- Question:
+    - I can link a github repo, but what should be deployed is in a subfolder of this repo… Can I do this?
+    - [https://vercel.com/blog/advanced-project-settings](https://vercel.com/blog/advanced-project-settings)
+    - It was actually very easy to do this, I just had to select a subfolder in the vercel set-up
+    - Only thing I needed to look at was my npm install command:
+        - I needed to override this with ‘npm install —legacy-peer-deps’ to not have any dependency tree issues with my packages
+- The result:
+    - [https://passion-project-dusky.vercel.app/](https://passion-project-dusky.vercel.app/)
+    - Chrome:
+        - browser automatically asks for camera permission
+        - If I refresh, it doesn’t need to ask again
+    - Firefox
+        - asks automatically:
+            - gives option to choose to remember this choice or not
+            - If you don’t remember, it still remembers for a while, so on instant refresh, you don’t need to ask permission again
+            
+            ![image](https://user-images.githubusercontent.com/91590248/213206839-64ea4f06-cca0-47ad-a7c3-607130c3b6f5.png)
+            
+        
+         - testing in incognito mode:
+        
+        ![image](https://user-images.githubusercontent.com/91590248/213206932-118f41d9-210c-4319-b7ee-ec1ca9eaf39d.png)
+        
+        - If you close your window and open in a new tab, it asks for permission again
+        - In normal and incognito:
+            - if you close window and open again, it asks again for permission
+        - Maybe I need to add a message when permission is denied
+        - If you open in 2 tabs at the same time, you need to give permission twice.
+    - Safari
+        - Asks for permission automatically
+        
+        ![image](https://user-images.githubusercontent.com/91590248/213207037-a945673c-a2f8-4d3a-a970-ac5e6ee497de.png)
+        
+        - Ask immediately again on instant refresh
+
+### Testing deployed site on mobile devices
+
+- My Android phone
+    - The built in facebook browser: asks for permission to use camera, but can’t display the actual camera footage
+    - Chrome:
+        - asks for permission
+            - remembers on refresh
+        - can show camera, but shows front viewing camera
+            - [https://www.npmjs.com/package/react-qr-scanner](https://www.npmjs.com/package/react-qr-scanner)
+            
+            ![image](https://user-images.githubusercontent.com/91590248/213207152-02611682-9aaa-45b1-88bd-5bf895f0dc65.png)
+            
+        - doesn’t show certain text:
+            - I think this is because of the fact that my phone is in dark mode and I need to explicitly say what colour my text should be.
+                - SOLVED: this was exactly the problem
+- iOS
+    - chrome asks for permission automatically
+    - but every refresh it asks again
+    - same issue with front facing camera
+    
+- [https://stackoverflow.com/questions/67739444/facingmode-property-not-working-in-react-qr-scanner-in-react-js](https://stackoverflow.com/questions/67739444/facingmode-property-not-working-in-react-qr-scanner-in-react-js)
+    - apparently react-qr-scanner has a bug to use the rear camera
+    - i need to use the package modern-react-qr-scanner instead
+- The rear camera issue is now fixed, but there is again an issue with SSR:
+    - https://github.com/react-qr-reader/react-qr-reader/issues/91
+    - the package uses a ‘blob’, which is a web-only feature, so during the server side rendering, when the package is loaded, it gives an error
+    - The solution that is given:
+        - exclude the component from SSR
+        - [https://blog.bitsrc.io/using-non-ssr-friendly-components-with-next-js-916f38e8992c](https://blog.bitsrc.io/using-non-ssr-friendly-components-with-next-js-916f38e8992c)
+        - idea: separate the QR scanner in a separate component & make sure component is not included in SSR
+            - This seems to work
+            
+            ![image](https://user-images.githubusercontent.com/91590248/213207274-0fb7c47f-e519-4a24-a8cc-e20b96188103.png)
+            
+            ![image](https://user-images.githubusercontent.com/91590248/213207351-4bbe45f1-6d89-4f18-803e-f3c6ceaf3182.png)
+            
+
+### Some native vs web findings:
+
+- Qr code generation/download seems to happen faster for native app
+- No download permissions/file access needed to download final pdf
+- On web: the camera permission depend on your browser AND OS
+    - chrome: will remember once you allow, even after refresh, but not when you close the window
+    - Firefox: gives the option to remember the permission, otherwise it will remember on refresh, not on window close
+    - Safari: asks again on every refresh
+    - chrome on iOS: asks on every refresh
+    - chrome on Android: same as on desktop
+- Chrome pdf download on iOS
+    - since each pdf gets the same name right now, it overwrites the downloaded file. So maybe, it’s better to add some sort of time stamp to it, so that you could create more than 1 card and download them all.
