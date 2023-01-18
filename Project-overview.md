@@ -120,7 +120,10 @@ In general, when working out the web version in Next JS, I struggled the most wi
 
    The biggest issues I had was when one of the packages I used (for QR code scanner) depended on a client side feature (blob). Here I could not use the previous solution, seeing as the problem occurs the moment the package is imported in my file. So, to fix this, I had to separate the logic of the QR code scanner to a separate component, where the QR scanner package was imported. And then, in my page component, dynamically import this QR component, while explicitly setting SRR to false. (I found this solution here: https://blog.bitsrc.io/using-non-ssr-friendly-components-with-next-js-916f38e8992c).
 
-### Some native vs web findings:
+
+### Some first native vs web findings (17/1/23 & 18/1/23)
+At this point I have set-up the same basic app in React Native and React (Next JS) with the basic functionality of my app, without the AR portion. These are some of the things I noticed while making these first 2 demos:
+
 - Sharing info via page routing parameters is a bit more convoluted in Next Js vs React Native (because of the server side rendering that needs to wait for the client side to be loaded, before being able to access the query).
 - For web, we will be able to easily create a QR code that goes immediately to our web app on the right page and reads the info hidden in the querystring. (So, technically, a custom QR scanner in our app is not necessary if the user already has a built in QR scanner app. However, for a complete user flow, we will still add our own QR code scanner function on the receiver part of our app for the web version.).
 - In React Native, ‘require(path)’ for an image source, was easily translated and transferred via the query params. For Next JS, this did not easily transfer via querystring, so instead, I opted to use my public folder to store my assets, to have static defined paths to my images, and just send the path string via the query to share the info between the pages.
