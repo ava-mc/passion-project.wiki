@@ -1100,7 +1100,6 @@ MindAR:
 | |Udemy course available: https://www.udemy.com/course/introduction-to-web-ar-development/?referralCode=D2565F4CA6D767F30D61 (€34,99)|
 | |No code option for building Face Filters (MindAR Studio : https://studio.mindar.org/)|
 | |Platform for creating and publishing Image Tracking AR. (Pictarize: https://pictarize.com/)|
-
 | |Info about picking good tracking images (https://www.mindar.org/how-to-choose-a-good-target-image-for-tracking-in-ar-part-1/)
 Tool for compiling your image before hand, to reduce loading time:
 https://hiukim.github.io/mind-ar-js-doc/tools/compile/ |
@@ -1235,7 +1234,6 @@ Seems like the color doesn’t really matter all that much. But, the border arou
         | |    - 500 questions |
         | |    - max 78 votes |
         | |    - max 39k views |
-        
         |  |- Codesandbox examples (speific react-three-arjs) https://codesandbox.io/examples/package/@artcom/react-three-arjs |
         | Dependency on other frameworks | AFRAME, three js |
         | Integration in other softwares | pure html, React, Vue, Next|
@@ -1261,7 +1259,7 @@ Seems like the color doesn’t really matter all that much. But, the border arou
         
         Some requirements and known restrictions are listed below:
         
-        - It works on every phone with [[webgl](http://caniuse.com/#feat=webgl)](http://caniuse.com/#feat=webgl) and [[webrtc](http://caniuse.com/#feat=stream)](http://caniuse.com/#feat=stream).
+        - It works on every phone with [webgl](http://caniuse.com/#feat=webgl) and [webrtc](http://caniuse.com/#feat=stream).
         - Marker based tracking is very lightweight, while Image Tracking is more CPU consuming
         - Location-based AR will not work correctly on Firefox, due to the inability to obtain absolute device orientation (compass bearing)
         - On device with multi-cameras, Chrome may have problems on detecting the right one. Please use Firefox if you find that AR.js opens on the wrong camera. There is an open issue for this.
