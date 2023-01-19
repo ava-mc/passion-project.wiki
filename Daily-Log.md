@@ -1071,3 +1071,674 @@ Starting to create the demo skeleton in Next js
             - depends on your physical location
             - used in travel/tourist industries
             - e.g. directional guidance, art installations in a city
+
+
+
+<h2>Day 11 - 19/1/23</h2>
+<h3></h3>
+<h4>Features</h4>
+<ul>
+<li>How recently/frequently updated?</li>
+<li>Github stats (how big is the community?)</li>
+<li>Bundle size of packages</li>
+<li>Side-by-side comparison of similar functions/features
+<ul>
+<li>ease of implementation</li>
+<li>clarity of code</li>
+<li>length of code</li>
+<li>syntax?</li>
+</ul>
+</li>
+<li>Support/integration in other frameworks (mostly react/vanilla js?)</li>
+<li>Keeping track of advantages/disadvantages I encounter.</li>
+<li>Differences between the frameworks (without making a judgement about them already, just factual statements of differences)</li>
+<li>Availability/clarity of Learning resources/documentation</li>
+<li>Learning curve: Ease/Difficulty to learn
+<ul>
+<li>Learning dependencies</li>
+</ul>
+</li>
+<li>Real world examples</li>
+<li>github</li>
+<li>open-source?</li>
+<li>popularity
+<ul>
+<li>google trends, NPM trends, and the Stackoverflow 2020 survey results</li>
+<li>=/= larger community!</li>
+</ul>
+</li>
+<li>community/resources
+<ul>
+<li>spectrum chat</li>
+<li>gitter chat</li>
+<li>discord</li>
+<li>stackoverflow</li>
+<li>tutorials (paid/free), recentness of the tutorials</li>
+</ul>
+</li>
+<li>performance
+<ul>
+<li>speed</li>
+<li>startup</li>
+<li>memory</li>
+</ul>
+</li>
+<li>Debugging?</li>
+<li>Price</li>
+<li>Device range</li>
+<li>Time I spent on learning it?</li>
+<li>Pre-required knowledge → can it be implemented in any/many frameworks?</li>
+<li>personal opinion of preference?</li>
+<li>download necessities?</li>
+<li>Accuracy of image tracking</li>
+<li>Limitations/conditions for tracking image look</li>
+<li>Device range</li>
+<li>How far can you go?</li>
+<li>Possibilities/qualities of animations?</li>
+<li>Internet speed dependency</li>
+<li>Possibility/memory usage of local storage/offline use</li>
+<li>what happens in darker rooms?</li>
+<li>link to camera quality?</li>
+<li>Permissions camera access</li>
+<li>name</li>
+<li>summary of goal/purpose</li>
+<li>price</li>
+<li>use cases?</li>
+<li>community size</li>
+<li>amount of libraries/tools on top of this framework</li>
+</ul>
+<h3>First AR experiments (webAR)</h3>
+<ol>
+<li>MindAR</li>
+</ol>
+<p><a href="https://github.com/hiukim/mind-ar-js"><a href="https://github.com/hiukim/mind-ar-js">https://github.com/hiukim/mind-ar-js</a></a></p>
+<p>MindAR:</p>
+<ul>
+<li>Mentioned on AR js github as a new Open source AR library for the web, specifically for image tracking and face tracking.</li>
+</ul>
+
+
+Features | MindAR
+-- | --
+Open source | yes
+Price | Free
+First release | 4/10/2021
+Last release | 16/12/2022
+Github stars | 1.4k
+Documentation | https://hiukim.github.io/mind-ar-js-doc/
+
+
+<ul>
+<li>
+<p>Stackoverflow (<a href="https://stackoverflow.com/search?q=AR.js">https://stackoverflow.com/search?q=AR.js</a>)</p>
+<ul>
+<li>500 questions</li>
+<li>max 78 votes</li>
+<li>max 39k views</li>
+</ul>
+</li>
+<li>
+<p>Codesandbox examples (speific react-three-arjs) <a href="https://codesandbox.io/examples/package/@artcom/react-three-arjs">https://codesandbox.io/examples/package/@artcom/react-three-arjs</a> |
+| Dependency on other frameworks | AFRAME, three js |
+| Integration in other softwares | pure html, React, Vue, Next</p>
+</li>
+</ul>
+<p>React:</p>
+<ul>
+<li>wrapper for react, based on react-three-fiber: <a href="https://github.com/artcom/react-three-arjs">https://github.com/artcom/react-three-arjs</a>
+|
+| AR features | - Image Tracking</li>
+<li>Face Tracking</li>
+<li>Location based</li>
+<li>Marker tracking? |
+| Package size | Different build per option (three js or AFRAME + time of AR tracking) |
+| Download options | npm, cdn |
+| Language | Javascript |
+| Underlying performance | webgl, webrtc |
+| Ease of use |  |
+| Target images | <a href="https://github.com/Carnaux/NFT-Marker-Creator/wiki/Creating-good-markers">https://github.com/Carnaux/NFT-Marker-Creator/wiki/Creating-good-markers</a>
+<ul>
+<li>visual complexity: more features to recognise, gives better result</li>
+<li>resolution</li>
+<li>physical marker: distance to camera, well-printed colours on paper that opaque, on screens you need to consider the luminosity, resolution of the camera, luminosity of the environment |
+| Pre-required knowledge | Aframe, three js |</li>
+</ul>
+</li>
+</ul>
+<pre><code class="language-markdown">| First Header  | Second Header |
+| ------------- | ------------- |
+| Content Cell  | Content Cell  |
+| Content Cell  | Content Cell  |
+</code></pre>
+<p>REQUIREMENTS/RESTRICTIONS OF AR.JS (<a href="https://ar-js-org.github.io/AR.js-Docs/"><a href="https://ar-js-org.github.io/AR.js-Docs/">https://ar-js-org.github.io/AR.js-Docs/</a></a>)</p>
+<p>Some requirements and known restrictions are listed below:</p>
+<ul>
+<li>It works on every phone with <a href="http://caniuse.com/#feat=webgl">webgl</a> and <a href="http://caniuse.com/#feat=stream">webrtc</a>.</li>
+<li>Marker based tracking is very lightweight, while Image Tracking is more CPU consuming</li>
+<li>Location-based AR will not work correctly on Firefox, due to the inability to obtain absolute device orientation (compass bearing)</li>
+<li>On device with multi-cameras, Chrome may have problems on detecting the right one. Please use Firefox if you find that AR.js opens on the wrong camera. There is an open issue for this.</li>
+<li>To work with Location Based feature, your phone needs to have GPS sensors</li>
+<li>Please, read carefully any suggestions that AR.js pops-up -as alerts- for Location Based on iOS, as iOS requires user actions to activate geoposition Access to the phone camera or to camera GPS sensors, due to major browsers restrictions, can be done only under https websites.</li>
+</ul>
+<p>Experiment with AR.js</p>
+<ul>
+<li>
+<p>npm install</p>
+<pre><code class="language-markdown">npm install @ar-js-org/ar.js
+</code></pre>
+</li>
+<li>
+<p>wrapper for react:</p>
+<ul>
+<li>
+<p><a href="https://github.com/artcom/react-three-arjs">https://github.com/artcom/react-three-arjs</a></p>
+<ul>
+<li><code>npm i @artcom/react-three-arjs</code></li>
+</ul>
+<p>(dependency warnings again)</p>
+<ul>
+<li>
+<p>problem: module not found</p>
+<ul>
+<li>Extra packages needed:
+<ul>
+<li><a href="https://codesandbox.io/s/jolly-hodgkin-ssu33?file=/package.json:407-412"><a href="https://codesandbox.io/s/jolly-hodgkin-ssu33?file=/package.json:407-412">https://codesandbox.io/s/jolly-hodgkin-ssu33?file=/package.json:407-412</a></a></li>
+<li>@ar-js-org/ar.js</li>
+<li>@react-three/fiber</li>
+<li>core-js</li>
+<li>three</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p>Again same error as before: needs to access client only properties → use dynamic wrapper</p>
+</li>
+<li>
+<p>New error:</p>
+<p><img src="https://s3-us-west-2.amazonaws.com/secure.notion-static.com/df9bc893-c541-4037-ac41-bfeabb165870/Untitled.png" alt="Untitled"></p>
+<p>→ again seems to be an error behind the scenes in the library</p>
+<ul>
+<li>Maybe a camera_para.dat file missing, as mentioned on the github</li>
+<li>I downloaded the files from the sandbox example
+<ul>
+<li>No error anymore, but it doesn’t show anything at the moment…</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p>UPDATE: the codesandbox worked on my phone, scanning the screen, but not with my laptop using webcam to scan image on my phone.</p>
+<ul>
+<li>So, maybe the problem was with using my phone to show the tracking image.</li>
+<li>I will test by deploying to vercel, whether it works with my phone.</li>
+</ul>
+</li>
+<li>
+<p>Problem with z-index of video:</p>
+<ul>
+<li>the video with the camera element, doesn’t show on my screen, since there is an automated z-index of -2, which puts the video view behind my body, which has a background color</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p>FIRST BREAKTHROUGH!!</p>
+<ul>
+<li>the react AR js example works on my Android phone on a hosted version on vercel!
+<ul>
+<li><a href="https://passion-project-y4sr.vercel.app/"><a href="https://passion-project-y4sr.vercel.app/">https://passion-project-y4sr.vercel.app/</a></a></li>
+</ul>
+</li>
+<li>This uses the built in example with the Hiro Marker</li>
+</ul>
+<p><img src="https://s3-us-west-2.amazonaws.com/secure.notion-static.com/ac4d008d-732c-4449-82aa-9a0facd92453/hiro.png" alt="hiro.png"></p>
+<p>NEXT:</p>
+<ul>
+<li>test with printed out version</li>
+<li>test my own tracking image → how to create the pattern?</li>
+</ul>
+<p>Making my own image markers for AR.js:</p>
+<ul>
+<li><a href="https://carnaux.github.io/NFT-Marker-Creator/#/"><a href="https://carnaux.github.io/NFT-Marker-Creator/#/">https://carnaux.github.io/NFT-Marker-Creator/#/</a></a>
+<ul>
+<li>results in fset, iset files → fit for Aframe in web, not for my react library wrapper</li>
+</ul>
+</li>
+<li><a href="https://jeromeetienne.github.io/AR.js/three.js/examples/marker-training/examples/generator.html"><a href="https://jeromeetienne.github.io/AR.js/three.js/examples/marker-training/examples/generator.html">https://jeromeetienne.github.io/AR.js/three.js/examples/marker-training/examples/generator.html</a></a>
+<ul>
+<li>
+<p>→ needs a thick border around it</p>
+</li>
+<li>
+<p>Attempt1:</p>
+<ul>
+<li>
+<p>FAILED</p>
+<p><img src="https://s3-us-west-2.amazonaws.com/secure.notion-static.com/d082ad4b-5b6f-482e-986f-0c9daee1e5d7/pattern-tracking-1.png" alt="pattern-tracking-1.png"></p>
+</li>
+</ul>
+</li>
+<li>
+<h2>Attempt2:</h2>
+</li>
+</ul>
+</li>
+</ul>
+<p>MARKER BASED vs NFT (Natural Feature tracking)</p>
+<ul>
+<li>I notice when trying to create my own markers, that there is a difference between marker based and NFT image tracking
+<ul>
+<li>Marker based is much more restricted
+<ul>
+<li>you need a very thick border, very limited</li>
+</ul>
+</li>
+<li>Nft should allow any type of picture
+<ul>
+<li>but I haven’t found a way to include it via the react-three-arjs library</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p>CONCLUSION OF TODAY:</p>
+<p>This hasn’t been the most encouraging day to say the least. I have not really achieved anything I imagined.</p>
+<ul>
+<li>The first library (mindAR) I tried, did not have any working result in the end.</li>
+<li>Ar js, via the react-three-arjs library was finally working, after a lot of trial and error. But only with the example given.</li>
+<li>I tried making my own markers (.patt files) to replace in the react-three-arjs example, but none of them worked. I also realised here that there is a difference between marker based and nft image tracking. And so far I only had an example for marker based, which is much more limiting in its images that you can choose. For example, needs a big border…</li>
+<li>There were a lot of errors behind the scenes in the libraries itself.</li>
+<li>Doesn’t work with my webcam + marker on phone.</li>
+<li>Works on phone with marker on laptop.</li>
+<li>React support seems very limited.</li>
+</ul>
+<p>PLAN:</p>
+<ul>
+<li>Try out the libraries directly in React, without the marker.</li>
+<li>Try out plain html examples, without react.</li>
+</ul>
+# Day 11 - 19/1/23
+
+## Day 11 - 19/1/23
+
+### 
+
+#### Features
+
+- How recently/frequently updated?
+- Github stats (how big is the community?)
+- Bundle size of packages
+- Side-by-side comparison of similar functions/features
+    - ease of implementation
+    - clarity of code
+    - length of code
+    - syntax?
+- Support/integration in other frameworks (mostly react/vanilla js?)
+- Keeping track of advantages/disadvantages I encounter.
+- Differences between the frameworks (without making a judgement about them already, just factual statements of differences)
+- Availability/clarity of Learning resources/documentation
+- Learning curve: Ease/Difficulty to learn
+    - Learning dependencies
+- Real world examples
+- github
+- open-source?
+- popularity
+    - google trends, NPM trends, and the Stackoverflow 2020 survey results
+    - =/= larger community!
+- community/resources
+    - spectrum chat
+    - gitter chat
+    - discord
+    - stackoverflow
+    - tutorials (paid/free), recentness of the tutorials
+- performance
+    - speed
+    - startup
+    - memory
+- Debugging?
+- Price
+- Device range
+- Time I spent on learning it?
+- Pre-required knowledge → can it be implemented in any/many frameworks?
+- personal opinion of preference?
+- download necessities?
+- Accuracy of image tracking
+- Limitations/conditions for tracking image look
+- Device range
+- How far can you go?
+- Possibilities/qualities of animations?
+- Internet speed dependency
+- Possibility/memory usage of local storage/offline use
+- what happens in darker rooms?
+- link to camera quality?
+- Permissions camera access
+- name
+- summary of goal/purpose
+- price
+- use cases?
+- community size
+- amount of libraries/tools on top of this framework
+
+### First AR experiments (webAR)
+
+1. MindAR
+
+[https://github.com/hiukim/mind-ar-js](https://github.com/hiukim/mind-ar-js)
+
+MindAR: 
+
+- Mentioned on AR js github as a new Open source AR library for the web, specifically for image tracking and face tracking.
+
+| Features | MindAR |
+| --- | --- |
+| Open source | yes |
+| Price | Free |
+| First release | 4/10/2021 |
+| Last release | 16/12/2022 |
+| Github stars | 1.4k |
+| Documentation | https://hiukim.github.io/mind-ar-js-doc/ 
+
+The documentation doesn’t seem all that big yet, but since this open source project is done by people who really seem to believe in making AR accessible for free on the web, the documentation that is there is very well structured and clear to read.
+
+Not a lot of examples as of now.
+
+Udemy course available: https://www.udemy.com/course/introduction-to-web-ar-development/?referralCode=D2565F4CA6D767F30D61 (€34,99)
+
+No code option for building Face Filters (MindAR Studio : https://studio.mindar.org/)
+
+Platform for creating and publishing Image Tracking AR. (Pictarize: https://pictarize.com/)
+
+Info about picking good tracking images (https://www.mindar.org/how-to-choose-a-good-target-image-for-tracking-in-ar-part-1/)
+Tool for compiling your image before hand, to reduce loading time:
+https://hiukim.github.io/mind-ar-js-doc/tools/compile/ |
+| Community | - fairly limited
+- Stackoverflow: https://stackoverflow.com/questions/tagged/mindar?tab=Newest 
+    - 6 questions, 2/6 answered
+    - max votes: 1
+    - max views: 518 |
+| Dependency on other frameworks | AFRAME |
+| Integration in other softwares | three.js, AFRAME, plain html,
+
+React: https://github.com/hiukim/mind-ar-js-react |
+| AR features | - Image Tracking
+- Face Tracking
+
+NO:
+- Location based
+- Marker tracking? |
+| Package size | Image Tracking and Face tracking are independently built, to minimise package size. Three js and AFRAME support are also built independently. |
+| Download options | HTML script, npm (depends on three js or AFRAME choice) |
+| Language | Javascript |
+| Underlying performance | Webgl (GPU) |
+| Ease of use | - no code options
+- choice between AFRAME or three js
+- Pure html is possible
+- Based on AFRAME, but no knowledge of AFRAME needed to use it.
+
+React: does not work |
+| Target Images | - Pre compile your images to reduce loading time
+      - Extract features
+      - possible to use multiple target images |
+| Pre-required knowledge | Very limited, in some cases some basic html knowledge is enough. Aframe knowledge is not necessary. |
+
+NOTE: The Pictarize platform gives a very easy way to achieve a no code result of image tracking! 
+
+- I tried this out, but it doesn’t seem to show the content on my chosen tracking image yet. Might just need to find a better way of placing the content?
+- You can use it for free, but with a water mark and the link you get for your example is not permanent.
+
+Simple code example in plain html:
+
+```markdown
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<script src="[https://aframe.io/releases/1.3.0/aframe.min.js](https://aframe.io/releases/1.3.0/aframe.min.js)"></script>
+<script src="[https://cdn.jsdelivr.net/npm/mind-ar@1.2.0/dist/mindar-image-aframe.prod.js](https://cdn.jsdelivr.net/npm/mind-ar@1.2.0/dist/mindar-image-aframe.prod.js)"></script>
+</head>
+<body>
+<a-scene mindar-image="imageTargetSrc: [https://cdn.jsdelivr.net/gh/hiukim/mind-ar-js@1.2.0/examples/image-tracking/assets/card-example/card.mind;"](https://cdn.jsdelivr.net/gh/hiukim/mind-ar-js@1.2.0/examples/image-tracking/assets/card-example/card.mind;%22) color-space="sRGB" renderer="colorManagement: true, physicallyCorrectLights" vr-mode-ui="enabled: false" device-orientation-permission-ui="enabled: false">
+<a-assets>
+<img id="card" src="[https://cdn.jsdelivr.net/gh/hiukim/mind-ar-js@1.2.0/examples/image-tracking/assets/card-example/card.png](https://cdn.jsdelivr.net/gh/hiukim/mind-ar-js@1.2.0/examples/image-tracking/assets/card-example/card.png)" />
+<a-asset-item id="avatarModel" src="[https://cdn.jsdelivr.net/gh/hiukim/mind-ar-js@1.2.0/examples/image-tracking/assets/card-example/softmind/scene.gltf](https://cdn.jsdelivr.net/gh/hiukim/mind-ar-js@1.2.0/examples/image-tracking/assets/card-example/softmind/scene.gltf)"></a-asset-item>
+</a-assets>
+ <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
+  <a-entity mindar-image-target="targetIndex: 0">
+    <a-plane src="#card" position="0 0 0" height="0.552" width="1" rotation="0 0 0"></a-plane>
+    <a-gltf-model rotation="0 0 0 " position="0 0 0.1" scale="0.005 0.005 0.005" src="#avatarModel" animation="property: position; to: 0 0.1 0.1; dur: 1000; easing: easeInOutQuad; loop: true; dir: alternate">
+  </a-entity>
+</a-scene>
+</body>
+</html>
+```
+
+IDEA: create multiple target images, with bad to good features for image tracking. See how well the image tracking goes in the different frameworks.
+
+Different print quality?
+
+Idea: Clickable download/screenshot button on the AR image.
+
+#### Creating/testing Tracking images
+
+I wanted to see how the choice of tracking image will affect the quality of the image tracking. So, using the image compiler from mindAR ([[compiler](https://github.com/ava-mc/passion-project/wiki/Daily-Log/%5B%3Chttps://hiukim.github.io/mind-ar-js-doc/tools/compile/%3E%5D(%3Chttps://hiukim.github.io/mind-ar-js-doc/tools/compile/%3E))]([https://hiukim.github.io/mind-ar-js-doc/tools/compile/](https://hiukim.github.io/mind-ar-js-doc/tools/compile/))), I wanted to see how the features would be analysed from different versions of an image:
+
+![tracking-1.png](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/f7511a8e-5a7c-469e-ba0f-4c4c7bc1f9a5/tracking-1.png)
+
+![Untitled](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/e29bbd5f-1cfb-4e02-b1cb-575530ba233f/Untitled.png)
+
+![tracking-2.png](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/45fd9850-82c7-4c22-b83b-c69ee6853e5f/tracking-2.png)
+
+![Untitled](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/552881f4-861f-4dfa-9213-57aff674aebc/Untitled.png)
+
+![tracking-3.png](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/e5d7baf2-6279-46e7-b49e-29c4cb532adb/tracking-3.png)
+
+![Untitled](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/935df526-a2f8-43f5-9281-b801c2839bb0/Untitled.png)
+
+![tracking-4.png](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/685c6862-1778-4b17-9965-dda742de0cd5/tracking-4.png)
+
+![Untitled](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/d0555bfd-6c04-410e-93a8-5c5d2b562e26/Untitled.png)
+
+![tracking-5.png](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/b0b05d19-c31f-41be-a616-c5c245e5bc9f/tracking-5.png)
+
+![Untitled](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/984aeff5-ccb4-4608-88f3-ce03525d8dee/Untitled.png)
+
+Seems like the color doesn’t really matter all that much. But, the border around the image makes a big difference. Without it, it doesn’t have any bounding markers.
+
+#### First experiment: MindAR with AFRAME
+
+- Download npm packages
+    
+    ```markdown
+    npm i mind-ar --save
+    npm i aframe --save
+    ```
+    
+- Step 1: Static example for react
+    - https://github.com/hiukim/mind-ar-js-react
+        - Error: ‘self is not defined’
+            
+            ![Untitled](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/eaf86126-8d29-4b88-8c8c-b97b55b0e34d/Untitled.png)
+            
+            - Looking for solution:
+                - [https://github.com/Splidejs/splide/issues/252](https://github.com/Splidejs/splide/issues/252)
+                    - Seems like the issue is that ‘self’ is not available to node, but there is a node-self package
+                - [https://www.npmjs.com/package/node-self?activeTab=readme](https://www.npmjs.com/package/node-self?activeTab=readme)
+                    - npm i node-self
+            - New error:
+                - document is not defined.
+                - Does this mean it is a hydration issue again?
+                    - Let’s try the dynamic loading again
+            - The dynamic loading seems to work, now there’s a new issue:
+                - 
+                
+                ![Untitled](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/6c43908d-6d54-436a-9ab5-90dc2abbf219/Untitled.png)
+                
+            - The example does not seem up to date with the current version of the library
+                - I can’t seem to solve the issue myself and the documentation/community is lacking as of now.
+                - Maybe I will try a pure html example lateron.
+        - Final try: unistall npm mind-ar package and install the version that was used in the example. (version 1.0.0)
+            - It gives the same issue, so this is no help
+        - I really tried to look into the structure of the elements that are given, but it seems that there are a lot of behind the scenes issues, that I have no control over. So, for now, I will not look into this library any further.
+        
+        1. AR.js
+        
+        Since this is one of the free frameworks I wanted to try, I will start with this one, as I won’t have to worry about any trial period running out of time.
+        
+        [https://github.com/AR-js-org/AR.js](https://github.com/AR-js-org/AR.js)
+        
+        AR js: 
+        
+        - lightweight library for AR on the web
+        - Image tracking, Location based AR & Marker tracking
+        - 
+        
+        | Features | AR js |
+        | --- | --- |
+        | Open source | yes |
+        | Price | Free |
+        | First release |  |
+        | Last release | 29/12/2022 |
+        | Github stars | 4.3k on their new github project (https://github.com/AR-js-org/AR.js), 15.7k on their old github project (https://github.com/jeromeetienne/AR.js) |
+        | Documentation | - Official documentation: https://ar-js-org.github.io/AR.js-Docs/ 
+        -github: https://github.com/AR-js-org/AR.js  |
+        | Community | 
+        
+        - Stackoverflow (https://stackoverflow.com/search?q=AR.js) 
+            - 500 questions
+            - max 78 votes
+            - max 39k views
+        
+        - Codesandbox examples (speific react-three-arjs) https://codesandbox.io/examples/package/@artcom/react-three-arjs |
+        | Dependency on other frameworks | AFRAME, three js |
+        | Integration in other softwares | pure html, React, Vue, Next
+        
+        React:
+        - wrapper for react, based on react-three-fiber: https://github.com/artcom/react-three-arjs
+         |
+        | AR features | - Image Tracking
+        - Face Tracking
+        - Location based
+        - Marker tracking? |
+        | Package size | Different build per option (three js or AFRAME + time of AR tracking) |
+        | Download options | npm, cdn |
+        | Language | Javascript |
+        | Underlying performance | webgl, webrtc |
+        | Ease of use |  |
+        | Target images | https://github.com/Carnaux/NFT-Marker-Creator/wiki/Creating-good-markers 
+           - visual complexity: more features to recognise, gives better result
+           - resolution
+           - physical marker: distance to camera, well-printed colours on paper that opaque, on screens you need to consider the luminosity, resolution of the camera, luminosity of the environment |
+        | Pre-required knowledge | Aframe, three js |
+        
+        ```markdown
+        | First Header  | Second Header |
+        | ------------- | ------------- |
+        | Content Cell  | Content Cell  |
+        | Content Cell  | Content Cell  |
+        ```
+        
+        REQUIREMENTS/RESTRICTIONS OF AR.JS ([https://ar-js-org.github.io/AR.js-Docs/](https://ar-js-org.github.io/AR.js-Docs/))
+        
+        Some requirements and known restrictions are listed below:
+        
+        - It works on every phone with [[webgl](http://caniuse.com/#feat=webgl)](http://caniuse.com/#feat=webgl) and [[webrtc](http://caniuse.com/#feat=stream)](http://caniuse.com/#feat=stream).
+        - Marker based tracking is very lightweight, while Image Tracking is more CPU consuming
+        - Location-based AR will not work correctly on Firefox, due to the inability to obtain absolute device orientation (compass bearing)
+        - On device with multi-cameras, Chrome may have problems on detecting the right one. Please use Firefox if you find that AR.js opens on the wrong camera. There is an open issue for this.
+        - To work with Location Based feature, your phone needs to have GPS sensors
+        - Please, read carefully any suggestions that AR.js pops-up -as alerts- for Location Based on iOS, as iOS requires user actions to activate geoposition Access to the phone camera or to camera GPS sensors, due to major browsers restrictions, can be done only under https websites.
+        
+        Experiment with AR.js
+        
+        - npm install
+            
+            ```markdown
+            npm install @ar-js-org/ar.js
+            ```
+            
+        - wrapper for react:
+            - https://github.com/artcom/react-three-arjs
+                - `npm i @artcom/react-three-arjs`
+                
+                (dependency warnings again)
+                
+                - problem: module not found
+                    - Extra packages needed:
+                        - [https://codesandbox.io/s/jolly-hodgkin-ssu33?file=/package.json:407-412](https://codesandbox.io/s/jolly-hodgkin-ssu33?file=/package.json:407-412)
+                        - @ar-js-org/ar.js
+                        - @react-three/fiber
+                        - core-js
+                        - three
+                - Again same error as before: needs to access client only properties → use dynamic wrapper
+                - New error:
+                    
+                    ![Untitled](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/df9bc893-c541-4037-ac41-bfeabb165870/Untitled.png)
+                    
+                    → again seems to be an error behind the scenes in the library
+                    
+                    - Maybe a camera_para.dat file missing, as mentioned on the github
+                    - I downloaded the files from the sandbox example
+                        - No error anymore, but it doesn’t show anything at the moment…
+                - UPDATE: the codesandbox worked on my phone, scanning the screen, but not with my laptop using webcam to scan image on my phone.
+                    - So, maybe the problem was with using my phone to show the tracking image.
+                    - I will test by deploying to vercel, whether it works with my phone.
+                - Problem with z-index of video:
+                    - the video with the camera element, doesn’t show on my screen, since there is an automated z-index of -2, which puts the video view behind my body, which has a background color
+
+FIRST BREAKTHROUGH!!
+
+- the react AR js example works on my Android phone on a hosted version on vercel!
+    - [https://passion-project-y4sr.vercel.app/](https://passion-project-y4sr.vercel.app/)
+- This uses the built in example with the Hiro Marker
+
+![hiro.png](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/ac4d008d-732c-4449-82aa-9a0facd92453/hiro.png)
+
+NEXT: 
+
+- test with printed out version
+- test my own tracking image → how to create the pattern?
+
+Making my own image markers for AR.js:
+
+- [https://carnaux.github.io/NFT-Marker-Creator/#/](https://carnaux.github.io/NFT-Marker-Creator/#/)
+    - results in fset, iset files → fit for Aframe in web, not for my react library wrapper
+- [https://jeromeetienne.github.io/AR.js/three.js/examples/marker-training/examples/generator.html](https://jeromeetienne.github.io/AR.js/three.js/examples/marker-training/examples/generator.html)
+    - → needs a thick border around it
+    - Attempt1:
+        - FAILED
+            
+            ![pattern-tracking-1.png](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/d082ad4b-5b6f-482e-986f-0c9daee1e5d7/pattern-tracking-1.png)
+            
+    - Attempt2:
+        - 
+
+MARKER BASED vs NFT (Natural Feature tracking)
+
+- I notice when trying to create my own markers, that there is a difference between marker based and NFT image tracking
+    - Marker based is much more restricted
+        - you need a very thick border, very limited
+    - Nft should allow any type of picture
+        - but I haven’t found a way to include it via the react-three-arjs library
+
+CONCLUSION OF TODAY:
+
+This hasn’t been the most encouraging day to say the least. I have not really achieved anything I imagined.
+
+- The first library (mindAR) I tried, did not have any working result in the end.
+- Ar js, via the react-three-arjs library was finally working, after a lot of trial and error. But only with the example given.
+- I tried making my own markers (.patt files) to replace in the react-three-arjs example, but none of them worked. I also realised here that there is a difference between marker based and nft image tracking. And so far I only had an example for marker based, which is much more limiting in its images that you can choose. For example, needs a big border…
+- There were a lot of errors behind the scenes in the libraries itself.
+- Doesn’t work with my webcam + marker on phone.
+- Works on phone with marker on laptop.
+- React support seems very limited.
+
+PLAN:
+
+- Try out the libraries directly in React, without the marker.
+- Try out plain html examples, without react.
