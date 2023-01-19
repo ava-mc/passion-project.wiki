@@ -1100,9 +1100,9 @@ MindAR:
 | |Udemy course available: https://www.udemy.com/course/introduction-to-web-ar-development/?referralCode=D2565F4CA6D767F30D61 (€34,99)|
 | |No code option for building Face Filters (MindAR Studio : https://studio.mindar.org/)|
 | |Platform for creating and publishing Image Tracking AR. (Pictarize: https://pictarize.com/)|
-| |Info about picking good tracking images (https://www.mindar.org/how-to-choose-a-good-target-image-for-tracking-in-ar-part-1/)
-Tool for compiling your image before hand, to reduce loading time:
-https://hiukim.github.io/mind-ar-js-doc/tools/compile/ |
+| |Info about picking good tracking images (https://www.mindar.org/how-to-choose-a-good-target-image-for-tracking-in-ar-part-1/)|
+| |Tool for compiling your image before hand, to reduce loading time:|
+| | https://hiukim.github.io/mind-ar-js-doc/tools/compile/ |
 | Community | - fairly limited |
 | |- Stackoverflow: https://stackoverflow.com/questions/tagged/mindar?tab=Newest |
 |  |    - 6 questions, 2/6 answered|
