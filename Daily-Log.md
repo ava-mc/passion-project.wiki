@@ -1364,3 +1364,110 @@ PLAN:
 - Try out the libraries directly in React, without the marker.
 - Try out plain html examples, without react.
 - Look into A-frame, as all of the examples so far rely on it.
+
+
+
+
+## Day 12 - 20/1/23
+
+Let’s start fresh today.
+
+What I want to do today:
+
+- Try an example with Aframe in React
+- Try the examples of yesterday in plain html
+- Try to use the nft instead of the marker images
+
+### Trying out the nft image tracking in React
+
+Yesterday, I tried out the AR js library in my React project. This didn’t go as planned, and I only found an example with a marker images, which is very limited in its design options (thick border, …).
+
+So, I want to see if it is possible to go the NFT (Natural Feature Tracking) route. ([https://ar-js-org.github.io/AR.js-Docs/image-tracking/](https://ar-js-org.github.io/AR.js-Docs/image-tracking/)) ([https://github.com/Carnaux/NFT-Marker-Creator/wiki/Creating-good-markers](https://github.com/Carnaux/NFT-Marker-Creator/wiki/Creating-good-markers))
+
+To try this, I will see if I can use the AR.js with Aframe in React.
+
+1. Creating an nft image
+    - [https://carnaux.github.io/NFT-Marker-Creator/#/](https://carnaux.github.io/NFT-Marker-Creator/#/)
+2. Test 1 of nft in react:
+    - Packages
+        - @ar-js-org/ar.js
+        - aframe
+3. Error
+    - ‘Assertion failed: console.assert’
+    - [https://stackoverflow.com/questions/74465462/ar-js-es6-ar-js-org-ar-js-npm-gives-assertion-failed-console-assert-error](https://stackoverflow.com/questions/74465462/ar-js-es6-ar-js-org-ar-js-npm-gives-assertion-failed-console-assert-error)
+4. I have tried many ways to use this example https://github.com/FollowTheDarkside/arjs-image-tracking-sample, but nothing worked for me.
+
+### Going back to the hiro marker example with react-three-arjs
+
+- The built in Hiro example works. However, the image tracking is very inconsistent. And it seems that if they lost the images, you need to ‘retrigger’ finding it again, by for example placing something in from of your camera and then removing it again to see the marker image. So, it feels like it needs an extra push to register the marker again.
+- The example with the given Hiro marker worked, but I still haven’t gotten my own custom marker to work with the example.
+    
+    <img width="428" alt="image" src="https://user-images.githubusercontent.com/91590248/213775670-8df69227-4e5d-4932-bbd7-e57297fd8c8c.png">
+    
+- Simply replacing the patternUrl with my own url is not enough
+- I found this example within an example of react wrapper for aframe
+    
+    [https://codesandbox.io/s/react-ar-js-forked-q5xd3x?file=/src/App.js:336-487](https://codesandbox.io/s/react-ar-js-forked-q5xd3x?file=/src/App.js:336-487)
+    
+    ```markdown
+    <a-marker-camera
+    preset="custom"
+    type="pattern"
+    url="patterns/mypattern.patt"
+    ></a-marker-camera>
+    ```
+    
+    - Replacing ARMarker with this, gives an error:
+        
+       <img width="330" alt="image" src="https://user-images.githubusercontent.com/91590248/213775777-c160572b-f282-47af-b97b-79650c4135c3.png">
+        
+    - let’s try the suggested solution by ‘extending’ components
+        - [https://docs.pmnd.rs/react-three-fiber/api/objects#using-3rd-party-objects-declaratively](https://docs.pmnd.rs/react-three-fiber/api/objects#using-3rd-party-objects-declaratively)
+
+Note: I found it very annoying that I could only test with my phone if I deploy my code, since the webrtc needs https to run. So, I tried a way to run my [[localhost](http://localhost/)](http://localhost) on https, so I can access it via my IP address on my phone via https.
+
+I followed the steps from [[this medium article](https://medium.com/@greg.farrow1/nextjs-https-for-a-local-dev-server-98bb441eabd7)](https://medium.com/@greg.farrow1/nextjs-https-for-a-local-dev-server-98bb441eabd7) and it worked!
+
+### Aframe basics
+
+- Since so many open source AR libraries seem to based on Aframe, I feel like I need to get more familiar with some of the basics first before I can move further in this project.
+
+Coach meeting
+
+- Maybe try basic vanilla js examples
+- Try AR.js without the wrapper
+- Maybe Aframe instead AR.JS
+- pure html
+    - A-frame
+- mindar in html
+- AR js html
+- Aframe (custom markers)
+- Aframe vs AR js
+- look for basic ar.js tutorial on youtube
+
+### Starting over with MindAR in pure html
+
+[https://hiukim.github.io/mind-ar-js-doc/quick-start/overview](https://hiukim.github.io/mind-ar-js-doc/quick-start/overview)
+
+1. The basic html example works!
+2. Using a different gltf model works as well!
+3. Trying to pick the model via the query string!
+    - First problem: I want to select the model tag via ‘getElementById’, but it isn’t loaded yet when ‘getElementById’ gets called, so we get null.
+        - Fix: DOMContentLoaded event on window!
+            - [https://developer.mozilla.org/en-US/docs/Web/API/Window/DOMContentLoaded_event](https://developer.mozilla.org/en-US/docs/Web/API/Window/DOMContentLoaded_event)
+    - Final:
+        - Preload all your model assets via the <a-asset> tag from the mindAR library
+        - Pick the used model src (linked to one of the assets via id) based on the query string
+        
+        <img width="656" alt="image" src="https://user-images.githubusercontent.com/91590248/213775832-d87f5c5a-8a4b-4b5b-af82-e0dfef01935c.png">
+        
+    - Deployment test:
+        - I tried deploying the result on filezilla, but when I went to this site, I got the weird error ‘failed to launch’, saying my device isn’t compatible, and to use chrome for Android, but that is exactly what I was using to check it.
+            - In the console I read : ‘getGamepad will now require Secure Context’
+        - Solution:
+            - apparently it automatically went to http instead of https, over https it works fine!
+    
+    CONCLUSION: FIRST WORKING EXAMPLE!!!!
+    
+
+1. Trying my own tracking image
