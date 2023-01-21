@@ -80,3 +80,11 @@
     - Good that you thought about it already. Just see what is possible when you are trying it out.
 - Next meeting: Friday. Next week: Wednesday online. Still need to check for final week with the Integration Juries of the first years.
 - I seem to be on track.
+
+### Coach meeting - 20/1/23
+
+- Maybe try basic vanilla js examples
+- Try AR.js without the wrapper
+- Maybe Aframe instead AR.JS
+- Try in pure html. Work from fixed example and add the customisations you need step by step.
+- look for basic ar.js tutorial on youtube
