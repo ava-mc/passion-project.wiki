@@ -1618,3 +1618,37 @@ Things to keep an eye out for
 
 - Which type of images work best?
 - How much battery is used.
+
+
+### Trying mindAR in react again
+
+Since I have a working html example again, it should be possible to put this in react. So, let’s try this again. 
+
+1. create-react-app
+    - To try this step-by-step again, I will start by putting my working example in a new create-react-app project, to not have any issues with SSR yet.
+    - [https://www.npmjs.com/package/mind-ar](https://www.npmjs.com/package/mind-ar)
+        - npm install mind-ar
+            - [https://hiukim.github.io/mind-ar-js-doc/installation-v1-1-x](https://hiukim.github.io/mind-ar-js-doc/installation-v1-1-x)
+        - trying the first example again
+            - I get a lot of warnings, but no errors
+            - The camera is strangely cut-off
+            - no AR effect happens when scanning the image, but also no errors
+        - Test: installing the same version of a-frame as my working example (1.3.0)
+            - Result: no difference
+        - I really can’t seem to figure it out.
+        - There is an example of mindAR in View, maybe I can find some help there.
+2. Starting over:
+    - Found a working sandbox example!
+        - [https://codesandbox.io/s/mind-ar-react-tt9wgq?file=/src/App.js](https://codesandbox.io/s/mind-ar-react-tt9wgq?file=/src/App.js)
+        - Download folder and just try to make it work on my computer.
+            - It does, so why? Why didn’t my example work…
+            - copying the files to my own project, breaks it again?
+            - Is it because of the package versions?
+                - I broke my project trying to go back to older packages
+                - Just changing version of aframe and mind-ar was not enough, so it must be something else. Maybe react version or node version?
+
+SOME FINDINGS SO FAR:
+
+- mindAR is a great library for simple plain html apps
+- including it in react is really not easy. There is 1 example of it on the documentation site of mindAR, but this is outdated and does not work with the current version of react/afram/mindAR.
+-
