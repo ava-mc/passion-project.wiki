@@ -138,3 +138,61 @@ At this point I have set-up the same basic app in React Native and React (Next J
 - Chrome pdf download on iOS
     - since each pdf gets the same name right now, it overwrites the downloaded file. So maybe, it’s better to add some sort of time stamp to it, so that you could create more than 1 card and download them all.
 - In general: In native app, you only need to give permission once.
+
+
+### First AR experience
+#### [mindAR](https://github.com/hiukim/mind-ar-js)
+The plan was to first try out the free, open source AR.js library, to try out a first experiment with webAR. On the current github page of AR.js, one of the first things to read, was that there was a great, more recent library called 'mindAR', based on AR.js, which should be great for image tracking and face tracking. Since I am interested in images tracking, I decided to check it out. 
+
+At first glance, it looked like a small and new, but promising library. The documentation is still rather limited, the community is very small, but the explanation and guide on their site was very clear. The focus was mostly on the ease of use via plain html examples, using cdn to load the necessary libraries (mindaAR AND Aframe). 
+
+I was eager to try it out, and since they mentioned that you could now also use the library via npm packages, I immediately tried to fit it inside my current working next js app. This proved to be my first major set-back. There seemed to be a lot of underlying issues behind the scenes trying to make the basic example work in react. And since the community is very small, I did not find any resources to really help with this.
+
+
+#### [AR.js](https://ar-js-org.github.io/AR.js-Docs/)
+After the discouraging experience with mindAR, I decided to take a step back to my initial plan: AR.js. This library is already much more used and has a bigger community than mindAR. However, I find the current documentation rather lacking. The explanation on the documentation site is very limited. And sometimes left me with more questions than answers:
+
+- What is this 'A-frame' that keeps coming up and how does AR.js even differ from it?
+
+   AR.js provides 2 options: based on A-frame or THREE.js. Most examples use the A-frame version. (https://aframe.io/)
+
+- Is image tracking not the same as marker based tracking?
+
+    On the documentation of AR.js you find a distinction between marker tracking and NFT (natural feature tracking) image tracking. This confused me a bit, as I was under the impression that Image tracking was a form of marker tracking. But here they make a distinction: markers are more limited. They can be QR codes, bar codes or square, simple, high contrast, simple drawings with a notable thick border. 
+
+
+With the larger community and the more wide-spread use of the library, I was optimistic to get a working example in react. I even found a react wrapper (https://github.com/artcom/react-three-arjs). This gave me a first working example, with a preset Hiro marker and a simple green cube (https://passion-project-y4sr.vercel.app/ARSystem). The marker used: 
+
+<img width="200" alt="image" src="https://user-images.githubusercontent.com/91590248/213878156-3df26daa-0930-402b-af83-1edf0d6702ea.png">
+
+
+
+ However, again a set-back: when wanting to use my own custom marker, I could not get an example to work.
+
+The markers also seemed much too limiting to me, so the nft image tracking was still on my mind. However, in the react library I had found, there was no mention about the nft options from AR.js.
+
+I tried making AR.js work without the react wrapper, but still no working example came out of it. 
+
+
+#### Asking for help
+At this low point of not really getting anywhere decent, I could have a chat with my coach. To try to get some overview back, we tried starting from scratch with a quick example from AR.js in plain html. However, even their built in example was not working at the moment (most probably because of an underlying dependency on heroku for some of their assets, and Heroku recently revoked their free plan).
+
+Even-though we didn't exactly get further than before, it was encouraging to know that we both had some of the same struggles with the AR.js library, their limited documentation and nft vs marker confusion.
+
+We decided it was best to start fresh, and really try to just make a plain html example to work, no react yet, and work our way up from there.
+
+
+#### Starting over
+A new day, a new start. I still had the easy html examples in mind that were mentioned all over the mindAR documentation site, so I felt like this was a good place to start again, just in plain and simple html. And what would you know, it worked! And it was just as easy as they made out to be actually. The structure is straightforward, clear, and you can easily understand it without a big background in A-frame.
+
+Doing customisations also worked very easily. I was able to get a working example, using my own images (pre-compiled using the very handy tool from mindAR itself: https://hiukim.github.io/mind-ar-js-doc/tools/compile). This tool precompiles your images, so you can easily used your own tracking images, without needing a lot of loading time on your site itself to compile them. The compiler gives you a xx.mind file with all the info needed. You don't need to worry about the details, you just drag and drop your file, and there you have it. You can even compile multiple images at once into 1 single file and access the tracking info via the right tracking-index. 
+
+I ended up with a working example where I could pick a tracking image, a 3D model and set a personal text-message via the query string of my site. So, this was a very promising example. The result can be found here:
+
+https://ava-mc.be/mindar-example/?model=1&image=0&message=this+is+my+message
+
+[mindar-example.mp4](https://user-images.githubusercontent.com/91590248/213866297-952866bc-ee40-499c-a81b-7fd36a35b5a8.mp4)
+
+
+#### Back to react
+Hopeful, with my first decently working example in plain html, I figured the step to react again, would be not that difficult, but here I hit a wall again. I found 1 working sandbox example, but it was rather old, and trying to use the exact same structure in a new react project (via creat-react-app), gave the exact same errors as when I first tried making mindAR work with react. So, still some more work to do!
