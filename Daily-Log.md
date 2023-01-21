@@ -1607,6 +1607,13 @@ Coach meeting
 
 [https://ava-mc.be/mindar-example/?model=1&image=0&message=this+is+my+message](https://ava-mc.be/mindar-example/?model=1&image=0&message=this+is+my+message)
 
+
+[mindar-example.mp4](https://user-images.githubusercontent.com/91590248/213866297-952866bc-ee40-499c-a81b-7fd36a35b5a8.mp4)
+
+
+
+
+
 Things to keep an eye out for
 
 - Which type of images work best?
