@@ -187,7 +187,7 @@ A new day, a new start. I still had the easy html examples in mind that were men
 
 Doing customisations also worked very easily. I was able to get a working example, using my own images (pre-compiled using the very handy tool from mindAR itself: https://hiukim.github.io/mind-ar-js-doc/tools/compile). This tool precompiles your images, so you can easily used your own tracking images, without needing a lot of loading time on your site itself to compile them. The compiler gives you a xx.mind file with all the info needed. You don't need to worry about the details, you just drag and drop your file, and there you have it. You can even compile multiple images at once into 1 single file and access the tracking info via the right tracking-index. 
 
-I ended up with a working example where I could pick a tracking image, a 3D model and set a personal text-message via the query string of my site. So, this was a very promising example. The result can be found here:
+I ended up with a working example where I could pick a tracking image, a 3D model and set a personal text-message via the query string of my site. I can even show an overlay preview that indicates which tracking image you should hold in front of the camera, so it is more clear to the user. So, this was a very promising example. The result can be found here:
 
 https://ava-mc.be/mindar-example/?model=1&image=0&message=this+is+my+message
 
