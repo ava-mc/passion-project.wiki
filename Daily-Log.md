@@ -1470,4 +1470,144 @@ Coach meeting
     CONCLUSION: FIRST WORKING EXAMPLE!!!!
     
 
-1. Trying my own tracking image
+
+
+
+## Day 13 - 21/1/23
+
+### More customisation for pure html MindAR example
+
+1. Using own tracking images
+    - The documentation of mindAR provides info about pre-compiling your tracking images, to diminish loading time.
+    - https://hiukim.github.io/mind-ar-js-doc/quick-start/compile
+    - They even have their own tool to do this: https://hiukim.github.io/mind-ar-js-doc/tools/compile/
+        - I tried out 2 images:
+            
+           
+<img width="516" alt="image" src="https://user-images.githubusercontent.com/91590248/213866251-5726cf41-7d61-4251-9207-b35529189a3e.png">
+
+        
+        The accuracy for both is quite good.
+        
+        - Color vs black/white doesn’t matter
+        - shape doesn’t matter
+        
+        - Easy change to custom tracking image:
+        
+        ```markdown
+        <a-scene mindar-image="imageTargetSrc: assets/custom/lego.mind" color-space="sRGB" renderer="colorManagement: true, physicallyCorrectLights" vr-mode-ui="enabled: false" device-orientation-permission-ui="enabled: false">
+        ```
+        
+        Only thing I needed to change was the imageTargetSrc to the path to my own compiled images.
+        
+    - Selecting the tracking images via the query
+        - Works again! Very similar to how we did the 3D model selection via query.
+    - Tracking multiple images at once? ([https://hiukim.github.io/mind-ar-js-doc/examples/multi-tracks](https://hiukim.github.io/mind-ar-js-doc/examples/multi-tracks)) ([https://hiukim.github.io/mind-ar-js-doc/examples/multi-targets](https://hiukim.github.io/mind-ar-js-doc/examples/multi-targets))
+        - I think the previous image selection can be done as well by using the targetIndex. If you compile multiple images at once, it should all be in the same file?
+            - This works!
+                - If you compile multiple images at once via the image compiler of MindAR, you can witch between which target image is chosen, by using the TargetIndex property.
+                    
+                    ```html
+                    <a-entity id="target" mindar-image-target="targetIndex: 0">
+                            <a-plane src="#card" position="0 0 0" height="0.552" width="1" rotation="0 0 0"></a-plane>
+                            <a-gltf-model id="avatarModel" rotation="0 0 0 " position="0 0 0.1" scale="0.005 0.005 0.005" src="#avatarModel" animation="property: position; to: 0 0.1 0.1; dur: 1000; easing: easeInOutQuad; loop: true; dir: alternate">
+                          </a-entity>
+                    ```
+                    
+        - Also possible to use multiple images at once and show all effects at the same time: via the ‘MaxTrack’ property
+            
+            ```markdown
+            <a-scene mindar-image="imageTargetSrc: [https://cdn.jsdelivr.net/gh/hiukim/mind-ar-js@1.2.0/examples/image-tracking/assets/band-example/band.mind](https://cdn.jsdelivr.net/gh/hiukim/mind-ar-js@1.2.0/examples/image-tracking/assets/band-example/band.mind); maxTrack: 2" color-space="sRGB" renderer="colorManagement: true, physicallyCorrectLights" vr-mode-ui="enabled: false" device-orientation-permission-ui="enabled: false">
+            ```
+            
+2. Adding own text message overlay in 3D.
+    - Since I allow for customisation by the user of which text message is shown on the mystery mail, I want to see if there is an easy way to add a textual element, based on your input.
+    - I can’t find an example of some sort of text tag on their documentation site directly, but I know it should be possible, since they use it in their no-code pictarize example.
+    - Found an example:
+        - [https://hiukim.github.io/mind-ar-js-doc/samples/advanced.html](https://hiukim.github.io/mind-ar-js-doc/samples/advanced.html)
+        - They use an <a-text> tag
+        
+        ```markdown
+        <a-text value="Portfolio" color="black" align="center" width="2" position="0 0.4 0" text=""></a-text>
+        ```
+        
+        - value is just the text you want to display?
+        - I think this is an A-frame element, so let’s look for some more info there.
+            - [https://github.com/aframevr/aframe/blob/master/docs/primitives/a-text.md](https://github.com/aframevr/aframe/blob/master/docs/primitives/a-text.md)
+                - simple <a-text> tag works!
+                - Can we add a background?
+                    - On the previous source, I found an example that uses an <a-entity> to set a text linked to a geometry (the colored plane background) and make sure the geometry will fit the text size, so a long text will give a bigger geometry, so that the background fits the plane.
+                    
+                    ```
+                    <a-entity
+                           id="text"
+                      geometry="primitive: plane; height: auto; width: auto"
+                      material="color: blue"
+                      position="0.4 .4 0.4"
+                      text="width: 1; value: Choose your message; wrapCount: 20; align: center"></a-entity>
+                    ```
+                    
+            - [https://www.npmjs.com/package/aframe-text-geometry-component](https://www.npmjs.com/package/aframe-text-geometry-component)
+                - doesn’t work. Might be working with an older version of aframe
+
+3. Adding some UI
+
+- Tracking image preview to guide the user
+    - You can customise the UI of the scanning phase
+        - [https://hiukim.github.io/mind-ar-js-doc/samples/advanced.html](https://hiukim.github.io/mind-ar-js-doc/samples/advanced.html)
+        - [https://hiukim.github.io/mind-ar-js-doc/examples/custom-ui](https://hiukim.github.io/mind-ar-js-doc/examples/custom-ui)
+    - How?
+        - You basically define an element with id and use that id to reference to in your <a-scene> scanningUI property.
+            
+            ```html
+            <img id="example-image" class="hidden" src="https://cdn.jsdelivr.net/gh/hiukim/mind-ar-js@1.2.0/examples/image-tracking/assets/card-example/card.png" />
+            
+                <a-scene id="tracking-image" mindar-image="imageTargetSrc: assets/custom/multi.mind; uiScanning: #example-image" color-space="sRGB" renderer="colorManagement: true, physicallyCorrectLights" vr-mode-ui="enabled: false" device-orientation-permission-ui="enabled: false">
+            ```
+            
+        - NOTE: You do need to add a class ‘hidden’ with display set to none, but then mindAR knows what to do with the scanning UI (hides it when he recognises the tracking image and puts your 3D assets on top of it)
+            
+            ```html
+            <style>
+                    #example-image {
+                        width: 70vw;
+                        height: auto;
+                        opacity: .5;
+                        position: absolute;
+                        left: 50vw;
+                        top: 50vh;
+                        transform: translate(-50%, -50%);
+                  }
+                  #example-image.hidden {
+                    display: none;
+                  }
+                </style>
+            ```
+            
+1. Adjusting the overlay images
+    - I made sure the image that gets overlayed in AR is the image you had chosen as tracking image and keeps its own ratio.
+        
+        ```
+        //using multitracking to select the target through the index
+                        const $target = document.getElementById('target'); 
+                        $target.setAttribute('mindar-image-target', `targetIndex: ${trackingImage}`);
+        
+                        const $exampleImage =  document.getElementById('example-image'); 
+                        $exampleImage.setAttribute('src', `assets/img/${trackingImages[trackingImage]}.png`);
+        
+                        const $image = document.getElementById(`image-${trackingImage}`);
+                        const ratio = $image.height/$image.width;
+                        const $overlayImage =  document.getElementById('overlay-image'); 
+                        $overlayImage.setAttribute('src', `#image-${trackingImage}`);
+                        $overlayImage.setAttribute('height', `${ratio}`);
+        ```
+        
+    - (Note: I needed to fix some image loading issues, by adding an extra window load event)
+2. Result
+
+[https://ava-mc.be/mindar-example/?model=1&image=0&message=this+is+my+message](https://ava-mc.be/mindar-example/?model=1&image=0&message=this+is+my+message)
+
+Things to keep an eye out for
+
+- Which type of images work best?
+- How much battery is used.
