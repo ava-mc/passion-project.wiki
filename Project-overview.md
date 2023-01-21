@@ -196,3 +196,9 @@ https://ava-mc.be/mindar-example/?model=1&image=0&message=this+is+my+message
 
 #### Back to react
 Hopeful, with my first decently working example in plain html, I figured the step to react again, would be not that difficult, but here I hit a wall again. I found 1 working sandbox example, but it was rather old, and trying to use the exact same structure in a new react project (via creat-react-app), gave the exact same errors as when I first tried making mindAR work with react. So, still some more work to do!
+
+
+#### Short overview of this week
+|features| mindAR | AR.js|
+|-----|-----|-----|
+|Community|.  |.  |
