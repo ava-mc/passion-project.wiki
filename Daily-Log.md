@@ -1732,3 +1732,6 @@ It seems the thickness of the border plays the biggest role in whether the marke
 But, the contrast also seems to matter. These markers did not work, despite the .5 border ratio:
 
 <img width="643" alt="image" src="https://user-images.githubusercontent.com/91590248/214064441-7caf81fb-88b8-4c93-9a91-a1770e72d6c8.png">
+
+
+NOTE: I did notice a small syntax difference in AR.js vs mindAR: the default rotation settings differ with 90 degrees. I had to rotate my model and text 90 degrees to get the parallel front-view that was default in mindAR.
