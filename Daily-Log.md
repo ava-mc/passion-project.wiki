@@ -1650,5 +1650,85 @@ Since I have a working html example again, it should be possible to put this in 
 SOME FINDINGS SO FAR:
 
 - mindAR is a great library for simple plain html apps
-- including it in react is really not easy. There is 1 example of it on the documentation site of mindAR, but this is outdated and does not work with the current version of react/afram/mindAR.
+- including it in react is really not easy. There is 1 example of it on the documentation site of mindAR, but this is outdated and does not work with the current version of react/aframe/mindAR.
 -
+
+
+
+
+## Day 15 - 23/1/23
+
+### Trying mindAR in old version of React
+
+The only working example I found on codesandbox ([https://codesandbox.io/s/mind-ar-react-tt9wgq](https://codesandbox.io/s/mind-ar-react-tt9wgq)) was made with older versions of the packages. And before I just start working from the existing example in the set up project, I want to try a last time to set up my own react project, with an old react version, and then incorporate the mindAR example I found.
+
+[https://stackoverflow.com/questions/46566830/how-to-use-create-react-app-with-an-older-react-version](https://stackoverflow.com/questions/46566830/how-to-use-create-react-app-with-an-older-react-version) 
+
+I found what might have been the issue with the earlier project I tried to set up myself with older version of react and the other packages. (react-dom instead of react-dom/client)
+
+- No errors so far for the normal react project with older version of react
+- Now I want to use the older versions of aframe and mindAR to test the example from before.
+    - aframe@1.2.0
+    - mindar@1.0.0
+        - No errors, but doesn’t show the AR effect yet. Some issue with THREE js:
+            - THREE.WebGLRenderer: EXT_texture_filter_anisotropic extension not supported.
+            - But this error only shows on mobile.
+        - Try again with exactly the same dependencies as in the package.json file of the example
+            - No difference
+        - Final try: copying package.json and package-lock.json file directly from the codesandbox example
+            - Still no AR
+        - Adding the yarn.lock file as well (even though I use npm?) and reinstalling node_modules
+            - Still nothing!
+- Trying to customise the exact code-sandbox example
+    - It works, but I do not know why
+    - What is the difference?
+    - Time to test out the working html example I had before!
+    - IT WORKS!
+        - I added the querystring logic to pick your message, model and target image, via react-router-dom
+        - I added my assets in the public folder
+        - I made a component where I could customise the model, text and target image of my AR message, by just passing it through the properties of my AR component.
+        - Made sure the ratio of the overlay image is adjusted, based on the image you choose.
+
+### Starting over with AR.js
+
+Just like I did with mindAR, I would like to start over with a simple AR.js example in plain html. So, let’s go back to the documentation of AR.js.
+
+[https://ar-js-org.github.io/AR.js-Docs/image-tracking/](https://ar-js-org.github.io/AR.js-Docs/image-tracking/) 
+
+- NFT = natural feature tracking, gives option to uses full images instead of (Hiro) markers/bar-codes.
+- [https://carnaux.github.io/NFT-Marker-Creator/#/](https://carnaux.github.io/NFT-Marker-Creator/#/)
+    - link to create NFT markers from your own images
+    - restrictions: image needs to be square
+    - generates .fset, .fset3, .iset files
+- Basic html example from documentation does not work
+    - device:error WebXR session support error: Cannot read properties of null (reading 'hasLoaded')
+- Codebox examples do also not work for me.
+
+### Trying marker based with AR.js
+
+[https://ar-js-org.github.io/AR.js-Docs/marker-based/](https://ar-js-org.github.io/AR.js-Docs/marker-based/)
+
+The nft image tracking does not seem to work for me, but since I had 1 working example with the hiro marker, I will see if this is still an option in plain html.
+
+- The marker example does work ([https://github.com/AR-js-org/AR.js#-marker-based-example](https://github.com/AR-js-org/AR.js#-marker-based-example)) with the preset hiro marker and my own gltf model.
+- Does it work this time with my own marker?
+    - Let’s try with my own custom markers. I used the AR.js [marker generator](https://ar-js-org.github.io/AR.js/three.js/examples/marker-training/examples/generator.html) for this, from the documentation. 
+    
+    <img width="672" alt="image" src="https://user-images.githubusercontent.com/91590248/214064021-58972f62-5eb5-46a4-9dd3-d73b1d68e1b0.png">
+    
+    - I made multiple markers to test out. These ones did not work:
+
+<img width="716" alt="image" src="https://user-images.githubusercontent.com/91590248/214064206-cb0e217a-338d-4775-8a1f-c689810652d4.png">
+
+
+These ones worked:
+
+<img width="772" alt="image" src="https://user-images.githubusercontent.com/91590248/214064251-b546fc54-a0ca-4a1f-9bab-d3ca7ae61762.png">
+
+It seems the thickness of the border plays the biggest role in whether the marker is recognised or not. It’s about .5 thickness ratio.
+
+<img width="705" alt="image" src="https://user-images.githubusercontent.com/91590248/214064310-98b532f2-7a6f-4469-8155-31031c95c948.png">
+
+But, the contrast also seems to matter. These markers did not work, despite the .5 border ratio:
+
+<img width="643" alt="image" src="https://user-images.githubusercontent.com/91590248/214064441-7caf81fb-88b8-4c93-9a91-a1770e72d6c8.png">
