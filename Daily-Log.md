@@ -1735,3 +1735,122 @@ But, the contrast also seems to matter. These markers did not work, despite the 
 
 
 NOTE: I did notice a small syntax difference in AR.js vs mindAR: the default rotation settings differ with 90 degrees. I had to rotate my model and text 90 degrees to get the parallel front-view that was default in mindAR.
+
+
+# Day 16 - 24/1/23
+
+## Day 16 - 24/1/23
+
+### Trying the marker tracking with AR.js in react
+
+As I got the plain html version to work with the marker tracking, I want to try again to get it to work in react (and Next.js).
+
+1. Separate create-react-app test
+    
+    First I will try to get the AR.js example I made in html into a new, separate create-react-app file and then I will try to implement it in my existing Next.js app.
+    
+    - Trying by myself
+        - Import npm package
+            - `npm install @ar-js-org/ar.js`
+        - Also need aframe package
+            
+            ```markdown
+            npm install aframe
+            ```
+            
+        - Using the html example from before.
+            - Error:
+                
+                <img width="1150" alt="image" src="https://user-images.githubusercontent.com/91590248/214324007-ff5e7a1d-18f6-4f13-8faf-28017fc13f7a.png">
+                
+                - I tried using different versions of packages, based on the small sample of examples I found, but the problem seems to be with the package itself, as the error occurs, even before using any of the components yet in my app. It gives an error just at the import statement itself…
+    
+    - Looking for some AR.js examples
+        - I needed to click through an issue mentioned on the AR.js github Readme and there click through again to find this github with some react examples with AR.js ( https://github.com/kalwalt/react-AR-experiments/)
+            - [https://github.com/kalwalt/react-AR-experiments/blob/master/react-arjs-example/src/ARjsComp.js](https://github.com/kalwalt/react-AR-experiments/blob/master/react-arjs-example/src/ARjsComp.js)
+                - they use an extra package ‘aframe-react’ to wrap the aframe components in.
+                - [https://www.npmjs.com/package/aframe-react](https://www.npmjs.com/package/aframe-react)
+                - Trying to use their version of arjs:
+                    - "arjs": "[https://github.com/AR-js-org/AR.js.git#595a5c1c7020d3dd46f7082f63b5b7cca6d376e3](https://github.com/AR-js-org/AR.js.git#595a5c1c7020d3dd46f7082f63b5b7cca6d376e3)"
+                    - Still an error:
+                        
+                        <img width="409" alt="image" src="https://user-images.githubusercontent.com/91590248/214324155-e0c3044a-a7f5-4764-a1d6-e465e8fd1e88.png">
+                        
+            - NOTE: you need to put all your assets in your public folder
+    
+2. Going back to the react wrapper I found previously
+
+Since working out my html AR.js example, I noticed that the custom markers need to be constructed in the right way in order for them to work. So, I thought it would be a good idea to go back to one of the first examples I tried with the react wrapper package for Ar.js (https://github.com/artcom/react-three-arjs), with a custom marker that I knew worked with my plain html example.
+
+And… It worked!
+
+But now, I need to see if I can still easily add the custom text and models, like from my example.
+
+- Adding gltf models
+    - I tried to add gltf models from the aframe package, but since the wrapper is based on three js, I get the following error:
+        
+        <img width="671" alt="image" src="https://user-images.githubusercontent.com/91590248/214324274-7317d81a-49fa-4a70-8cc3-242d98981eba.png">
+        
+        - Since I am now using a react wrapper for ar.js that works with the THREE js version of ar.js, I need to find the alternative in THREE js:
+            - How can I add a gltf model via three js?
+                - I looked into loading a model via react-three-fiber, as this library is based on it. I found this link: [https://docs.pmnd.rs/react-three-fiber/tutorials/loading-models](https://docs.pmnd.rs/react-three-fiber/tutorials/loading-models)
+                    - This seems to work:
+                        
+                        ```markdown
+                        const gltf = useLoader(GLTFLoader, "assets/models/Buggy0.gltf");
+                        ...
+                        <primitive object={gltf.scene}  />
+                        ```
+                        
+                    - Now I just need to scale and position it a bit
+                        
+                        ```
+                        <primitive
+                                  object={gltf.scene}
+                                  rotation={[-90, 0, 0]}
+                                  position={[-0.2, 0, 0.1]}
+                                  scale={[0.005, 0.005, 0.005]}
+                                />
+                        ```
+                        
+                    - The animation is also not there yet
+                        - https://github.com/pmndrs/react-three-fiber/issues/195
+                            - This is when your animation is built into your model
+                        - Can I make the animation myself in THREE js, like I had before in aframe? (animating the position
+                            - [https://threejs.org/docs/#manual/en/introduction/Animation-system](https://threejs.org/docs/#manual/en/introduction/Animation-system)
+                            - It should be possible, but requires some THREE js background
+- Adding a text element
+    - 3D text:
+        - [https://www.tutorialspoint.com/creating-3d-text-using-react-three-fiber](https://www.tutorialspoint.com/creating-3d-text-using-react-three-fiber)
+        - We need to extend:
+            - [https://stackoverflow.com/questions/71105484/react-three-fiber-creating-3d-text](https://stackoverflow.com/questions/71105484/react-three-fiber-creating-3d-text)
+            
+            ```
+            import { extend } from "@react-three/fiber";
+            import { TextGeometry } from "three/examples/jsm/geometries/TextGeometry";
+            ```
+            
+        - I need a font
+            - [https://en.threejs-university.com/2021/08/04/creating-text-with-three-js-json-fonts/](https://en.threejs-university.com/2021/08/04/creating-text-with-three-js-json-fonts/)
+            - [https://threejs.org/docs/#examples/en/geometries/TextGeometry](https://threejs.org/docs/#examples/en/geometries/TextGeometry)
+- Customising via query
+    - I made sure that this version of the web-app with marker tracking via ar.js via the react-three-arjs wrapper is done. So, you can choose a tracking image, your message text and choose a 3D model.
+    - The result can be found here:
+        
+        [https://passion-project-y4sr.vercel.app/](https://passion-project-y4sr.vercel.app/)
+        
+
+COACH MEETING 
+
+- Don’t loose too much time with AR.js anymore.
+- Blog is good. In the end, make a summary blogpost with all your conclusions, but you can reference to your more detailed blogposts, demos, more background.
+- Don’t loose sight of your research question.
+    - You can mention the change in marker vs nft
+    - Try to do native option as soon as possible
+- Make a planning for the coming days: you need to have enough time for your conclusion and presentation.
+    - For presentation: go through your process step by step, mention most important findings, conclusions in short. (15min + 5min Q&A)
+    - showcase video: Apparently there is also a showcase video. This is not a walkthrough, but more of a promo video.
+- Most important thing in the end: a nice blog with a summary of my findings, maybe post on medium
+- Focus on native vs web.
+- Next meeting: Thursday
+- Last meeting: very quick on Wednesday to go over presentation.
