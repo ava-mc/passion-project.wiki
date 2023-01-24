@@ -197,8 +197,44 @@ https://ava-mc.be/mindar-example/?model=1&image=0&message=this+is+my+message
 #### Back to react
 Hopeful, with my first decently working example in plain html, I figured the step to react again, would be not that difficult, but here I hit a wall again. I found 1 working sandbox example, but it was rather old, and trying to use the exact same structure in a new react project (via creat-react-app), gave the exact same errors as when I first tried making mindAR work with react. So, still some more work to do!
 
+## week 3
+### GOALS
+- Revisiting AR.js from the start (plain html and trying again with React)
+- Trying out AR in React Native.
+- Trying out one the paying webAR framework 8th wall, if I have time. 
+- Writing out summary of my findings in a short article.
 
-#### Short overview of this week
+### Reaching the limitations of mindAR in React
+I found only one working example of image tracking with mindAR in React on codesandbox. I tried to set up my own React project again from the start and follow what they did. I even went back to older version of packages, the same as was used in the example, but to no avail. I could not figure out how this older codesandbox example differed from the set-up of my own project. 
+
+So, as a last resort, I started from the codesandbox example, and was able to expand it with customisation of the AR content, via the querystring, in the same manner I would need in my full demo app.
+
+### Revisiting AR.js
+Just like with mindAR, I decided to try again with AR.js from the start. 
+
+#### NFT image tracking
+I wanted to start with looking back at the NFT image tracking, as this was the kind of image tracking I was interested in. However, even the given demo example from the documentation did not work for me. Nor did any live demos of other people. So, I figured there were some limitations for my device (both laptop and Android phone). 
+
+When quickly looking into the options for React, I did not even find any example that tried it out.
+
+#### Marker tracking
+As I had a working example for marking Tracking from before, with the preset Hiro marker, I decided to revisit this. The markers have way more limitations than the NFT image tracking, but at least this method seemed to work at all. 
+
+I started again in plain HTML. I quickly got the basic example to work again. So, I wanted to try with some custom markers. To create these markers, I could use a tool mentioned in the documentation: [marker generator](https://ar-js-org.github.io/AR.js/three.js/examples/marker-training/examples/generator.html). From playing around with some custom examples, I found that the markers have some big limitations. You need to construct your marker in just the right way, with the right border thickness (about 0.5 ratio border to image) and enough color contrast for your marker to be recognisable for AR.js. But, after getting some of my own markers to work, I could finally get a bit further with AR.js again.
+
+Thinking back to the first example I tried in React with marker tracking in AR.js, I figured the issue might have been that my custom markers were not created well enough. So, I went back to the example I made with the React wrapper package I had found for AR.js, based on three js: [react-three-arjs](https://github.com/artcom/react-three-arjs). And as it turned out, it worked! The issue had indeed been that my custom markers did not have the right properties. But, with the custom markers that I knew did work, I could work further on the example I had before. 
+
+The only difficulty from then on, was getting a bit more familiar with THREE.js and specifically react-three-fiber. Namely, the AR.js react wrapper I was working with, was based on react-three-fiber, so I needed to work out how to add some text and a gltf model to my AR system, just like you can do in the A-frame syntax. Apart from adding animations to my gltf model, this was achievable. If I had more time to figure out the Animations in THREE.js I am sure this could also have been added, but within my time frame and limited pre-requisite knowledge of THREE.js, I could not add any animations to my gltf model, like I was able to with mindAR in the Aframe version.
+
+In the end, I did end up with the first fully working example that I could implement in my existing Next js web app project, where you can create a custom message, by choosing a marker, a text message and a 3D model. The printable card can be downloaded and contains all the info in the QR code, and has the right marker image in the front of the card. 
+
+The result can be found here:
+
+https://passion-project-y4sr.vercel.app/
+
+
+
+### Short overview of some WebAR frameworks
 | features| mindAR | AR.js|
 |-----|-----|-----|
 | Web/native | web | web |
