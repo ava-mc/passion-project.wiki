@@ -28,7 +28,7 @@ As a student developer, I often depend on resources created by other developers,
 
 Specifically, I wanted to start experimenting with image tracking Augmented Reality (AR). So, instead of just delivering a single, fully fleshed out end-result, I made the research itself my project. The final result is exactly what you are reading right now: the summary of the findings I made along the way.
 
-Hopefully, this article can help as a guide for some other unexperienced developers when they want to dive into AR.
+Hopefully, this article can help as a guide for some other unexperienced developers when they want to dive into AR for the first time.
 
 PREREQUISITES & LIMITATIONS
 
