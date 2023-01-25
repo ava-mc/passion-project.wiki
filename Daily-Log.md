@@ -1854,3 +1854,334 @@ COACH MEETING
 - Focus on native vs web.
 - Next meeting: Thursday
 - Last meeting: very quick on Wednesday to go over presentation.
+
+
+## Day 17 - 25/1/23
+
+### Experimenting with native AR in React Native
+
+There are 2 important SDK’s for AR in native context:
+
+- ARKit for iOS
+    - [https://developer.apple.com/augmented-reality/arkit/](https://developer.apple.com/augmented-reality/arkit/)
+    - Documentation:
+        - [https://developer.apple.com/documentation/arkit/](https://developer.apple.com/documentation/arkit/)
+    - Problem: I don’t have an iOS device to test with, and a simulator does not have camera access.
+    - Device limitations:
+        - ARKit requires iOS 11.0 or later and an iOS device with an A9 or later processor
+        - you need to configure iOS privacy controls so the user can permit camera access for your app.
+        
+<img width="632" alt="image" src="https://user-images.githubusercontent.com/91590248/214701468-2e756716-9246-4adf-ae3b-f2291a8d098c.png">
+
+        
+        - Consent & privacy:
+            - ARKit automatically asks the user for permission for camera usage the first time your app runs an AR session.
+            - You need to display a message of why you are using the camera.
+            - For face tracking specifically: you need to specify what their face data will be used for.
+            - 
+
+- ARCore for Android
+    - [https://developers.google.com/ar](https://developers.google.com/ar)
+        - Devices:
+            - [https://developers.google.com/ar/devices](https://developers.google.com/ar/devices)
+                - the device must be running Android 7.0 or newer
+                - They provide a list with all the supported devices. My own Android is not on the list. They do mention that simulators can run it, only with the rear camera.
+                - It also even depends where you are from. For example, the Androids in China are different.
+                
+                
+<img width="950" alt="image" src="https://user-images.githubusercontent.com/91590248/214701774-eaa14f1b-347c-4588-be02-733f8000c1a8.png">
+
+                
+                - Some services are available for iOS devices (Only Cloud anchors and Augmented Faces)
+                    - The devices need to be ARKit compatible with iOS 11.0 or later
+        - 
+
+### Viro for React Native
+
+I found this library to work with React Native. However, I am using Expo to build my React Native project, and apparently there are some limitations:
+
+- [https://stackoverflow.com/questions/67476226/is-there-a-ar-library-that-is-available-to-use-with-expo-and-react-native](https://stackoverflow.com/questions/67476226/is-there-a-ar-library-that-is-available-to-use-with-expo-and-react-native)
+
+Something weird: when looking at article that reference to Viro React, the links do not work anymore. The main website of viromedia, is not being used anymore…
+
+START FROM SCRATCH
+
+- [https://arvrjourney.com/augmented-reality-with-react-native-15219f36e3f2](https://arvrjourney.com/augmented-reality-with-react-native-15219f36e3f2)
+    1. Need the following:
+        - Home Brew
+        - Node
+        - Watchman
+        - React Native CLI
+        - Viro React CLI
+    2. Create Viro project
+        - react-viro init myFirstARApp → Name of app needs to be alphanumeric apparently
+    3. Issues:
+        - Viro Media App:
+            - When trying out one of the built in project of the Viro Media app, I get the message that my device isn’t compatible, so I will not be able to use it to test out the AR. I will need a simulator for Android
+        - I don’t get a ngrok url, that is needed tot test my app.
+            - https://github.com/viromedia/viro/issues/432
+                - They suggest just closing session and trying again: this does not work
+                - They suggest to check the ngrok status → it stays on ‘reconnecting - x509: certificate signed by unknown authority’
+                    - [https://aps.autodesk.com/blog/how-fix-ngrok-reconnecting-x509-certificate-signed-unknown-authority](https://aps.autodesk.com/blog/how-fix-ngrok-reconnecting-x509-certificate-signed-unknown-authority)
+                - It changed to ‘ reconnecting - resolved [[tunnel.us.ngrok.com](http://tunnel.us.ngrok.com/)](http://tunnel.us.ngrok.com/) has no records’
+                    - https://github.com/inconshreveable/ngrok/issues/611
+                        - They think it might be linked to region: -region=eu
+                - It seems that there is a firewall blocking ngrok
+
+First I will make sure I can at least test it:
+
+### Setting up a Virtual Android Device
+
+[https://reactnative.dev/docs/0.68/environment-setup](https://reactnative.dev/docs/0.68/environment-setup) 
+
+1. Install Android Studio
+    
+    Already a problem: The Android Virtual Device is unavailable
+    
+    
+<img width="693" alt="image" src="https://user-images.githubusercontent.com/91590248/214701883-c80991ca-ae3c-4098-bece-acf99c5caf50.png">
+    
+    Trying this solution: [https://github.com/flutter/flutter/issues/118502#issuecomment-1383215722](https://github.com/flutter/flutter/issues/118502#issuecomment-1383215722) 
+    
+    - Still unavailable
+    
+    [https://www.reddit.com/r/AndroidStudio/comments/108axki/in_android_studio_setup_wizard_it_says_android/](https://www.reddit.com/r/AndroidStudio/comments/108axki/in_android_studio_setup_wizard_it_says_android/) 
+    
+    - Trying to just continue and see if I can install it later
+        
+        !
+<img width="693" alt="image" src="https://user-images.githubusercontent.com/91590248/214701938-048a6fff-6281-483e-97fa-c9f3631f9703.png">
+
+        
+    - Seems like the Android Emulator is installed, so let’s see if I can continue
+2. Install the right SDK Tools and Platforms
+3. Open your android folder in your React Native folder
+4. Create a new Android Device
+    - Pick a phone that should support ARCore
+5. Try to run the viro app I created on the Digital Android Device
+    - Immediately get an error:
+        
+        
+<img width="677" alt="image" src="https://user-images.githubusercontent.com/91590248/214702028-3d58b870-3707-4daa-b56b-0204606f254a.png">
+        
+
+- trying again: First start the app in my terminal and then run it again in the Android Studio
+
+### Starting from scratch with ViroReact
+
+Some weird things I already notice: the documentation page that articles often link to, is no longer in use. 
+
+- [https://alexandermgabriel.medium.com/developing-with-the-mysterious-viroreact-b977de3b5451](https://alexandermgabriel.medium.com/developing-with-the-mysterious-viroreact-b977de3b5451)
+    - Someone else described the process of using ViroReact and it does not seem that promising
+- https://github.com/ViroCommunity/viro
+    - On the Github of Viro, we find some more info. Hopefully, I can easily set up their starting project.
+    - There is a starter kit project.
+    - Finally found the new documentation!
+        - [https://viro-community.readme.io/docs/overview](https://viro-community.readme.io/docs/overview)
+        - Quick Start guide for Mac:
+            - [https://viro-community.readme.io/docs/quick-start-maclinux](https://viro-community.readme.io/docs/quick-start-maclinux)
+            - 
+
+### Trying the Quick Start Guide
+
+I finally found the quickstart guide I was looking for. Let’s try it out!
+
+[https://viro-community.readme.io/docs/quick-start-maclinux](https://viro-community.readme.io/docs/quick-start-maclinux)
+
+1. Homebrew, Node, Watchman
+2. React native cli, react viro cli
+3. The same step as before, asking to use the Viro Media App, but I don’t have that type of device. So, I want to use my Digital Android Device.
+    - I get an error again:
+        
+        ‘Could not compile settings file '/Users/avamc/OneDrive - Hogeschool West-Vlaanderen/personal-passion-project/ViroSample/android/settings.gradle’
+        
+        [https://stackoverflow.com/questions/58293436/could-not-compile-settings-gradle-react-native](https://stackoverflow.com/questions/58293436/could-not-compile-settings-gradle-react-native)
+        
+        - They say it might be because of multiple versions of JDK (Java Development Kit)
+        - But I checked and there is only 1 version: jdk-13.jdk
+
+UPDATE: [https://viro-community.readme.io/docs/set-up-android-studio-with-viroreact](https://viro-community.readme.io/docs/set-up-android-studio-with-viroreact) 
+
+According to the documentation, it is not currently possible to use an Android Emulator with Viro React
+
+### Testing Digital Android Device with my previous expo react native example
+
+Let’s see if there is still an issue here.
+
+- It seems to be working. I needed to open Android Studio manually for it to work. It downloaded the Expo Go app on the virtual device. But it is running very slowly. My computer can’t really handle it…
+
+### Trying again with a supported Android Device
+
+The Digital Android Device route seemed to be too heavy for my computer. Luckily, I was able to borrow a phone from a friend, that is on the list of ARCore supported devices (OnePlus 6T). 
+
+But the device has not been used in a while, so I will need to wait until the battery has loaded enough.
+
+### Viro React with a supported device
+
+Let’s try to continue with the Viro React Example now that I have an Android Device that should support ARCore.
+
+- Download the Viro Media App
+- Now I do get a ngrok link, but I get an error on my Android device when trying to open it in the Viro Media App
+    - I am guessing it has to do with the restrictions of eduroam
+        - I tried with my hotspot, still the same issue
+    - Error in log references to this issue:
+        - [https://github.com/facebook/react-native/issues/4968](https://github.com/facebook/react-native/issues/4968)
+        - It suggests this:
+            
+            To resolve try the following:
+            
+            1. Clear watchman watches: `watchman watch-del-all`.
+            2. Delete the `node_modules` folder: `rm -rf node_modules && npm install`.
+            3. Reset Metro Bundler cache: `rm -rf /tmp/metro-bundler-cache-*` or `npm start -- --reset-cache`.
+            4. Remove haste cache: `rm -rf /tmp/haste-map-react-native-packager-*`.
+        - couldn’t remove the cache…
+        - Looking up the issue specifically with this package: ‘react/jsx-runtime’
+            - [https://stackoverflow.com/questions/70485451/unable-to-resolve-module-react-jsx-runtime](https://stackoverflow.com/questions/70485451/unable-to-resolve-module-react-jsx-runtime)
+            - They suggest updating React version to the latest version
+            - This seemed to have solved the issue!
+
+### Customizing the Viro React Starter kit project
+
+Now that we finally get a working example with Viro React, let’s try to create our own AR functionalities with it!
+
+[https://viro-community.readme.io/docs/tutorial-ar](https://viro-community.readme.io/docs/tutorial-ar) 
+
+[https://viro-community.readme.io/docs/image-recognition](https://viro-community.readme.io/docs/image-recognition) 
+
+- According to them, you can use any png or jpg for your image recognition
+- [https://viro-community.readme.io/docs/viroartrackingtargets](https://viro-community.readme.io/docs/viroartrackingtargets)
+- What I noticed when looking at the App.js file: they are using the class component structure… This is not what I am used to. Will I be able to easily modify it? Maybe it is a better idea to start with a project from myself and then add Viro to it afterwards, so I can use the function component structure
+- 
+
+### Trying to incorporate Viro in an existing React Native (Expo) project
+
+I found an interesting link: maybe expo is still an option:
+
+[https://viro-community.readme.io/docs/integrating-with-expo](https://viro-community.readme.io/docs/integrating-with-expo) 
+
+1. Copy my react native demo app
+2. Install viro package
+    
+    npm install --save @viro-community/react-viro 
+    
+    → needed —legacy-peer-deps again
+    
+3. Add plugins section to app.json:
+    
+    "plugins": ["@viro-community/react-viro"] 
+    
+    Specifically for AR on Android:
+    
+    ```json
+    "plugins": [
+          [
+            "@viro-community/react-viro",
+            {
+              "androidXrMode": "AR"
+            }
+          ]
+        ]
+    ```
+    
+4. Configure Android AppManifest.xml
+    - Pre-build the android folder
+    - Change the manifest file
+5. To test: need Android studio to connect with a hardware device to automatically run my expo app on android
+    - [https://developer.android.com/studio/run/device#developer-device-options](https://developer.android.com/studio/run/device#developer-device-options)
+6. Try to run android build → gradle error
+    - Do I still need some more settings?
+        - [https://github.com/ViroCommunity/viro/blob/main/readmes/INSTALL_ANDROID.md#for-vr](https://github.com/ViroCommunity/viro/blob/main/readmes/INSTALL_ANDROID.md#for-vr)
+        - After checking, everything should be okay
+    - Looking up the error:
+        - [https://stackoverflow.com/questions/58952564/error-unable-to-determine-the-current-character-it-is-not-a-string-number-ar](https://stackoverflow.com/questions/58952564/error-unable-to-determine-the-current-character-it-is-not-a-string-number-ar)
+        - Trying to delete node_modules and npm install again
+        - It’s taking a while, but it seems to be doing something at least…
+            - Nope still an error:
+                - but a different one at least
+                - 
+
+### Trying again
+
+- I see now that I apparently read over an important step on an expo link:
+    - [https://docs.expo.dev/workflow/customizing/](https://docs.expo.dev/workflow/customizing/)
+    - We need to use development builds
+        - npm install -g eas-cli
+        - npx expo install expo-dev-client
+        - Create and install EAS builds
+            - eas build
+                - Need Expo account
+                - Select a platform: I will choose Android
+                - I’m waiting in the ‘Free Tier Queue’, which takes longer than the premium one…
+                - build failed…
+                - It happened at the install dependencies point
+                
+               
+<img width="572" alt="image" src="https://user-images.githubusercontent.com/91590248/214702153-78c47dd4-d3db-4444-a1eb-f65bcb74f966.png">
+
+
+                
+                - My guess: the dependencies of the packages → can I do the build with the ‘—legacy-peer-deps’
+                    - https://github.com/expo/eas-cli/issues/1545
+                    - Same people with this issue. I’m trying this suggestion:
+                        - You can add `.npmrc`with `legacy-peer-deps=true`
+                        - It already brings the build process further than it was before.
+                        - It is taking a really long time
+                        - A really long time….
+                        - Is that a good sign?
+                - Need to build again in the .apk format!!!!
+                    - So, let’s wait for this again…
+                    - It finally built, and I could finally install it on Android. But, there is an error:
+                        - [https://stackoverflow.com/questions/50530889/gradle-sync-failed-cause-compilesdkversion-is-not-specified](https://stackoverflow.com/questions/50530889/gradle-sync-failed-cause-compilesdkversion-is-not-specified)
+
+### Revisiting the ViroSample project
+
+I got stuck trying to get ViroReact working in my existing expo project. So, I decided to go back to the ViroSample project and see where I would end up.
+
+The project is written in a class component structure. However, to kind of circumvent this, I made my own AR component, and rendered that one inside their main component. 
+
+The image tracking is starting to work. And I even noticed that the images you can use as targets, can be just from a png or jpg, which gives the added option of having the user upload their own target image for tracking purposes. No pre-compiling is needed.
+
+GLTF is not possible, converting to GLB for 3D models, works.
+
+A positive note: when image is partly out of frame, the things you put on the image are still being shown, the tracking continues.
+
+Configuring the text, was too difficult for what it was.
+
+I added some customisation for my message in the Viro project. It took a while, but this was partly because of the class component structure I was not used to, the ViroSceneNAvigator object which was new to me, and just some React Native specifics, that differed a bit from Expo.
+
+### The result of today:
+
+[Viro-React-Experiment.mp4](https://user-images.githubusercontent.com/91590248/214702690-0f2e56b4-3a33-43a5-8188-b0be74ded9d9.mp4)
+
+
+
+
+### Experience of today: native AR
+
+Today was a frustrating day to say the least. And I want to say the following about my first experience with native AR
+
+- Developer experience:
+    
+    The overall experience as a developer working on a native AR application is a lot more restrictive. One of the biggest things I noticed, was the limitations for testing. Native AR is very dependent on your type of device, and sadly, the Android device I own for example, is not fit for ARCore. I tried setting up an Android Emulator. This in itself was a rather complicated task. Furthermore, the Viro React project I wanted to run, could not even work with an Emulator, which was mentioned in their documentation.
+    
+    iOS emulator does not allow for camera usage, so iOS testing without a device is also out of the question for me.
+    
+    Eventually, I managed to get my hands on an Android Device that does support ARCore. 
+    
+- Viro React specifics
+    - Once I finally had a supported Android Device, I was able to run the starting Viro React project via their Viro Media App. This has a built in VR and AR project. However, when I wanted to start customising it, the project structure is very overwhelming and it was written in the class component structure of React, which I am not experienced with.
+    - I found in the documentation that it should be possible to add Viro React to an existing Expo project. I am still in the process of figuring it out, but in general, it required a lot of extra steps. It also requires you to make development builds, outside of the expo set-up. This takes a long time to just be able to test it out on your device.
+    - Finally got some results starting from the Initial project from viro react
+        
+        What I noticed is that for the first time, no pre-processing of the image targets is needed. You can just use a png or jpg to use as image tracker.
+        
+    - Tracking continues out of frame!
+        - This is nice when you are still in close proximity to your image, but can behave weirdly, continuing to show the assets, even though the target image is nowhere to be seen anymore.
+    - 
+        
+        
+
+Category: Development process
+
+- test-ability → for native very difficult
+- for web: very easy
