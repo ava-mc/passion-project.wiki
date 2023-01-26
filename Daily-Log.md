@@ -2196,3 +2196,212 @@ Category: Development process
 
 - test-ability → for native very difficult
 - for web: very easy
+
+
+## Day 18 - 26/1/23
+
+## Trying to get Viro React working in a new expo project
+
+There is immediately a dependency tree conflict when installing Viro React in a new expo project.
+
+- I will use an older version of react-native, to match the version in viro-react.
+- I also needed to put a lower version of react
+- Now the viro react package can install without dependency issues
+- Now I do get a warning of expo that it might not work anymore, and indeed, the app is not viewable anymore in my Expo Go app.
+- So, let’s go back
+- Install viro with —legacy-peer-deps
+- Now let’s try to go to a development build of expo again, like mentioned in the docs of viro
+    - via eas
+    - Download the .apk file on android phone to see if it works.
+    - Same error as yesterday: ‘couldn’t find DSO to load: [libhermes.so](http://libhermes.so/)’
+    - Tried adding hermes as engine:
+        - [https://github.com/expo/expo/issues/18275](https://github.com/expo/expo/issues/18275)
+        - [https://docs.expo.dev/guides/using-hermes/](https://docs.expo.dev/guides/using-hermes/)
+        - Let’s try ‘eas update’ after adding
+        - Let’s try building again?
+        - Still doesn’t work and I am too unexperienced with app development to figure it out
+    
+
+### Overview of Viro React
+
+Wrote this out on the Project Overview page.
+
+- Less options for type of 3D model (only .obj & .glb)
+
+### Some native AR research
+
+I just wanted to see if I could find some explanations of why it might be a better AR performance on native:
+
+[https://www.agora.io/en/blog/comparing-web-ar-vs-native-ar/](https://www.agora.io/en/blog/comparing-web-ar-vs-native-ar/) 
+
+→ why it is probably smoother: native has access an ‘AR camera’ → it handles the augmentation on the Operating System level, while web renders it on top of OS, so you have some computational lag
+
+→ for apps you can beforehand limit who can install it → if device isn’t compatible, you can make sure they can’t download it, while with web you need to ‘disappoint’ them
+
+→ native is optimised with the OS
+
+basic testing app was +- 200MB to download…
+
+[https://www.framepush.com/2021/09/native-ar-versus-web-ar-which-is-for-me/](https://www.framepush.com/2021/09/native-ar-versus-web-ar-which-is-for-me/)
+
+- native runs on CPU
+- has access to all GPU
+- specific hardware functionalities from specific platforms
+
+[https://www.softwaretestinghelp.com/webar-vs-native-ar/](https://www.softwaretestinghelp.com/webar-vs-native-ar/)
+
+- Game engines (like Unity and Unreal) play big part in native AR
+- Unity: C#
+- 
+
+### Trying Unity tutorial?
+
+Since I have some time and space left, I want to try out an example in Unity. Since in most articles about AR development, it is mentioned that it started with the 3D game engines, like for example Unity. There seem to be 2 big players, Vuforia and AR Foundation. 
+
+- [https://www.codingninjas.com/codestudio/library/arcore-vs-arkit-vs-vuforia-vs-ar-foundation#:~:text=When it comes to Vuforia,necessary tools for industrial needs](https://www.codingninjas.com/codestudio/library/arcore-vs-arkit-vs-vuforia-vs-ar-foundation#:~:text=When%20it%20comes%20to%20Vuforia,necessary%20tools%20for%20industrial%20needs).
+    - Vuforia Engine = Software development Kit for making AR apps.
+        - Even works on some phone that do not support ARCore or ARKit, when it is not supported, it uses its own platform → would my phone work?
+        - core capabilities: object and image tracking
+        - 
+    - AR Foundation = cross platform framework to write AR functions once, and then construct them for iOS and Android with additional changes
+        - More of an interface to use, no AR functionality within itself
+    - 
+
+Tutorial on youtube by Playful Technology
+
+[https://www.youtube.com/watch?v=gpaq5bAjya8](https://www.youtube.com/watch?v=gpaq5bAjya8) 
+
+- Tutorial for ARFoundation
+- Self contained
+- Not dependent on Vuforia (3rd party) anymore
+- using native AR functionality provided by manufacturor
+- The tutorial works with the 2022 version of unity, so I will install 2022 version of Unity
+    - For Android: include Android build support
+    - Downloading takes a while and a lot of storage
+- Create a new AR core project
+    - Can’t open it
+    - Maybe it’s because of the Unity Hub version, there’s a new version available.
+    - Let’s try again and hope it works…
+    - Nope…
+    
+    
+<img width="683" alt="image" src="https://user-images.githubusercontent.com/91590248/214914989-14b5f2aa-a9f8-4b6e-a5b9-fea792d31cac.png">
+
+    
+    - People with the same issue:
+        - [https://forum.unity.com/threads/fail-to-open-project-from-unity-hub.812067/](https://forum.unity.com/threads/fail-to-open-project-from-unity-hub.812067/)
+- I will just try again. I signed into Unity now, maybe that was the problem…
+    - It’s doing something more already
+    - It opens!
+- Check and modify settings
+    - Edit > Project Settings
+        - XR-Plugin management
+            - In our case: targetting Android build
+- Apparently I made the new project with the 2020 version, where I could not select Android
+    - Try to convert to 2022 version… Maybe that was the issue before… Hopefully not…
+- It doesn’t work with converting, stays in 2020 version. So let’s try… again…
+
+- Let’s try with the 2020 version… And add the Android Build options…
+    - Let’s see where we get with this version
+    - Project Settings:
+        - Android: ArCore
+        - Initialise on startup
+    
+   <img width="699" alt="image" src="https://user-images.githubusercontent.com/91590248/214915216-4ae00eee-8437-4472-92b9-276aff2d9092.png">
+    
+    - ARCore specific:
+        - Require → when an app relies on AR, set it to required, if it is just an optional/additional part → optional
+            
+            <img width="639" alt="image" src="https://user-images.githubusercontent.com/91590248/214915486-4303d2c2-5735-47aa-847a-e52dc6a6eb54.png">
+            
+
+- Player settings:
+    - company name
+    - app name
+    - icons
+    - Graphics:
+        - remove OpenGLS2 → not supported in the future
+    - Minimum API Level 24
+        - Needed for ARCore
+    - Scripting backend: IL2CPP
+    - 64 bit build:
+        - ARMv7 and ARM64 (Required for Google Play)
+- Check packages
+    - Window > Package manager
+- Unity crashed….
+- Trying again
+    - Update packages to most current version
+- 
+
+It seems like it will take longer than I thought, so I will leave it for tomorrow. 
+
+### Small note
+
+Every time I search something about AR, even in native context, the first thing I see is an advertised Link for 8th wall, so I do still want to try it out and see what all the fuss is about…
+
+### Taking a quick look at 8th wall
+
+- [https://www.8thwall.com/](https://www.8thwall.com/)
+- Starting a free trial
+    - I do need to add my card info…
+- [https://www.8thwall.com/docs/](https://www.8thwall.com/docs/)
+    
+    “8th Wall enables developers to create, collaborate and publish WebAR experiences that run directly in a web browser.”
+    
+    - Javascript + WebGL
+    - Simultaneous Localization and Mapping (SLAM) engine, hyper-optimized for real-time Web AR on browsers
+    - World Tracking, Image Targets, and Face Effects
+    - 8th Wall Cloud Editor
+    - Built in hosting
+    - Can be integrated in
+        - Three js
+        - Aframe
+        - PlayCanvas
+        - Babylon js
+    - Requirements:
+        - **WebGL** (canvas.getContext('webgl') || canvas.getContext('webgl2'))
+        - **getUserMedia** (navigator.mediaDevices.getUserMedia)
+        - **deviceorientation** (window.DeviceOrientationEvent - only needed if SLAM is enabled)
+        - **Web-Assembly/WASM** (window.WebAssembly)
+        - https → for camera access
+    - 
+    
+    
+         <img width="1071" alt="image" src="https://user-images.githubusercontent.com/91590248/214915602-eeac3a87-2802-4cca-a0db-99110f8c9852.png">
+
+    
+
+[https://www.8thwall.com/docs/web/#quick-start-guide](https://www.8thwall.com/docs/web/#quick-start-guide)
+
+- Creating a work space
+- Activate public profile
+<img width="818" alt="image" src="https://user-images.githubusercontent.com/91590248/214915739-94d59276-17b4-40db-84f3-7f22bab8e68e.png">
+
+- start a new project
+    - Unlimited Demo projects possible
+    - commercial: need commercial license
+    - I will try the image target museum 8th wall template
+
+<img width="997" alt="image" src="https://user-images.githubusercontent.com/91590248/214915894-7a2bc1eb-56e5-4e74-8491-7ea4fde26218.png">
+
+        - clone the project
+        - Runs in a built in editor on 8th wall site (Cloud Editor)
+        - I have the feeling there is not enough storage on my laptop to run the example…
+- Can I incorporate 8th wall in an existing project?
+    - There is a React option: [https://www.8thwall.com/8thwall/react-app](https://www.8thwall.com/8thwall/react-app)
+    - But I feel like everything is in their own contained platform
+    - 
+- Github page with examples:
+    
+    [https://github.com/8thwall/web](https://github.com/8thwall/web)
+    
+- Documentation:
+    - very extensive
+    - a lot of templates and examples
+    - Own Cloud Editor
+    - Their own youtube video tutorials
+    - Very clear starting guide
+    - 
+- 
+
+Idea → Add devices range category to my current tables
