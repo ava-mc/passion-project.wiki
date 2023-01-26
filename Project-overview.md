@@ -239,7 +239,6 @@ https://passion-project-y4sr.vercel.app/
 [Receiver-react-arjs.mp4](https://user-images.githubusercontent.com/91590248/214335152-ce9cb44b-722d-42c3-820f-c1664ea07427.mp4)
 
 
-
 ### Short overview of some WebAR frameworks
 | features| mindAR | AR.js|
 |-----|-----|-----|
@@ -257,3 +256,44 @@ https://passion-project-y4sr.vercel.app/
 | AR accuracy | fairly accurate. Good enough for most projects. | Marker tracking was not great, but not bad. When tracking got lost, you needed to obstruct the camera for a second, as it would not re-register a marker, even-though it was perfectly back in camera view. With the react wrapper package, the tracking seems good enough. However, there are very strict limitations when making your own custom markers. |
 | Target images | You can use any image using their [compiler tool](https://hiukim.github.io/mind-ar-js-doc/tools/compile) | Marker tracking is very limited in the options. You need a thick border, the ratio of border to image really made a difference in my case. If I deviated too much from a 0.5 ratio of border to image, my custom marker did not work. It is also very contrast sensitive, if your colors lie too close to each other, your custom marker will also not be rocgnised. Nft should be more free for any type of image. They also provide a link for choosing good images for NFT and a image to nft converter. (https://github.com/Carnaux/NFT-Marker-Creator/wiki/Creating-good-markers) |
 | overall impression | Small, but promising. Even-though it is still limited in resources in community, I do see some great value with their easy html examples. I think for the small, unexperienced developers, this might be a great way to get a quick, substantial image tracking AR project up and running. However, if you have more complex use-cases, you can not rely on many resources or a big community, and since developers greatly depend on each other and on finding similar solved problems online, the reach stays limited. | So far a bit disappointed. I expected a lot more as the library comes up as the most-used free AR library at the moment. The more free NFT image tracking did not work in any form for me. Not in plain html and not in react. For the marker tracking, I did manage to implement AR.js via a react package based on the THREE js version of AR.js. However, the documentation and examples I found online for React and AR.js, were very limited. The aframe based version, did not work for me in react, only in plain html. |
+
+
+### First Experiments with native AR: Viro React
+First, I want to note that my experience with native app development exists out of the few experiments I did earlier in this project with React Native via Expo. So, the findings I made during my first experiment with the React Native AR framework Viro React, is to be seen through this lens. 
+
+[ViroReact](https://viro-community.readme.io/docs) is a platform to help build AR/VR applications in a cross-platform way via React Native. It was first owned by Viro Media, but became open source since 2019 and is now managed by the Viro community. This change has created some confusion regarding the documentation. You often find articles linking to documentation that does not exist anymore and you sometimes find contradicting information about the current state of things.
+
+#### Some general findings about native AR
+During the process of trying to figure out image tracking AR with ViroReact, I noticed the following things in general about native AR so far.
+
+- Device limitations
+
+  One of the biggest restrictions I found when trying to develop a native AR applications, was the strict limitations of the devices. You are dependent on devices that support ARKit (the AR framework for iOS) and ARCore (the AR framework of Android). In my own experience, this meant that I did not even own a device that this app would work on, and thus be able to test it on. There are some emulators, however, for iOS you can not emulate the camera usage, which is necessary for AR. I also tried to set-up a Virtual Android Device via Android Studio, but in my tries, it worked immensely slow on my laptop, when trying to run an app that did not even use camera yet. So on this front, native AR development is a much bigger hassle than web AR development, even separate from my native development experience so far. 
+
+- AR performance
+
+  A positive however, is that I found the resulting AR experience much more frictionless. The tracking is instant and continues even when the tracking image has gone out of the view of the camera. This is probably because of the direct access to the operating system of the phone and the device hardware, such as the camera, gyroscope, GPS, and so, which are needed for AR. 
+
+- Permissions
+
+   The permissions seem more strict, but the permissions only need to be accepted once, while in web AR, most browser will ask on every new visit. 
+
+#### My findings about ViroReact 
+This time, I had learned a bit from my previous mistakes, and wanted to start from the beginning. I wanted to follow a step-by-step guide to get a starting example demo working with ViroReact. However, like I mentioned before, because of the change from Viro Media to open source, many tutorial article link to a documentation site of Viro Media that does not exist anymore. But, from the [github page](https://github.com/ViroCommunity/viro), I was finally able to access the current documentation. 
+
+The documentation includes a starter kit quick start guide, which I found helpful. The set-up process was well explained and I quickly got their starting project set-up. They also provide a free Viro Media App, through which you can easily view and test your ViroReact project. However, this only provides a way to set-up a ViroReact project from scratch, in their set-up. This project was also written in the class component syntax of React, which I am not that familiar with. However, in the end, I was able to sufficiently customise the project to have the basic functionality I was looking for for my AR project. 
+
+The set-back happened when trying to integrate ViroReact in an existing project. On the official documentation, they mention that it is possible to integrate it in both existing expo and React Native CLI projects, but they do mention that it requires some manual steps, as you can not add it automatically yet. So, I followed the step-by-step guide to integrate it in an expo project, but it quickly became very complicated, and I could not manage to make it work for me. I realise this could also be because of my limited knowledge and experience with Expo and React Native in general. However, I could not find a one-for-all solution for people with the same problem and experience as me. The error messages sometimes suggest some trouble shooting, but even following these recommendations or suggestions from forums, I could not find a way to make it work in this time frame and level of experience. I mostly attribute this to the newly open-source change of the platform. I believe this makes it so that there are still issues, which they do mention on their documentation. However, I expected my issue to be a quite re-occurring one, so I expected to find a clear solution. I did notice that the react-native versions of the current Expo version does not match the version used in ViroReact. Furthermore, the last update to the integrating ViroReact into Expo guide on the ViroReact documentation happened 10 months ago. 
+
+The quality of the image tracking itself, I found very positive. There is no lagging, and most importantly, the quality really makes for an immersive experience? Namely, the AR effects you attach to the marker, continue even when the marker itself has gone out of frame. This gives the experience overall a very realistic feeling, as it really adds on top of your own reality and environment. 
+
+Another new positive: this is the first time where the tracking image did not need to be pre-processed in any way. You can just use a png or jpg asset. This opens up to the possibility of having the user be able to upload their own target image of choice. (I do note here, that you can't have an extra check whether the image is suited enough as a tracker, but I find this a detail).
+
+The syntax and structure of setting up an AR scene, is also very clear, and all the possible components are well-described in the documentation. The structure is quite similar to what I experienced so far in all my AR experiments. It follows the same general structure of a scene element, containing a marker, to which you add some elements, such as some text, a 3D model or some standard 3D geometries. There seemed to be quite some options as well. 
+
+OVERVIEW:
+
+| features| ViroReact | 
+|-----|-----|
+| Web/native | native | 
+| open source | Since 2019, first owned by Viro Media|
