@@ -309,3 +309,14 @@ OVERVIEW:
 | AR Accuracy | This is where ViroReact is at the top right now from what I tried out so far. The image tracking is very accurate with no visual lagging. And most impressive is the AR effects that continue without the image target staying in frame. This makes the whole experience more immersive and really plays into the realistic environment of the user. |
 | Target images | Works with just png, jpg, webp files. No pre-processing is needed, which gives more options. You do need to take into account the basics of chosing good images (resolution, contrast, recognisable features, ...). But we have the option in theory of using uploaded pictures for the user. More flexible without pre-processing. |
 | Overall impression | If you need a new, stand-alone native AR project, this definitely has some great options from the starting project. However, if you want to integrate it into an existing project, you would need much more experience than me, because their set-up guide does not help you enough for this. The AR tracking is well-done. But for the extra hassle compared to web AR and the restrictions of devices, both for reaching the public and testing throughout the development process, I would see if the extra performance is really worth it. |
+
+
+### Dipping my toes into Unity with AR Foundation
+During my very first research into AR for native, Unity came up a lot as a way to create an AR application, since it is a strong gaming engine for 3D games as well. 
+
+Despite my inexperience with Unity and C# in general, I still wanted to try to make a quick AR demo, so I could see how the AR image tracking compared to the other (both native and web) examples I tried.
+
+Because of the large Unity community, it did not take long before I found a youtube tutorial for exactly what I needed: AR Image tracking. It was a very well explained [tutorial](https://www.youtube.com/watch?v=gpaq5bAjya8) from Playful Technologies. It really explained it very well, step by step and the steps were actually not hard to follow at all. Even the C# needed for a basic example was understandable, just a new syntax for me.
+
+I did ran into some build issues, when trying to build for Android and I had some problems with a corrupted instalment of some Unity versions. 
+
