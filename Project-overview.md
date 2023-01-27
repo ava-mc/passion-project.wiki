@@ -318,5 +318,12 @@ Despite my inexperience with Unity and C# in general, I still wanted to try to m
 
 Because of the large Unity community, it did not take long before I found a youtube tutorial for exactly what I needed: AR Image tracking. It was a very well explained [tutorial](https://www.youtube.com/watch?v=gpaq5bAjya8) from Playful Technologies. It really explained it very well, step by step and the steps were actually not hard to follow at all. Even the C# needed for a basic example was understandable, just a new syntax for me.
 
-I did ran into some build issues, when trying to build for Android and I had some problems with a corrupted instalment of some Unity versions. 
+I did ran into some build issues, when trying to build for Android and I had some problems with a corrupted instalment of some Unity versions. This really took up a bigger portion of my time. The corrupt instalment fixing, took some ugly meddling with the package content of the installed app. The build problem came down to an issue with the default debug key, and was solved by creating a new key file.
+
+I finally got a working demo that I could test on my Android device. The image tracking itself was good. No particular lagging or flickering issues. However, the one thing that is a bit disappointing is that the 3D objects disappeared when the image was not being tracked anymore. This kind of breaks the effect of the immersive reality feeling that was there with the ViroReact example. 
+
+The overall experience with AR Foundation in Unity was positive. There is a template for AR projects. And the image tracking itself was very easy to set up. Just add the right components, create your target image library and via a relatively easy script, you can link certain objects to the right image via a Tracked Image Component. 
+
+#### Overview
+
 
