@@ -324,6 +324,28 @@ I finally got a working demo that I could test on my Android device. The image t
 
 The overall experience with AR Foundation in Unity was positive. There is a template for AR projects. And the image tracking itself was very easy to set up. Just add the right components, create your target image library and via a relatively easy script, you can link certain objects to the right image via a Tracked Image Component. 
 
-#### Overview
+AR Foundation is from Unity itself, which made for a seamless use inside the Unity editor itself. This is one of the only things I've tried out where the AR platform is provided by the makers of the platform you want to use it in. This shows in the lack of issues I had actually building it. (The build issues I've had were more to do with some other technicalities, not with the AR Foundation platform itself. )
+
+#### Overview: Unity AR Foundation
+"Unity's AR Foundation is a cross-platform framework that allows you to write augmented reality experiences once, then build for either Android or iOS devices without making any additional changes". ([AR Foundation]https://developers.google.com/ar/develop/unity-arf/getting-started-ar-foundation#:~:text=Unity's%20AR%20Foundation%20is%20a,via%20Unity's%20AR%20Foundation%20package.)
+
+
+| features| [Unity AR Foundation](https://unity.com/unity/features/arfoundation) | 
+|-----|-----|
+| Web/native | native | 
+| open source | No|
+| free | no |
+| github stars | NA |
+| Community | The Unity community in general is very big. I easily found a fitting tutorial on youtube for exactly what I needed. Unity has its own forum, that is often used. When I had issues myself, this is where I ultimately found the solutions. |
+| Documentation | The documentation of Unity is very extensive. The AR Foundation itself is rather limited, but that is because the building stones itself are clear. Everything you need is there, the different components that it offers, what they do... I also didn't really need them because of the very clear demo I found.
+| Ease of use | To set up a basic AR Image tracking scene, the set-up is very easy. The hardest part for me was Adding the C# script to add link the target images to your 3D assets in the right way. But this difficulty mostly stems from my inexperience with writing C# code. And since I had an easy tutorial to follow, it was not that hard to set up the basic image tracking demo. A lot of the construction consists of just adding the right type of item and component and linking them to each other or a script. And because of the larger community and available tutorials, I would say it is possible for starting developers. Though creating a more complex scene and structure might be more challenging, but this mostly comes down to general Unity knowledge, more than something AR specific. The easy thing is that you just set up the structure via the AR Foundation platform, and Unity automatically builds it for the chosen platform, without you needing to do any platform specific coding. |
+| Integration in other frameworks | Not really applicable here. But I do think that it would be easy to integrate an AR component in another Unity project. You just need to make sure you have added the right plug-ins that provide the AR functionalities itself. |
+| Dependencies | The AR Foundation package contains interfaces for AR features, but doesn't implement any AR features itself. To use AR Foundation on a target platform, you also need a separate provider plug-in package for that platform. This means for native AR, it needs ARKit and ARCore to be able to actually build an AR app. ([Google ARCore XR Plug-in](https://docs.unity3d.com/Packages/com.unity.xr.arcore@5.0/manual/index.html) on Android, [Apple ARKit XR Plug-in](https://docs.unity3d.com/Packages/com.unity.xr.arkit@5.0/manual/index.html) on iOS, [OpenXR Plug-in](https://docs.unity3d.com/Packages/com.unity.xr.openxr@1.5/manual/index.html) on HoloLens 2)|
+| Pre-required knowledge | I would say you do need some basic Unity and C# knowledge. However, to just achieve a very basic image tracking scene, the youtube tutorial was enough, despite my inexperience with both Unity and C#. I did have to dive a bit deeper to solve some build issues, but the answer was eventually found on the Unity forum. | 
+| AR features | Image tracking, face tracking, marker-less AR (plane detection), object detection, body tracking, ... But depends on your device. (https://docs.unity3d.com/Packages/com.unity.xr.arfoundation@5.0/manual/features/features.html) |
+| AR Accuracy | The tracking itself was among the better ones I could try. No real lagging, rather accurate. But, compared to Viro React, the AR elements disappear when image is not being tracked anymore. |
+| Target images | No pre-processing needed. Can be just a png or jpg that you load in your unity assets. Just add them to a Reference Library for XR specifically. |
+| Overall impression | Despite my lack of experience with Unity and native development in general, I could easily set up a basic AR project. I did have some build issues for Android, but this was because of Unity in general, but I did loose a lot of time trying to solve it. The widespread use of the platform did result in some easy tutorials being available, which made the process of setting up a basic project easy. AR effects in general were among the better once I've been able to try out. |
+
 
 
