@@ -2593,7 +2593,7 @@ Viro: also mention real world dimensions → might have made for better tracking
         - Needs library of images to track
         - Create in assets
             
-            ![Untitled](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/f06f7b21-74d9-4833-be1a-899b8abc2054/Untitled.png)
+            <img width="641" alt="image" src="https://user-images.githubusercontent.com/91590248/215142965-d366d1b1-83b7-41f5-b535-b1c9043b628d.png">
             
         - Add images to it (just jpg, png…)
         - You can specify the size to look for in the real world, will make detection a bit better
@@ -2619,7 +2619,7 @@ Viro: also mention real world dimensions → might have made for better tracking
                     - happens once when code first starts running
                     - Difference with start?
                         - [https://docs.unity3d.com/ScriptReference/MonoBehaviour.Start.html#:~:text=Start is called on the,not the script is enabled](https://docs.unity3d.com/ScriptReference/MonoBehaviour.Start.html#:~:text=Start%20is%20called%20on%20the,not%20the%20script%20is%20enabled).
-                        - Like the [[Awake](https://docs.unity3d.com/ScriptReference/MonoBehaviour.Awake.html)](https://docs.unity3d.com/ScriptReference/MonoBehaviour.[Awake](https://docs.unity3d.com/ScriptReference/MonoBehaviour.Awake.html).html) function, Start is called exactly once in the lifetime of the script. However, [Awake](https://docs.unity3d.com/ScriptReference/MonoBehaviour.Awake.html) is called when the script object is initialised, regardless of whether or not the script is enabled
+                        - Like the [Awake](https://docs.unity3d.com/ScriptReference/MonoBehaviour.Awake.html)function, Start is called exactly once in the lifetime of the script. However, Awake is called when the script object is initialised, regardless of whether or not the script is enabled
                 - OnEnable
                     - event listener for tracked image change event (on tracked image manager)
                         - when new image from references is detected in the scene
@@ -2655,7 +2655,7 @@ Viro: also mention real world dimensions → might have made for better tracking
 - Error while building…
     - A failure occurred while executing com.android.build.gradle.internal.tasks.Workers$ActionFacade See the Console for details.
     
-    ![Untitled](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/df4a9e95-2129-46c6-8a5b-a42b816d68bb/Untitled.png)
+    <img width="706" alt="image" src="https://user-images.githubusercontent.com/91590248/215143228-83a76fed-ecc3-4fb0-95b3-9a66d4f1b729.png">
     
     - [https://forum.unity.com/threads/a-failure-occurred-while-executing-com-android-build-gradle-internal-tasks-workers-actionfacade.958112/](https://forum.unity.com/threads/a-failure-occurred-while-executing-com-android-build-gradle-internal-tasks-workers-actionfacade.958112/)
     - Let’s start with trying turning it on and off again
