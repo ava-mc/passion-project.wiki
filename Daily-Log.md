@@ -2405,3 +2405,346 @@ Every time I search something about AR, even in native context, the first thing 
 - 
 
 Idea → Add devices range category to my current tables
+
+## Day 19 - 27/1/23
+
+### Unity Tutorial
+
+- Already in the setup:
+    - Light
+    - AR origin
+        - To map real world objects and virtual objects in the scene together
+        - other scripts:
+            - Plane manager, anchor manager, Raycast manager, anchor creator
+            - plane manager: detects horizontal or vertical surfaces → for marker less AR
+            - Raycast: determine intersection of those planes at certain distance
+            - Anchor: physical point in space tracked by app
+    - AR session
+        - script: manages overall lifecycle of AR application
+            - Needs to be attached to every object in your AR app
+            - 
+- For our app, we don’t need the plane, raycast, anchor, so we remove them. Only AR Session script.
+- Add new component:
+    - AR Tracked image manager:
+        - Needs library of images to track
+        - Create in assets
+            
+          
+            
+        - Add images to it (just jpg, png…)
+        - You can specify the size to look for in the real world, will make detection a bit better
+        - Drag image library to AR Image Tracker Manager
+        - Can add multiple images
+- Add script to add something when image is tracked
+    - Add component (in AR Session Origin)
+        - New script: PlaceTrackeImages
+            - Open in Visual Code
+            - Use AR Foundation engine and ARSubsystems engine
+            - Global variables
+                - reference to AR tracked image manager
+                - List of Gameobjects
+                    - Game object: bundled assets: model + maybe scripts that affect its behaviour
+                    - can be 2D texture to a quad, can be animation, 3D model, animated model
+                    - each element in array corresponds to one of the images in the reference library that is being tracked
+                    - give them the same name as the image being tracked
+                - Dictonary:
+                    - keyed array
+                    - of all of the prefabs created
+            - Functions
+                - Awake:
+                    - happens once when code first starts running
+                    - Difference with start?
+                        - [https://docs.unity3d.com/ScriptReference/MonoBehaviour.Start.html#:~:text=Start is called on the,not the script is enabled](https://docs.unity3d.com/ScriptReference/MonoBehaviour.Start.html#:~:text=Start%20is%20called%20on%20the,not%20the%20script%20is%20enabled).
+                        - Like the [[Awake](https://docs.unity3d.com/ScriptReference/MonoBehaviour.Awake.html)](https://docs.unity3d.com/ScriptReference/MonoBehaviour.[Awake](https://docs.unity3d.com/ScriptReference/MonoBehaviour.Awake.html).html) function, Start is called exactly once in the lifetime of the script. However, [Awake](https://docs.unity3d.com/ScriptReference/MonoBehaviour.Awake.html) is called when the script object is initialised, regardless of whether or not the script is enabled
+                - OnEnable
+                    - event listener for tracked image change event (on tracked image manager)
+                        - when new image from references is detected in the scene
+                        - or old one has left the scene
+                        - or moved
+                    - when event is enabled, we will attach our function that handles the change event (OnTrackedImageChanged)
+                - Disables
+                    - remove the event handler again
+                - OntrackedImageChanged
+                    - the event handler itself
+                    - When new image is detected:
+                        - loop through ‘added’ array from event arguments
+                            - look for corresponding Game object and if it has not been created (instantiated) yet, attach it to the tracked image and add it to our array of instantiated objects
+                    - When image is updated
+                        - set the prefab to the right tracking state
+                    - When item is removed, not able to be tracked anymore → left the scene completely
+                        - destroy the prefab and remove it from our array
+- Adding prefabs
+    - 1 per tracked image
+    - Assets > create > Prefab
+        - Double click to edit
+        - Add all kinds of content you want
+            - 3D model:
+                - 3D object
+                    - set the size it should have in the real world
+            - drag to array of prefabs
+- Deploy to phone and test it
+    - File > Build settings
+    - Android
+    - Add our scene
+    - Switch platform
+    - If connected with USB: build and run
+- Error while building…
+    - A failure occurred while executing com.android.build.gradle.internal.tasks.Workers$ActionFacade See the Console for details.
+    
+    ![Untitled](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/df4a9e95-2129-46c6-8a5b-a42b816d68bb/Untitled.png)
+    
+    - [https://forum.unity.com/threads/a-failure-occurred-while-executing-com-android-build-gradle-internal-tasks-workers-actionfacade.958112/](https://forum.unity.com/threads/a-failure-occurred-while-executing-com-android-build-gradle-internal-tasks-workers-actionfacade.958112/)
+    - Let’s start with trying turning it on and off again
+
+[https://stackoverflow.com/questions/69776130/how-to-fix-gradle-build-failed-on-unity](https://stackoverflow.com/questions/69776130/how-to-fix-gradle-build-failed-on-unity)
+
+Could be that I do not have ‘gradle’ installed on my computer, whatever it is…
+
+I’m wondering if that could have been the problem before with Viro React as well?
+
+References from Playful Technology:
+
+- [https://docs.unity3d.com/Packages/com.unity.xr.arfoundation@5.0/manual/index.html](https://docs.unity3d.com/Packages/com.unity.xr.arfoundation@5.0/manual/index.html)
+    - About ARFoundation
+- [https://gist.github.com/alastaira/92d790ed09330ea7a45e7c3a2a4d26e1](https://gist.github.com/alastaira/92d790ed09330ea7a45e7c3a2a4d26e1)
+    - github with the code of his project
+- [https://sourceforge.net/software/product/AR-Foundation/#:~:text=Q%3A How much does AR,starts at %24399 per year](https://sourceforge.net/software/product/AR-Foundation/#:~:text=Q%3A%20How%20much%20does%20AR,starts%20at%20%24399%20per%20year).
+- [https://developers.google.com/ar/develop/unity/android-11-build](https://developers.google.com/ar/develop/unity/android-11-build)
+
+Trying again with another version of unity
+
+### In the meantime: 8th wall
+
+While I am having some troubles with building for Unity and waiting for another version to download, I will look back at 8th wall.
+
+I noticed that chrome wouldn’t load the template in 8thWall’s Cloud Editor, so I tried it with Firefox and this works. I’ve had this issue before with in-browser web-editor elements in chrome not loading correctly (for example with expo). I’m not sure why.
+
+Looking into some of the templates of 8th wall, you can choose A-frame or three.js, and some others as well.
+
+Since I have made some experiments with the A-frame syntax and like the clarity of it, I will stick to this version. But it is nice to know I have some options.
+
+There is a template specifically for React, but I want to have a bit more control. I would like to work on my own project, and have it on my github, instead of working inside their editor.
+
+On their github, they try to explain how:
+
+[https://github.com/8thwall/web](https://github.com/8thwall/web)
+
+Another article (about babylon.js, but I’m guessing the principles will be the same)
+
+[https://medium.com/8th-wall/babylon-js-8th-wall-integration-the-full-tutorial-7ed6a56fa168](https://medium.com/8th-wall/babylon-js-8th-wall-integration-the-full-tutorial-7ed6a56fa168)
+
+It might be possible to add your own packages in the Cloud Editor:
+
+[https://www.8thwall.com/blog/post/89540744369/introducing-8th-wall-modules](https://www.8thwall.com/blog/post/89540744369/introducing-8th-wall-modules) 
+
+### Trying to solve Unity issues
+
+[https://forum.unity.com/threads/could-not-find-upm-executable-at-path.974862/](https://forum.unity.com/threads/could-not-find-upm-executable-at-path.974862/)
+
+- Trying a last time
+- At least the new version opens again
+- Now let’s see if it will finally build…
+    - Still same error…
+    - A failure occurred while executing com.android.build.gradle.internal.tasks.Workers$ActionFacade
+
+[https://stackoverflow.com/questions/70917420/unity-error-on-m1-mac-failed-to-read-key-from-keystore-invalid-keystore-for](https://stackoverflow.com/questions/70917420/unity-error-on-m1-mac-failed-to-read-key-from-keystore-invalid-keystore-for)
+
+Might be a problem with the debug keystore
+
+It finally worked when creating my own keystore…
+
+FINALLY
+
+Conclusions:
+
+- Tracking is rather good, no lagging. But, when image is done tracking, the 3D elements disappear as well.
+- Let’s see if this is because of my script?
+    - I tried 3 versions that could influence this according to me
+        - Inside the ‘removed’ tracked images event
+            1. Destroy the prefab
+            2. Do nothing
+            3. Set prefab to inactive
+    - All options had the same result: the 3D elements disappear completely when the image is not being tracked anymore.
+- Option to specify real world dimensions
+- 
+
+Viro: also mention real world dimensions → might have made for better tracking# Day 19 - 27/1/23
+
+## Day 19 - 27/1/23
+
+### Unity Tutorial
+
+- Already in the setup:
+    - Light
+    - AR origin
+        - To map real world objects and virtual objects in the scene together
+        - other scripts:
+            - Plane manager, anchor manager, Raycast manager, anchor creator
+            - plane manager: detects horizontal or vertical surfaces → for marker less AR
+            - Raycast: determine intersection of those planes at certain distance
+            - Anchor: physical point in space tracked by app
+    - AR session
+        - script: manages overall lifecycle of AR application
+            - Needs to be attached to every object in your AR app
+            - 
+- For our app, we don’t need the plane, raycast, anchor, so we remove them. Only AR Session script.
+- Add new component:
+    - AR Tracked image manager:
+        - Needs library of images to track
+        - Create in assets
+            
+            ![Untitled](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/f06f7b21-74d9-4833-be1a-899b8abc2054/Untitled.png)
+            
+        - Add images to it (just jpg, png…)
+        - You can specify the size to look for in the real world, will make detection a bit better
+        - Drag image library to AR Image Tracker Manager
+        - Can add multiple images
+- Add script to add something when image is tracked
+    - Add component (in AR Session Origin)
+        - New script: PlaceTrackeImages
+            - Open in Visual Code
+            - Use AR Foundation engine and ARSubsystems engine
+            - Global variables
+                - reference to AR tracked image manager
+                - List of Gameobjects
+                    - Game object: bundled assets: model + maybe scripts that affect its behaviour
+                    - can be 2D texture to a quad, can be animation, 3D model, animated model
+                    - each element in array corresponds to one of the images in the reference library that is being tracked
+                    - give them the same name as the image being tracked
+                - Dictonary:
+                    - keyed array
+                    - of all of the prefabs created
+            - Functions
+                - Awake:
+                    - happens once when code first starts running
+                    - Difference with start?
+                        - [https://docs.unity3d.com/ScriptReference/MonoBehaviour.Start.html#:~:text=Start is called on the,not the script is enabled](https://docs.unity3d.com/ScriptReference/MonoBehaviour.Start.html#:~:text=Start%20is%20called%20on%20the,not%20the%20script%20is%20enabled).
+                        - Like the [[Awake](https://docs.unity3d.com/ScriptReference/MonoBehaviour.Awake.html)](https://docs.unity3d.com/ScriptReference/MonoBehaviour.[Awake](https://docs.unity3d.com/ScriptReference/MonoBehaviour.Awake.html).html) function, Start is called exactly once in the lifetime of the script. However, [Awake](https://docs.unity3d.com/ScriptReference/MonoBehaviour.Awake.html) is called when the script object is initialised, regardless of whether or not the script is enabled
+                - OnEnable
+                    - event listener for tracked image change event (on tracked image manager)
+                        - when new image from references is detected in the scene
+                        - or old one has left the scene
+                        - or moved
+                    - when event is enabled, we will attach our function that handles the change event (OnTrackedImageChanged)
+                - Disables
+                    - remove the event handler again
+                - OntrackedImageChanged
+                    - the event handler itself
+                    - When new image is detected:
+                        - loop through ‘added’ array from event arguments
+                            - look for corresponding Game object and if it has not been created (instantiated) yet, attach it to the tracked image and add it to our array of instantiated objects
+                    - When image is updated
+                        - set the prefab to the right tracking state
+                    - When item is removed, not able to be tracked anymore → left the scene completely
+                        - destroy the prefab and remove it from our array
+- Adding prefabs
+    - 1 per tracked image
+    - Assets > create > Prefab
+        - Double click to edit
+        - Add all kinds of content you want
+            - 3D model:
+                - 3D object
+                    - set the size it should have in the real world
+            - drag to array of prefabs
+- Deploy to phone and test it
+    - File > Build settings
+    - Android
+    - Add our scene
+    - Switch platform
+    - If connected with USB: build and run
+- Error while building…
+    - A failure occurred while executing com.android.build.gradle.internal.tasks.Workers$ActionFacade See the Console for details.
+    
+    ![Untitled](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/df4a9e95-2129-46c6-8a5b-a42b816d68bb/Untitled.png)
+    
+    - [https://forum.unity.com/threads/a-failure-occurred-while-executing-com-android-build-gradle-internal-tasks-workers-actionfacade.958112/](https://forum.unity.com/threads/a-failure-occurred-while-executing-com-android-build-gradle-internal-tasks-workers-actionfacade.958112/)
+    - Let’s start with trying turning it on and off again
+
+[https://stackoverflow.com/questions/69776130/how-to-fix-gradle-build-failed-on-unity](https://stackoverflow.com/questions/69776130/how-to-fix-gradle-build-failed-on-unity)
+
+Could be that I do not have ‘gradle’ installed on my computer, whatever it is…
+
+I’m wondering if that could have been the problem before with Viro React as well?
+
+References from Playful Technology:
+
+- [https://docs.unity3d.com/Packages/com.unity.xr.arfoundation@5.0/manual/index.html](https://docs.unity3d.com/Packages/com.unity.xr.arfoundation@5.0/manual/index.html)
+    - About ARFoundation
+- [https://gist.github.com/alastaira/92d790ed09330ea7a45e7c3a2a4d26e1](https://gist.github.com/alastaira/92d790ed09330ea7a45e7c3a2a4d26e1)
+    - github with the code of his project
+- [https://sourceforge.net/software/product/AR-Foundation/#:~:text=Q%3A How much does AR,starts at %24399 per year](https://sourceforge.net/software/product/AR-Foundation/#:~:text=Q%3A%20How%20much%20does%20AR,starts%20at%20%24399%20per%20year).
+- [https://developers.google.com/ar/develop/unity/android-11-build](https://developers.google.com/ar/develop/unity/android-11-build)
+
+Trying again with another version of unity
+
+### In the meantime: 8th wall
+
+While I am having some troubles with building for Unity and waiting for another version to download, I will look back at 8th wall.
+
+I noticed that chrome wouldn’t load the template in 8thWall’s Cloud Editor, so I tried it with Firefox and this works. I’ve had this issue before with in-browser web-editor elements in chrome not loading correctly (for example with expo). I’m not sure why.
+
+Looking into some of the templates of 8th wall, you can choose A-frame or three.js, and some others as well.
+
+Since I have made some experiments with the A-frame syntax and like the clarity of it, I will stick to this version. But it is nice to know I have some options.
+
+There is a template specifically for React, but I want to have a bit more control. I would like to work on my own project, and have it on my github, instead of working inside their editor.
+
+On their github, they try to explain how:
+
+[https://github.com/8thwall/web](https://github.com/8thwall/web)
+
+Another article (about babylon.js, but I’m guessing the principles will be the same)
+
+[https://medium.com/8th-wall/babylon-js-8th-wall-integration-the-full-tutorial-7ed6a56fa168](https://medium.com/8th-wall/babylon-js-8th-wall-integration-the-full-tutorial-7ed6a56fa168)
+
+It might be possible to add your own packages in the Cloud Editor:
+
+[https://www.8thwall.com/blog/post/89540744369/introducing-8th-wall-modules](https://www.8thwall.com/blog/post/89540744369/introducing-8th-wall-modules) 
+
+### Trying to solve Unity issues
+
+[https://forum.unity.com/threads/could-not-find-upm-executable-at-path.974862/](https://forum.unity.com/threads/could-not-find-upm-executable-at-path.974862/)
+
+- Trying a last time
+- At least the new version opens again
+- Now let’s see if it will finally build…
+    - Still same error…
+    - A failure occurred while executing com.android.build.gradle.internal.tasks.Workers$ActionFacade
+
+[https://stackoverflow.com/questions/70917420/unity-error-on-m1-mac-failed-to-read-key-from-keystore-invalid-keystore-for](https://stackoverflow.com/questions/70917420/unity-error-on-m1-mac-failed-to-read-key-from-keystore-invalid-keystore-for)
+
+Might be a problem with the debug keystore
+
+It finally worked when creating my own keystore…
+
+FINALLY
+
+Conclusions:
+
+- Tracking is rather good, no lagging. But, when image is done tracking, the 3D elements disappear as well.
+- Let’s see if this is because of my script?
+    - I tried 3 versions that could influence this according to me
+        - Inside the ‘removed’ tracked images event
+            1. Destroy the prefab
+
+            
+<img width="619" alt="image" src="https://user-images.githubusercontent.com/91590248/215139678-a0495584-7199-4798-8796-4f4e9e8f0e28.png">
+
+
+            2. Do nothing
+            3. Set prefab to inactive
+      
+             
+<img width="619" alt="image" src="https://user-images.githubusercontent.com/91590248/215139319-ba35271f-7e46-4b92-bc9d-ab618e5bda9b.png">
+
+
+    - All options had the same result: the 3D elements disappear completely when the image is not being tracked anymore.
+- Option to specify real world dimensions
+- 
+
+Viro: also mention real world dimensions → might have made for better tracking
+
+
+### Video of Unity experiment
+
+[unity-ar-experiment.mp4]()
