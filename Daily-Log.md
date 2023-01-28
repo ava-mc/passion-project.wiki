@@ -2652,6 +2652,11 @@ Let’s try out a simple image tracking example
 
 <img width="707" alt="image" src="https://user-images.githubusercontent.com/91590248/215275358-9168bda8-76de-4219-b169-4e84cf6632f8.png">
 
+
+[8thwall-target-testing.mp4](https://user-images.githubusercontent.com/91590248/215276072-655c37e2-d41a-4c55-b3a3-992943ff1473.mp4)
+
+
+
 <img width="342" alt="image" src="https://user-images.githubusercontent.com/91590248/215275371-5c68f291-e20a-4c19-8a75-b6145a0c4a35.png">
 
 There's an option to 'auto' use targets: then you don't need to write anything in your code. You can just use the name. If you need more than 5 targets at once: you will need to add them explicitly in your code. (https://www.8thwall.com/docs/web/#changing-active-image-targets):
@@ -2670,22 +2675,36 @@ There's an option to 'auto' use targets: then you don't need to write anything i
 - Test: When trying out the same tracking images I used with mindAR, I notice a difference with different Android phone. Surprisingly, the issues were with the newer phone.
     - The mindAr example is also more difficult on the newer android, however it still tracks in some instances, while the 8th wall example doesn’t for some reason. Seems to me a bit of an autofocus problem.
         
-        !!!!!!!!!!!!ADD VIDEOS!!!!!!!!!!!
-        
-- One annoying thing: There are a lot of artibitrary ESLint rules, so if you copy from another JS file, you will get a lot of warnings (e.g. no semi-colon)
+#### Comparison videos:
+- Older Android:
+  - can find question mark target in the mindAR example: [mindAR-can-find-target-phone-2.mp4](https://user-images.githubusercontent.com/91590248/215276336-7f6bbd0b-31b3-421e-b059-186b81157909.mp4)
+  - can find question mark target in 8th wall example: [8thwall-can-find-target-phone-2.mp4](https://user-images.githubusercontent.com/91590248/215276306-5f68ec65-04e0-44ab-b082-b7b049869255.mp4)
+
+
+- Newer Android:
+  - can find question mark target in the mindAR example, but rather sketchy: [mindAR-sporadically-find-target.mp4](https://user-images.githubusercontent.com/91590248/215276410-37bd9d60-6208-427c-92a1-6712bdfad5ae.mp4)
+  - can't find question mark target in 8th wall example: [8thwall-cant-find-target.mp4](https://user-images.githubusercontent.com/91590248/215276605-21f068ba-b8d7-4763-9700-34aa2ead3548.mp4)
+
+- One annoying thing: There are a lot of artbitrary ESLint rules, so if you copy from another JS file, you will get a lot of warnings (e.g. no semi-colon)
 - All about the image targets:
     - [https://www.8thwall.com/docs/web/#image-targets](https://www.8thwall.com/docs/web/#image-targets)
 - Had some trouble with the customisation via query string:
     - Finally found this example: [https://www.8thwall.com/playground/url-params](https://www.8thwall.com/playground/url-params)
     - comes down to creating the elements, instead of accessing them afterwards…
 
-- Result of the basic demo with customisation via querystring:
+### Result of 8th wall image tracking demo with customisation via querystring:
 
 https://avamc.8thwall.app/image-tracking-basics/?message=this+will+be+your+message&model=3&image=0
 
 Tracking image to test:
 
 <img width="733" alt="image" src="https://user-images.githubusercontent.com/91590248/215275613-0ae4ebb7-77e9-4a86-876e-496d2317e4ac.png">
+
+
+https://user-images.githubusercontent.com/91590248/215275690-c1cf400e-8eb1-40eb-8e5c-0f021c9aa3d0.mp4
+
+
+
 
 ### Some conclusions about 8th wall so far:
 
@@ -2711,6 +2730,7 @@ devices: does not seem to work on desktop
 
 - If you need very basic: a-frame knowledge very limited, for more custom features, you need to rely on more knowledge.
 - Very extensive documentation, however, if you are stuck with a specific problem, you won’t find too much on the known public platforms, such as stackoverflow,…
+- hosting via their own platform
 
 Documentation
 
@@ -2726,6 +2746,10 @@ Ease of use
 - examples
 - cloud editor
 - Easy interface and structure, very customer minded
+
+Price:
+
+- Starts at 12$ a month
 - 
 
 8th wall pros: 
@@ -2734,4 +2758,101 @@ Ease of use
 - pro/con: self-contained platform
 - Cloud Editor has a lot of simplifying features, especially for adding image targets or previewing 3D models, with scale reference!.
 
+8th wall cons:
 
+- Very dependent on their system
+- Price
+
+
+### General thoughts/summary of ALL the frameworks I tested
+
+#### ViroReact
+
+PROS:
+
+- Best image tracking, no lagging
+- Immersive feeling: digital elements stay in environment, even when tracking image out of view.
+- image targets can be regular jpg/pngs
+- Free preview/testing app
+- Easy starting project
+
+CONS
+
+- Very limited devices
+- Hard to integrate in your own project
+    - Build problems
+    - No auto-linking for React Native
+- Difficult testing process as developer
+- Some outdated documentation links, contradictory info in referencing articles
+
+#### mindAR
+
+PROS:
+
+- simplest structure in plain html
+- easy and clear assisting scanning UI (preview image to track,…)
+- free
+- Almost no pre-required knowledge needed
+
+CONS:
+
+- precompiling of image targets
+- most lagging, least performant image tracking
+- Hard to integrate in other frameworks, such as react
+- Limited documentation, very few examples
+- Small community
+    - Very bad google-ability of problems
+
+#### AR.js
+
+PROS
+
+- free
+- only one I successfully integrated in React project
+- large open-source community
+
+CONS:
+
+- most limited image tracking
+    - with half image tracking already stops
+    - only markers worked for me → very strict image format
+    - preprocessing of images needed
+- Bad documentation, non-working example demos
+    - Confusing
+    - very limited
+
+#### Unity AR Foundation
+
+PROS
+
+- Easy tutorials
+- Large community
+- Owned by Unity itself
+- Google-ability of problems
+
+CONS:
+
+- limited devices
+- C#
+- Some build problems with Unity itself
+
+#### 8th wall
+
+PROS
+
+- Self-contained customer-aimed platform
+- Very extensive documentation
+    - Lots of tutorials
+    - templates
+- Very limited laggin
+- Easy to use editor
+    - Image target processor
+    - 3D model previewer
+
+CONS
+
+- Self-contained platform:
+    - more steps required to add to own set-up
+    - For more customisation, you need to understand more about their underlying structure and A-frame
+- Price
+- Target images more restricted than mindAR
