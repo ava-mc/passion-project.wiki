@@ -2856,3 +2856,19 @@ CONS
     - For more customisation, you need to understand more about their underlying structure and A-frame
 - Price
 - Target images more restricted than mindAR
+
+### Trying to incorporate into Next.js
+
+I believe the easiest way will be to use an i-frame to include another 8th wall based page in my existing project.
+
+[https://www.8thwall.com/8thwall/inline-ar](https://www.8thwall.com/8thwall/inline-ar)
+
+Local projects:
+
+[https://github.com/8thwall/web/tree/master/serve](https://github.com/8thwall/web/tree/master/serve) 
+
+Disappointment: [https://www.8thwall.com/docs/web/#start-a-new-project](https://www.8thwall.com/docs/web/#start-a-new-project)
+
+1. **Select Hosting Type** (Pro/Enterprise plans only): Decide up front if the project will be hosted by 8th Wall and developed using the 8th Wall Cloud Editor, or if you'll be self-hosting. This setting cannot be changed later. Self-hosting is only avilable to paid Pro/Enterprise workspaces. Self-hosting is not available to workspaces on Starter or Plus plans, or workspaces on the Pro plan during the free trial period.
+
+I can’t use self-hosting to try out my project locally.
