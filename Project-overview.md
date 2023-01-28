@@ -360,5 +360,138 @@ AR Foundation is from Unity itself, which made for a seamless use inside the Uni
 | Target images | No pre-processing needed. Can be just a png or jpg that you load in your unity assets. Just add them to a Reference Library for XR specifically. |
 | Overall impression | Despite my lack of experience with Unity and native development in general, I could easily set up a basic AR project. I did have some build issues for Android, but this was because of Unity in general, but I did loose a lot of time trying to solve it. The widespread use of the platform did result in some easy tutorials being available, which made the process of setting up a basic project easy. AR effects in general were among the better once I've been able to try out. |
 
+### 8th Wall
+[8th Wall](https://www.8thwall.com/) is the final AR framework I wanted to try out. It is a paying platform for webAR. Interestingly, almost every time I looked something up about AR, for example when I had a problem with another AR framework, both native and web, the first Google search result would almost always be an advertised link to 8th Wall. 
 
+8th Wall is a paying service. I could try it out on a free plan for 14 days. Being a paying service, 8th Wall is mostly self-contained: it has its own Documentation, template project, they work with their own Cloud Editor. You can also host your projects via them. This makes their whole set-up very customer focused, which can be beneficial for their clients. However, this does also mean that you will have to do some more effort to work with their AR features in your own local project set-up.
+
+The Cloud Editor itself was very easy to work with. You can start from some of their build in templates. They really have a lot of options for this, even categorised by which underlying framework you want to use (A-frame, THREE.js, babylon.js). The Editor itself has a very easy image target section where you can add png or jpgs and even choose object detection, where your image is put on a curved can or cone shaped object. There is also an option where you can preview the 3D model files you want to use, even seeing a reference frame for scaling purposes, so you can easily estimate relative dimensions to your other assets.
+
+The documentation is very extensive and clear. They really go through every step with you, from setting up your profile, making a new project, to more syntax and specific subjects. They also have their own youtube channel with tutorials and live learning sessions to help you. They are also very transparent about canceling your subscription.
+
+The testing and development process with the Cloud Editor was also helped with the easy phone testing option. Just by scanning a QR code, you could preview the app on your phone, with hot reloading. And you can 'land' changes and add comments to them (kind of like their built-in git system). 
+
+However, the self-contained nature of the platform, also made it limiting in some other ways. For example, if you needed some more difficult functionalities or custom features, you need some more insight into their background set-up. For example, I ran into some problems when wanting to add some logic through my own script. However, because of a lack of control of how and in which order they load in scripts, you could not easily access and manipulate the DOM for example. Something else small that bothered me as well, there were very restricting arbitrary ESLint rules, such as no semicolon, no double quote usage, which was annoying when copying code from another JS file.
+
+The image tracking itself was rather smooth, limited lagging. However, compared to mindAR for example, it had some more issues with detecting some of my own target images. The peculiar thing was that the issues occurred on a newer phone. You can see the tracking issues in these comparative videos:
+
+- Older Android:
+
+   - can find question mark target in the mindAR example: [mindAR-can-find-target-phone-2.mp4](https://user-images.githubusercontent.com/91590248/215276336-7f6bbd0b-31b3-421e-b059-186b81157909.mp4)
+   - can find question mark target in 8th wall example: [8thwall-can-find-target-phone-2.mp4](https://user-images.githubusercontent.com/91590248/215276306-5f68ec65-04e0-44ab-b082-b7b049869255.mp4)
+
+- Newer Android:
+
+   - can find question mark target in the mindAR example, but rather sketchy: [mindAR-sporadically-find-target.mp4](https://user-images.githubusercontent.com/91590248/215276410-37bd9d60-6208-427c-92a1-6712bdfad5ae.mp4)
+   - can't find question mark target in 8th wall example: [8thwall-cant-find-target.mp4](https://user-images.githubusercontent.com/91590248/215276605-21f068ba-b8d7-4763-9700-34aa2ead3548.mp4)
+
+There were also some restrictions in the shape of your tracking images. They have a fixed ratio for your image. you can only choose the orientation. However, they do add object tracking as well.
+
+#### General 8th wall demo via querystring:
+https://avamc.8thwall.app/image-tracking-basics/?message=this+will+be+your+message&model=3&image=0
+
+Tracking image to test:
+
+<img width="733" alt="image" src="https://user-images.githubusercontent.com/91590248/215275613-0ae4ebb7-77e9-4a86-876e-496d2317e4ac.png">
+
+
+[8thwall-full-demo.mp4](https://user-images.githubusercontent.com/91590248/215275690-c1cf400e-8eb1-40eb-8e5c-0f021c9aa3d0.mp4)
+
+#### OVERVIEW: 8th Wall
+| 
+marker-less, image tracking, face tracking, occulus, world tracking, object tracking
+
+
+### General thoughts/summary of ALL the frameworks I tested
+
+#### ViroReact
+
+PROS:
+
+- Best image tracking, no lagging
+- Immersive feeling: digital elements stay in environment, even when tracking image out of view.
+- image targets can be regular jpg/pngs
+- Free preview/testing app
+- Easy starting project
+
+CONS
+
+- Very limited devices
+- Hard to integrate in your own project
+    - Build problems
+    - No auto-linking for React Native
+- Difficult testing process as developer
+- Some outdated documentation links, contradictory info in referencing articles
+
+#### mindAR
+
+PROS:
+
+- simplest structure in plain html
+- easy and clear assisting scanning UI (preview image to track,…)
+- free
+- Almost no pre-required knowledge needed
+
+CONS:
+
+- precompiling of image targets
+- most lagging, least performant image tracking
+- Hard to integrate in other frameworks, such as react
+- Limited documentation, very few examples
+- Small community
+    - Very bad google-ability of problems
+
+#### AR.js
+
+PROS
+
+- free
+- only one I successfully integrated in React project
+- large open-source community
+
+CONS:
+
+- most limited image tracking
+    - with half image tracking already stops
+    - only markers worked for me → very strict image format
+    - preprocessing of images needed
+- Bad documentation, non-working example demos
+    - Confusing
+    - very limited
+
+#### Unity AR Foundation
+
+PROS
+
+- Easy tutorials
+- Large community
+- Owned by Unity itself
+- Google-ability of problems
+
+CONS:
+
+- limited devices
+- C#
+- Some build problems with Unity itself
+
+#### 8th wall
+
+PROS
+
+- Self-contained customer-aimed platform
+- Very extensive documentation
+    - Lots of tutorials
+    - templates
+- Very limited laggin
+- Easy to use editor
+    - Image target processor
+    - 3D model previewer
+
+CONS
+
+- Self-contained platform:
+    - more steps required to add to own set-up
+    - For more customisation, you need to understand more about their underlying structure and A-frame
+- Price
+- Target images more restricted than mindAR
 
