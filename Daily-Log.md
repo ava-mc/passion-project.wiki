@@ -2587,5 +2587,151 @@ Viro: also mention real world dimensions → might have made for better tracking
 
 
 
+## Day 20 - 28/1/23
+
+### 8th wall
+
+Today, I want to try the following things with 8th wall:
+
+- Basic image tracking set-up
+- Use the React template in their Cloud Editor
+- Use 8th wall in my own local example
+
+1. Basic image tracking with 8th wall
+- There are a lot of templates ready to use
+- Cloud Editor makes project encompassed  whole.
+- Updating a template:
+    - just change body.html for the main content
+- Starting tutorial from the documentation:
+    - [https://www.youtube.com/watch?time_continue=3&v=-iAhNh_qD9I&embeds_euri=https%3A%2F%2Fwww.8thwall.com%2F&feature=emb_logo](https://www.youtube.com/watch?time_continue=3&v=-iAhNh_qD9I&embeds_euri=https%3A%2F%2Fwww.8thwall.com%2F&feature=emb_logo)
+    - Logs from testing on mobile device are visible on console of Editor
+    - Can preview 3D models in the editor and see scale
+    - head.html, app.js, body.html → loaded in this order
+    - hot reload connected devices
+    - built in ‘git’ system → landing changes, see what has changed and add comment
+    - When published: QR code → points to short link that stays the same, but the URL they redirect to can be modified at any point, so you can already share the QR code and make changes later
+    - still access to landed code after free trial ended
+    - slack community
+
+Let’s try out a simple image tracking example
+
+- Started from the ‘Endless image Targets template’ in A-frame
+- Basic structure
+    
+    <img width="241" alt="image" src="https://user-images.githubusercontent.com/91590248/215275287-25f1f2f3-f9c8-4b26-94f1-5baa2f7ebfe7.png">
+    
+    - head.html → add necessary packages
+    
+    ```markdown
+    <meta name="8thwall:renderer" content="aframe:1.1.0">
+    <meta name="8thwall:package" content="@8thwall.xrextras">
+    <meta name="8thwall:package" content="@8thwall.landing-page">
+    ```
+    
+    - app.js
+    
+    → register A-frame components
+    
+    - body.html
+    
+    → actual content
+    
+- there’s an image target section, where you can add your own targets
+    - Adding
+    - Easy viewing for testing
+    - Options for adding cans or cones as objects to track
+    - Gives tips about which image targets work best
+    
+    <img width="695" alt="image" src="https://user-images.githubusercontent.com/91590248/215275317-2ccb8321-61cb-4f46-aed9-5f59833dbd21.png">
+    
+
+<img width="645" alt="image" src="https://user-images.githubusercontent.com/91590248/215275342-0504be60-c64a-4f58-b654-d97b46c65c45.png">
+
+- Can’t really choose the dimension ratio
+- You can test them on the spot to make changes if needed
+
+<img width="707" alt="image" src="https://user-images.githubusercontent.com/91590248/215275358-9168bda8-76de-4219-b169-4e84cf6632f8.png">
+
+<img width="342" alt="image" src="https://user-images.githubusercontent.com/91590248/215275371-5c68f291-e20a-4c19-8a75-b6145a0c4a35.png">
+
+There's an option to 'auto' use targets: then you don't need to write anything in your code. You can just use the name. If you need more than 5 targets at once: you will need to add them explicitly in your code. (https://www.8thwall.com/docs/web/#changing-active-image-targets):
+
+<img width="700" alt="image" src="https://user-images.githubusercontent.com/91590248/215275556-47df0dc5-1ee3-49d3-bf8b-dc79c0bd321a.png">
+
+
+- Let’s try a more basic example of image-tracking
+    - Adding gltf models:
+        - Easy preview!
+        
+       <img width="678" alt="image" src="https://user-images.githubusercontent.com/91590248/215275584-1cc8351e-d8fd-4e6e-899c-0df95c0404e3.png">
+        
+    - creates a bundle out of the models assets that belong together
+
+- Test: When trying out the same tracking images I used with mindAR, I notice a difference with different Android phone. Surprisingly, the issues were with the newer phone.
+    - The mindAr example is also more difficult on the newer android, however it still tracks in some instances, while the 8th wall example doesn’t for some reason. Seems to me a bit of an autofocus problem.
+        
+        !!!!!!!!!!!!ADD VIDEOS!!!!!!!!!!!
+        
+- One annoying thing: There are a lot of artibitrary ESLint rules, so if you copy from another JS file, you will get a lot of warnings (e.g. no semi-colon)
+- All about the image targets:
+    - [https://www.8thwall.com/docs/web/#image-targets](https://www.8thwall.com/docs/web/#image-targets)
+- Had some trouble with the customisation via query string:
+    - Finally found this example: [https://www.8thwall.com/playground/url-params](https://www.8thwall.com/playground/url-params)
+    - comes down to creating the elements, instead of accessing them afterwards…
+
+- Result of the basic demo with customisation via querystring:
+
+https://avamc.8thwall.app/image-tracking-basics/?message=this+will+be+your+message&model=3&image=0
+
+Tracking image to test:
+
+<img width="733" alt="image" src="https://user-images.githubusercontent.com/91590248/215275613-0ae4ebb7-77e9-4a86-876e-496d2317e4ac.png">
+
+### Some conclusions about 8th wall so far:
+
+- Image tracking
+    - Image tracking itself is rather accurate
+    - There is a very easy image target adding UI in their cloud editor
+    - jpg and png uploads
+    - 8th wall processes them for you
+    - Some limits to amount of tracking images
+    - The ratio is fixed, so it will take part of an image. you can only choose portrait or landscape mode.
+    - The images itself need to be of enough quality. For example, compared to mindAR, the question mark image worked less good. On another phone, it did not track at all.
+    - tracking stops when image out of frame, objects disappear. No immersive effect, like with ViroReact.
+    - 
+- Prerequisite knowledge:
+    - Very simple templates can be used without too much pre-required knowledge
+    - You need some basic a-frame and/or three.js or babylon.js knowledge to really start creating your own thing
+
+devices: does not seem to work on desktop
+
+8th wall is a very self-contained framework
+
+→ can be nice, but sometimes it took a while if you wanted more custom functionalities
+
+- If you need very basic: a-frame knowledge very limited, for more custom features, you need to rely on more knowledge.
+- Very extensive documentation, however, if you are stuck with a specific problem, you won’t find too much on the known public platforms, such as stackoverflow,…
+
+Documentation
+
+- Extensive documentation page
+- youtube channel with a lot of tutorials
+    - [https://www.youtube.com/@8thWall/videos](https://www.youtube.com/@8thWall/videos)
+- A lot of starting templates to show the different possibilities
+- Cloud Editor
+
+Ease of use
+
+- tutorials
+- examples
+- cloud editor
+- Easy interface and structure, very customer minded
+- 
+
+8th wall pros: 
+
+- Very extensive documentation and very customer focused framework
+- pro/con: self-contained platform
+- Cloud Editor has a lot of simplifying features, especially for adding image targets or previewing 3D models, with scale reference!.
 
 
