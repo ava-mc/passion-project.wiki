@@ -291,7 +291,20 @@ Another new positive: this is the first time where the tracking image did not ne
 
 The syntax and structure of setting up an AR scene, is also very clear, and all the possible components are well-described in the documentation. The structure is quite similar to what I experienced so far in all my AR experiments. It follows the same general structure of a scene element, containing a marker, to which you add some elements, such as some text, a 3D model or some standard 3D geometries. There seemed to be quite some options as well. 
 
-OVERVIEW:
+#### Video comparison of image tracking mindAR vs AR.js vs ViroReact
+[Viro-React-Experiment.mp4](https://user-images.githubusercontent.com/91590248/214702690-0f2e56b4-3a33-43a5-8188-b0be74ded9d9.mp4)
+
+When I compare it to my previous webAR results, I do find that the tracking goes more smoothly and I noticed that the AR effects 'stay in place' even when the tracking image is only partly in view, or not in view of the camera at all. If the image is not in view yet, but the AR effects would in reality still be visible, due to their size, you would still see this. This provides a more immersive feeling of the AR.
+
+[comparison-arjs-markers.mp4](https://user-images.githubusercontent.com/91590248/214705277-77c5f420-5ea2-4b90-bf94-ccca5ea41b14.mp4)
+
+If you look at the tracking here, it is rather instant as well, put the AR effect disappear once the markers are half out of view.
+
+[comparison-mindAR.mp4](https://user-images.githubusercontent.com/91590248/214705492-6e8a59b0-d4ab-4233-9fcb-5ce7f1afd348.mp4)
+
+Looking back at mindAR, I feel like the tracking is still happening when the image is partly in view, but due to the lagging, it does not look smooth. All effects are also lost when the image is completely out of view.
+
+### OVERVIEW ViroReact
 
 | features| [ViroReact](https://github.com/ViroCommunity/viro) | 
 |-----|-----|
