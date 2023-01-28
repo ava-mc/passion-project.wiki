@@ -1737,7 +1737,6 @@ But, the contrast also seems to matter. These markers did not work, despite the 
 NOTE: I did notice a small syntax difference in AR.js vs mindAR: the default rotation settings differ with 90 degrees. I had to rotate my model and text 90 degrees to get the parallel front-view that was default in mindAR.
 
 
-# Day 16 - 24/1/23
 
 ## Day 16 - 24/1/23
 
