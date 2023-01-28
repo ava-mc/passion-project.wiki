@@ -398,9 +398,22 @@ Tracking image to test:
 [8thwall-full-demo.mp4](https://user-images.githubusercontent.com/91590248/215275690-c1cf400e-8eb1-40eb-8e5c-0f021c9aa3d0.mp4)
 
 #### OVERVIEW: 8th Wall
-| 
-marker-less, image tracking, face tracking, occulus, world tracking, object tracking
-
+| features | [8th Wall](https://www.8thwall.com/) |
+| --- | --- |
+| web/native | web |
+| open source | no |
+| free | no |
+| github stars | 409 |
+| Community | Around 5000 people on their slack page. 113 questions on Stackoverflow. In my experience, when I had a problem, I did not find a lot of people with the same one. From the 8th Wall platform itself, there is a lot of support. |
+| Documentation | Very extensive and clear documentation. They have their own youtube channel with tutorials. They have a lot of templates.  They have a github page to access the code locally (needs a key to use). They have their own Cloud Editor with a lot of built in features. |
+| Ease of use | As a starter, their Cloud Editor is very customer minded: an easy image target upload and process system. You can preview 3D models, with a relative scale system. They have a lot of easy starting templates and support a lot of different backgrounds (A-frame, THREE js, babylon). However, if your want some more custom features, their self-contained platform can be somewhat restrictive. If you want to do some more dofficult things, you can be hindered by lack of access to their underlying file handling system. And you need to fall back a lot more on general a-frame knowledge for example. Hosting can be done easily from their own platform. You need extra steps to deploy and work locally.|
+| Integration in other frameworks | They have one template base on React (create-react-app). In general, you can fork their github, to be able to work locally on a project. There is also an option to just integrate a specific page via i-frame into other projects. |
+| Dependency on other frameworks | A-frame, THREE.js, babylon.js |
+| Pre-required knowledge | Basic knowledge of THREE js or A-frame. The more you need to step away from their templates and structure, the more you will need to compensate with pre-existing knowledge of these other dependency-frameworks. However, their Cloud Editor system for adding target images and so on is made very self-explanatory. Using their basic templates, you do not need a lot of background knowledge. | 
+| AR Features | marker-less, image tracking, face tracking, occulus, world tracking, object tracking |
+| AR Accuracy | Least lagging among the web frameworks so far. Tracking itself is mostly accurate. Effects disappear when image is not tracked anymore. More dependent on quality of the images compared to mindAR. |
+| Target Images | There is a very easy upload and storage system for your target images in the Cloud Editor. Very clear upload process. You upload simple png or jpg files. Up to 5 images, you can auto load, which means you don't need any extra code, you can just refer to them by their name. However, the ratio is fixed, only orientation can be chosen. Image tracking on curved objects is also possible (e.g. cans and cones). |
+| overall impression | I get the appeal of the platform and I understand the pricing. Compared to the other web frameworks, I needed to do a lot less extra research to just get something to work. The cloud Editor is easy to use. However, you are constricted a lot to their platform. Deviation is possible, but requires more work. Ease of use is best among the web frameworks, however, I don't know if the price is compensated enough with the image tracking performance itself. |
 
 ### General thoughts/summary of ALL the frameworks I tested
 
@@ -495,3 +508,6 @@ CONS
 - Price
 - Target images more restricted than mindAR
 
+
+### Some tips from me 
+- Every AR framework I encountered was based on some way on A-frame or THREE.js. So, I would recommend looking into the basics of these frameworks if you want to start exploring the possibilities more. Most basic examples will be self-explanatory, especially for A-frame. However, if you do a minimal amount of customisation, you will at some point need to look into A-frame and/or THREE.js some more.
