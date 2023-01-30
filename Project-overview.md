@@ -339,6 +339,9 @@ The overall experience with AR Foundation in Unity was positive. There is a temp
 
 AR Foundation is from Unity itself, which made for a seamless use inside the Unity editor itself. This is one of the only things I've tried out where the AR platform is provided by the makers of the platform you want to use it in. This shows in the lack of issues I had actually building it. (The build issues I've had were more to do with some other technicalities, not with the AR Foundation platform itself. )
 
+#### Result
+[unity-ar-experiment.mp4](https://user-images.githubusercontent.com/91590248/215145276-9c3a782b-7f5d-49cb-9929-9299076ff765.mp4)
+
 #### Overview: Unity AR Foundation
 "Unity's AR Foundation is a cross-platform framework that allows you to write augmented reality experiences once, then build for either Android or iOS devices without making any additional changes". ([AR Foundation](https://developers.google.com/ar/develop/unity-arf/getting-started-ar-foundation#:~:text=Unity's%20AR%20Foundation%20is%20a,via%20Unity's%20AR%20Foundation%20package.)
 
