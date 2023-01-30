@@ -1,4 +1,10 @@
 # FINAL ARTICLE
+## Current draft
+The current draft of my article can be viewed here:
+https://medium.com/@ava.mirzaee.cheshmeh/859089cb3ab2
+
+## Draft notes for the article:
+
 ## What AR my options?
 
 ### - A comparison of web and native AR frameworks -
