@@ -5,7 +5,7 @@ Here is some info about what you can find on this blog:
 ## [Project Overview](https://github.com/ava-mc/passion-project/wiki/Project-overview)
 To add some structure, I added a Project Overview page. This acts as more of a summary of my project. So, it starts with my research question, my goals and deliverables. And then week per week, I add a sort of summary of what I planned to do, what I did, and if applicable, some interesting findings or problems I encountered. This is more or less a more written out summary of my daily log.
 
-##[Live demos and videos](https://github.com/ava-mc/passion-project/wiki/Live-demos-and-videos)
+## [Live demos and videos](https://github.com/ava-mc/passion-project/wiki/Live-demos-and-videos)
 This page contains videos, live demos and links to the project with the code for my most important demos in each of the AR frameworks I explored.
 
 ## [Daily Log](https://github.com/ava-mc/passion-project/wiki/Daily-Log)
