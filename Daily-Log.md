@@ -2872,3 +2872,16 @@ Disappointment: [https://www.8thwall.com/docs/web/#start-a-new-project](https://
 1. **Select Hosting Type** (Pro/Enterprise plans only): Decide up front if the project will be hosted by 8th Wall and developed using the 8th Wall Cloud Editor, or if you'll be self-hosting. This setting cannot be changed later. Self-hosting is only avilable to paid Pro/Enterprise workspaces. Self-hosting is not available to workspaces on Starter or Plus plans, or workspaces on the Pro plan during the free trial period.
 
 I can’t use self-hosting to try out my project locally.
+
+
+## Day 22 - 30/1/23
+
+Today I want to close off the research part and write the final article that I could possibly put on Medium.
+
+Things I will try to do today:
+
+- Write out the article
+- Add links
+- Write out some explanation on my github README to make the examples clear
+- Add demo links with target image
+- Add videos in structured way to blog
