@@ -2896,7 +2896,7 @@ Planning for today:
 - Finish up deliverables
 - Print out example cards
 - Coach meeting
-- Start working on showcase video
+- Creating showcase video
 
 Coach meeting
 
@@ -2905,3 +2905,8 @@ Coach meeting
 - Maybe add link to Devine site or your own portfolio.
 - Presentation is well-structured and clear. Maybe leave out live demos. Add them as a link in the end during Q&A.
 - Project has ended as a clear whole.
+
+Video is finished:
+
+[showcase_video.mp4](https://user-images.githubusercontent.com/91590248/215838680-18a23eb5-6bc7-4d99-adc7-55362185c01d.mp4)
+
