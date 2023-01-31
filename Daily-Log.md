@@ -2908,5 +2908,5 @@ Coach meeting
 
 Video is finished:
 
-[showcase_video.mp4](https://user-images.githubusercontent.com/91590248/215838680-18a23eb5-6bc7-4d99-adc7-55362185c01d.mp4)
+[showcase_video.mp4](https://user-images.githubusercontent.com/91590248/215843593-55648df2-9f52-430b-aae3-9aeef143602a.mp4)
 
