@@ -18,6 +18,9 @@ It is not very well written, but it is where I keep track of what I am doing, wh
 ## [AR FRAMEWORK COMPARISON TABLE](https://github.com/ava-mc/passion-project/wiki/AR-FRAMEWORK-COMPARISON-TABLE)
 This is a detailed table summarising the features I compared between the 5 AR frameworks I experimented with.
 
+## [Research Question](https://github.com/ava-mc/passion-project/wiki/Research-Question)
+The short description of my research question, the customer and my deliverables.
+
 ## [Brainstorming & Research](https://github.com/ava-mc/passion-project/wiki/Brainstorming-&-Research)
 This page is contains my summarised notes from my brainstorming phase, leading up to the start of my passion project. 
 So this contains my preliminary research and feedback, while coming up with the concept and research question for my personal passion project. This all dates from before the Winter Break.
