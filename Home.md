@@ -18,7 +18,7 @@ It is not very well written, but it is where I keep track of what I am doing, wh
 ## [AR FRAMEWORK COMPARISON TABLE](https://github.com/ava-mc/passion-project/wiki/AR-FRAMEWORK-COMPARISON-TABLE)
 This is a detailed table summarising the features I compared between the 5 AR frameworks I experimented with.
 
-## [Research Question](https://github.com/ava-mc/passion-project/wiki/Research-Question)
+## [My Research Question](https://github.com/ava-mc/passion-project/wiki/My-Research-Question)
 The short description of my research question, the customer and my deliverables.
 
 ## [Brainstorming & Research](https://github.com/ava-mc/passion-project/wiki/Brainstorming-&-Research)
