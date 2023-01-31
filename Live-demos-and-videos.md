@@ -96,7 +96,7 @@ I made an AR project for Android (ARCore), following this [youtube tutorial](htt
 [unity-ar-experiment.mp4](https://user-images.githubusercontent.com/91590248/215145276-9c3a782b-7f5d-49cb-9929-9299076ff765.mp4)
 
 ## Comparison videos mindAR vs AR.js vs ViroReact
-[Viro-React-Experiment.mp4](https://user-images.githubusercontent.com/91590248/214702690-0f2e56b4-3a33-43a5-8188-b0be74ded9d9.mp4)
+[viroreact-tracking-comparison.mp4](https://user-images.githubusercontent.com/91590248/215732849-cddff727-a7c4-4a81-967e-9f76ef56933a.mp4)
 
 When I compare it to my previous webAR results, I do find that the tracking goes more smoothly and I noticed that the AR effects 'stay in place' even when the tracking image is only partly in view, or not in view of the camera at all. If the image is not in view yet, but the AR effects would in reality still be visible, due to their size, you would still see this. This provides a more immersive feeling of the AR.
 
