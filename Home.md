@@ -1,6 +1,8 @@
 Welcome to the blog for my personal passion project!
 
 Here is some info about what you can find on this blog:
+## [Final Article](https://github.com/ava-mc/passion-project/wiki/Final-Article)
+For this project I also wrote a [Medium Article](https://medium.com/@ava.mirzaee.cheshmeh/what-ar-my-options-859089cb3ab2), to share a summary of my most important findings with other developers, who are looking for the best option for their AR image tracking project. You can find the link to the article, the full text and some draft notes over here.
 
 ## [Project Overview](https://github.com/ava-mc/passion-project/wiki/Project-overview)
 To add some structure, I added a Project Overview page. This acts as more of a summary of my project. So, it starts with my research question, my goals and deliverables. And then week per week, I add a sort of summary of what I planned to do, what I did, and if applicable, some interesting findings or problems I encountered. This is more or less a more written out summary of my daily log.
@@ -15,9 +17,6 @@ It is not very well written, but it is where I keep track of what I am doing, wh
 
 ## [AR FRAMEWORK COMPARISON TABLE](https://github.com/ava-mc/passion-project/wiki/AR-FRAMEWORK-COMPARISON-TABLE)
 This is a detailed table summarising the features I compared between the 5 AR frameworks I experimented with.
-
-## [Final Article Draft](https://github.com/ava-mc/passion-project/wiki/Final-Article-Draft)
-For this project I also wrote a Medium Article, sort of as a summary of my most important findings and message to other developers, who are looking for the best option for their AR image tracking project.
 
 ## [Brainstorming & Research](https://github.com/ava-mc/passion-project/wiki/Brainstorming-&-Research)
 This page is contains my summarised notes from my brainstorming phase, leading up to the start of my passion project. 
