@@ -2885,3 +2885,23 @@ Things I will try to do today:
 - Write out some explanation on my github README to make the examples clear
 - Add demo links with target image
 - Add videos in structured way to blog
+
+
+## Day 23 - 31/1/23
+
+Planning for today:
+
+- Finish Medium Article
+- Prepare presentation
+- Finish up deliverables
+- Print out example cards
+- Coach meeting
+- Start working on showcase video
+
+Coach meeting
+
+- Don’t undersell yourself in your Medium article.
+- Good structure of the article, good to add some humour sometimes.
+- Maybe add link to Devine site or your own portfolio.
+- Presentation is well-structured and clear. Maybe leave out live demos. Add them as a link in the end during Q&A.
+- Project has ended as a clear whole.
