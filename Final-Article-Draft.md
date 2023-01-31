@@ -1,21 +1,26 @@
 # FINAL ARTICLE
-## Current draft
-The current draft of my article can be viewed here:
+## Published Medium Article
+I wrote a Medium article about my findings:
 
-https://medium.com/@ava.mirzaee.cheshmeh/859089cb3ab2
+https://medium.com/@ava.mirzaee.cheshmeh/what-ar-my-options-859089cb3ab2
 
-https://battle-farmhouse-987.notion.site/FINAL-ARTICLE-TEXT-3a78b65990fe49a797b5a7a936b9dc41
 
 ## Full text
+# FINAL ARTICLE TEXT
+
 ### What AR my options?
 
 ### A comparison of image tracking in web and native AR frameworks -
 
+![https://cdn-images-1.medium.com/max/1600/1*_lUfov3SHoE5qmkABNFSUg.png](https://cdn-images-1.medium.com/max/1600/1*_lUfov3SHoE5qmkABNFSUg.png)
+
+Picture from one of my AR.js demo projects.
+
 As a student developer, I often depend on resources created by other developers, when diving into a new topic. So, for the final project in my development course, I wanted to try and return the favour.
 
-Specifically, I wanted to start experimenting with **image tracking in Augmented Reality** **(AR)**. So, instead of just delivering a single, fully fleshed out end-result, I made the research itself my project. The final result is exactly what you are reading right now: the **summary of the findings** I made along the way. Hopefully, this article can help as a guide for some other unexperienced developers when they want to dive into AR for the first time.
+Specifically, I wanted to start experimenting with **image tracking in Augmented Reality** **(AR)**. The final result is exactly what you are reading right now: the **summary of the findings** I made along the way. Hopefully, this article can help as a guide for other developers who want to dive into AR for the first time.
 
-***NOTE:** This article serves as a short summary of the findings I made during the 3,5 weeks I spent on this project. To read about this in more detail you can look at my [github wiki blog,](https://github.com/ava-mc/passion-project/wiki/Project-overview)or to look at the code of my demo projects, you can look on my [github repo](https://github.com/ava-mc/passion-project).*
+***NOTE:** This article serves as a short summary of the findings I made during the 3,5 weeks I spent on this project. To read about this in more detail you can look at my [github wiki blog,](https://github.com/ava-mc/passion-project/wiki/Project-overview) or to look at the code of my demo projects, you can look on my [github repo](https://github.com/ava-mc/passion-project).*
 
 ### **WHAT DID I ACTUALLY DO?**
 
@@ -32,7 +37,7 @@ Furthermore, in my preliminary research into the topic of AR, I found two import
 
 ### **BACKGROUND INFO**
 
-For context, I am a third year development student, with no prior experience with AR or native app development. I am most familiar with css, html and JavaScript and I have worked a lot with React before.
+For context, I am a third year [Devine](https://www.devine.be/) student majoring in development, with no prior experience with AR or native app development. I am most familiar with css, html and JavaScript and I have worked a lot with React before.
 
 Some new things I experimented with throughout this project are:
 
@@ -56,7 +61,7 @@ One of the benefits of going for a web-based solution over a native one is the e
 
 Native AR-based apps are very limited in which devices can run them. You do not have this same limitation for the web. If you have a device with a camera that can run a browser with webRTC and webGL support, you can use most AR web application.
 
-The limitations for native AR apps are much more restrictive. In general, it comes down to the support of the Android and iOS AR software development kits, ARCore and ARKit respectively. To know which devices specifically are supported, you can look [here for ARCore](https://developers.google.com/ar/devices#google_play_devices) and [here for ARKit](https://developer.apple.com/documentation/arkit/verifying_device_support_and_user_permission).The one benefit that native apps have in this regard over web-based applications, is the fact that for native apps, you can eliminate devices beforehand and make sure that your app can not even be downloaded by devices for which it won’t work, which makes sure that the person behind the screen does not get ‘disappointed’ by a message stating ‘Sorry, this will not work for your device’.
+The limitations for native AR apps are much more restrictive. In general, it comes down to the support of the Android and iOS AR software development kits, ARCore and ARKit respectively. To know which devices specifically are supported, you can look [here for ARCore](https://developers.google.com/ar/devices#google_play_devices) and [here for ARKit](https://developer.apple.com/documentation/arkit/verifying_device_support_and_user_permission).The one benefit that native apps have in this regard over web-based applications, is the fact that for native apps, you can eliminate devices beforehand and make sure that your app can not even be downloaded by devices for which it won’t work, which makes sure that the person behind the screen does not get ‘disappointed’ by a message stating *‘Sorry, this will not work for your device’.*
 
 ***3. Development experience***
 
@@ -76,17 +81,19 @@ Of course, there are a lot of other aspects that you can take into account for y
 
 ### **WHICH FRAMEWORK SHOULD I USE THEN?**
 
-If you really want to know which AR framework is right for you, I hope the following results can help you out. I compared the basic image tracking functionality of 5 frameworks in total, 3 web based ([MindAR](https://hiukim.github.io/mind-ar-js-doc/), [AR.js](https://ar-js-org.github.io/AR.js-Docs/#arjs-augmented-reality-on-the-web) and [8th wall](https://www.8thwall.com/) and 2 native solutions ([ViroReact](https://viro-community.readme.io/docs), [Unity’s AR Foundation](https://developers.google.com/ar/develop/unity-arf/getting-started-ar-foundation#:~:text=Unity%27s%20AR%20Foundation%20is%20a,via%20Unity%27s%20AR%20Foundation%20package.)). I hope these results can help you decide which option is best for you.
-
-***NOTE**: These results should be viewed within my own coding background (and especially lack of experience with native development) and the limited time frame I was working with.*
+If you really want to know which AR framework is right for you, I hope the following results can help you out. I compared the basic image tracking functionality of 5 frameworks in total: 3 web based ([MindAR](https://hiukim.github.io/mind-ar-js-doc/), [AR.js](https://ar-js-org.github.io/AR.js-Docs/#arjs-augmented-reality-on-the-web) and [8th wall](https://www.8thwall.com/) and 2 native solutions ([ViroReact](https://viro-community.readme.io/docs), [Unity’s AR Foundation](https://developers.google.com/ar/develop/unity-arf/getting-started-ar-foundation#:~:text=Unity%27s%20AR%20Foundation%20is%20a,via%20Unity%27s%20AR%20Foundation%20package.)). I hope these results can help you decide which option is best for you.
 
 ***WEB AR FRAMEWORKS***
 
-![https://cdn-images-1.medium.com/max/1600/1*NGIMOy7eSUpwehKRYE7zXQ.png](https://cdn-images-1.medium.com/max/1600/1*NGIMOy7eSUpwehKRYE7zXQ.png)
+![https://cdn-images-1.medium.com/max/1600/1*2p0eErKCXzLUSRqJEsJGRw.png](https://cdn-images-1.medium.com/max/1600/1*2p0eErKCXzLUSRqJEsJGRw.png)
+
+Comparison of web AR frameworks
 
 ***NATIVE AR FRAMEWORKS***
 
-![https://cdn-images-1.medium.com/max/1600/1*fnD1iL8ofLcE_G2-Q6_Tng.png](https://cdn-images-1.medium.com/max/1600/1*fnD1iL8ofLcE_G2-Q6_Tng.png)
+![https://cdn-images-1.medium.com/max/1600/1*fI3j55-AJpYjS3Iq1jaysw.png](https://cdn-images-1.medium.com/max/1600/1*fI3j55-AJpYjS3Iq1jaysw.png)
+
+Comparison of native AR frameworks
 
 For a more detailed comparison table, check out my [github wiki page](https://github.com/ava-mc/passion-project/wiki/AR-FRAMEWORK-COMPARISON-TABLE). If you are more interested in a quick look via videos, live demos or code, check out this [blog post](https://github.com/ava-mc/passion-project/wiki/Live-demos-and-videos).
 
@@ -96,20 +103,22 @@ If you don’t want to read my whole article and just want to know quickly what 
 
 ***WEB vs NATIVE***
 
-![https://cdn-images-1.medium.com/max/1600/1*tU3ACrkH2hwit6zH_-29nQ.png](https://cdn-images-1.medium.com/max/1600/1*tU3ACrkH2hwit6zH_-29nQ.png)
+![https://cdn-images-1.medium.com/max/1600/1*QQlC1lE__CMBJCRE7RGc9g.png](https://cdn-images-1.medium.com/max/1600/1*QQlC1lE__CMBJCRE7RGc9g.png)
 
-Web vs native AR pros and cons summary
+Web AR vs native AR comparison summary
 
 ### **SOME UNSOLICITED ADVICE FROM ME**
 
 To end, I would like to add some tips for other starting developers like me who would like to start exploring a development topic they haven’t tried before.
 
 - You will get stuck. Many times. Sometimes you will find a way out, and sometimes you will reach the limitations of your own knowledge or the framework itself. Or both.
-- Development is about more than performance. In the beginning, when I wanted to make a comparative analysis of AR technologies and frameworks, I assumed most of my findings would relate to the actual functionalities of the frameworks or the specifics of how well the image tracking worked and how fast. And while that is definitely a part of it, I found the ‘development experience’ just as important of a comparative factor. How easy is it to learn, given my own prerequisite knowledge, can you easily google a problem and find someone who explains it in a well-written Medium article for example? How is the documentation? Can I easily combine it with other frameworks I am used to working with? Those are all factors that are just as important to know if you are considering in which direction you want to go as a developer.
-- Don’t go too fast. To give myself some direction in the beginning, I worked on a small concept demo that incorporated AR image tracking in some way. So, in the beginning, I wanted to work too fast to get that AR functionality immediately embedded in my full example demo. However, this meant that I would often want to jump a few steps ahead. I needed to take a step back and first try out the very most basic examples I could find, and then work my way up to adding elements and seeing if I could incorporate it more easily in my project. Sometimes I was able to do this and sometimes I wasn’t.
-- Testing an AR application can become tricky, if you want to try it out with your own target images. It helps if you already know that your image can be tracked or recognised. If you are not sure of this, you will need to check sufficiently if the problem is caused by the target image itself not being recognised, or your AR functionalities not working correctly.
-- Almost all AR frameworks depend on [A-frame](https://aframe.io/docs/1.4.0/introduction/) and/or [THREE.js](https://threejs.org/docs/). So, having prior experience with these frameworks will be a big help. Though it is not necessary for all of the frameworks I tried out, just looking at the basics can save you some time.
+- Development is about more than performance. In the beginning, when I wanted to make a comparative analysis of AR technologies and frameworks, I assumed most of my findings would relate to the actual functionalities of the frameworks or the specifics of how well the image tracking worked and how fast. And while that is definitely a part of it, I found the ‘development experience’ just as important as a comparative factor.
+- Don’t go too fast. To give myself some direction in the beginning, I worked on a small concept demo that incorporated AR image tracking in some way. So, in the beginning, I wanted to work too fast to get that AR functionality immediately embedded in my full example demo. However, this meant that I would often want to jump a few steps ahead. I needed to take a step back and first try out the very most basic examples I could find, and then work my way up to adding elements and seeing whether I could incorporate it more easily in my project. Sometimes I was able to do this and sometimes I wasn’t.
+- Testing an AR application can become tricky if you want to try it out with your own target images. It helps if you already know that your image can be tracked or recognised. If you are not sure of this, you will need to check sufficiently if the problem is caused by the target image itself not being recognised, or your AR functionalities not working correctly.
+- Almost all web AR frameworks depend on [A-frame](https://aframe.io/docs/1.4.0/introduction/) and/or [THREE.js](https://threejs.org/docs/). So, having prior experience with these frameworks will be a big help. Though it is not necessary for all of the frameworks I tried out, just looking at the basics can save you some time.
 - At first, I thought that the result of my comparison would be ‘framework A is the best, because of reasons X, Y and Z, so use this one’. The reality is more nuanced. A comparative study mostly has the goal to get a clear overview of the differences and aspects of multiple frameworks, so that you can hand the tools to someone to make an informed decision of what is best suited for their specific case.
+
+I hope you enjoyed reading my first Medium article! If you want to, you can check out some of my other work over [here](https://ava-mc.be/).
 
 
 ## Draft notes for the article:
@@ -288,5 +297,3 @@ Web vs native
 - local storage
 - current ‘app’ culture (remove after a month)
 - 
-
-REFERENCES:
