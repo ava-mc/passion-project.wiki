@@ -6,7 +6,6 @@ https://medium.com/@ava.mirzaee.cheshmeh/what-ar-my-options-859089cb3ab2
 
 
 ## Full text
-# FINAL ARTICLE TEXT
 
 ### What AR my options?
 
