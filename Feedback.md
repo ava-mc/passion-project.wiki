@@ -102,3 +102,11 @@
 - Focus on native vs web.
 - Next meeting: Thursday
 - Last meeting: very quick on Wednesday to go over presentation.
+
+
+### Coach meeting - 31/1/23
+- Don’t undersell yourself in your Medium article.
+- Good structure of the article, good to add some humour sometimes.
+- Maybe add link to Devine site or your own portfolio.
+- Presentation is well-structured and clear. Maybe leave out live demos. Add them as a link in the end during Q&A.
+- Project has ended as a clear whole.
