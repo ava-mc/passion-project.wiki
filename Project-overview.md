@@ -67,15 +67,14 @@ I also made a shortlist from all the AR frameworks I came across, to limit mysel
 
 - 8th wall
 - AR js
-- Babylon.js + WebXR
+- mindAR
 
 ##### Native
 
-- ARCore (Android)
-- ARKit (iOS)
+- ViroReact (based on ARCore (Android) and ARKit (iOS) for React Native)
+- Unity AR Foundation
 
 Of course I will have to see how quickly I get the hang of these frameworks, to see how many of them I will actually be able to use in my demos. Minimally, I want to have 1 web example and 1 native example.
-
 
 ### Starting to set up the basic skeleton of my demos
 Instead of immediately starting to look into AR, I first want to set-up a basic skeleton for the demo app I want to make. This way, I can set-up all functionalities needed without the AR. I believe this will make the process of then implementing the AR functionalities easier.
