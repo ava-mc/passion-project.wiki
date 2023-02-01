@@ -20,7 +20,7 @@ Working example of using mindAR library in a plain html project.
   <img width="654" alt="image" src="https://user-images.githubusercontent.com/91590248/215572830-691e91db-3033-4ac9-82ea-d390a0cf4f41.png">
   
 - You can customise it via querystring:
-  - image: 0 or 1 (0 is lego.png, 1 question.png image in the [assets folder](https://github.com/ava-mc/passion-project/tree/main/html-mindAR-test/assets/img)).
+  - image: 0 or 1 (0 is lego.png, 1 is question.png image in the [assets folder](https://github.com/ava-mc/passion-project/tree/main/html-mindAR-test/assets/img)).
   - model: 0 or 1
   - message: any string
 
