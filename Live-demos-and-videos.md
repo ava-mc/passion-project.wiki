@@ -60,7 +60,9 @@ Experiment with web AR on 8th wall platform.
 I used the 14 day free trial offered by 8th wall, to experiment with the platform. In this trial, you are limited to working on their online Cloud Editor. So, the contents of this folder follow the set-up they use, where I copy pasted the code directly into files with the same name. 
 
 <img width="212" alt="image" src="https://user-images.githubusercontent.com/91590248/215566023-c7ce34e0-906e-44fd-8d97-ec04f61d737b.png">
+
 ### Live demo
+
 Live demo: https://avamc.8thwall.app/image-tracking-basics
 
 You can customise the visual AR effects via the query string.
