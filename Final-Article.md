@@ -120,7 +120,9 @@ To end, I would like to add some tips for other starting developers like me who 
 I hope you enjoyed reading my first Medium article! If you want to, you can check out some of my other work over [here](https://ava-mc.be/).
 
 
-## Draft notes for the article:
+----
+
+# Draft notes for the article:
 
 ## What AR my options?
 
