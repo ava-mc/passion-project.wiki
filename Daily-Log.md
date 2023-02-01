@@ -2908,5 +2908,8 @@ Coach meeting
 
 Video is finished:
 
-[showcase_video.mp4](https://user-images.githubusercontent.com/91590248/215843593-55648df2-9f52-430b-aae3-9aeef143602a.mp4)
+[showcase video](https://user-images.githubusercontent.com/91590248/216096946-e73622c7-c446-4b63-98db-6268221bade7.mp4)
 
+## Day 24 - 1/2/23
+
+The final day. Today I will just finalise my files to hand in and prepare my presentation for tomorrow.
