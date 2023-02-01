@@ -3,10 +3,10 @@ Welcome to the blog for my personal passion project!
 Here is some info about what you can find on this blog:
 
 ## [Project Overview](https://github.com/ava-mc/passion-project/wiki/Project-overview)
-To add some structure, I added a Project Overview page. This acts as more of a summary of my project. So, it starts with my research question, my goals and deliverables. And then week per week, I add a sort of summary of what I planned to do, what I did, and if applicable, some interesting findings or problems I encountered. This is more or less a more written out summary of my daily log.
+To add some structure, I added a Project Overview page. This acts as a detailed overview of the findings I made during this project. It starts with my research question, my goals and deliverables. And then week per week, I add a sort of summary of what I planned to do, what I did, and some interesting findings or problems I encountered.
 
 ## [Live demos and videos](https://github.com/ava-mc/passion-project/wiki/Live-demos-and-videos)
-This page contains videos, live demos and links to the project with the code for my most important demos in each of the AR frameworks I explored.
+This page contains videos, live demos and links to the folder with the code for my most important demos in each of the AR frameworks I explored.
 
 ## [Final Article](https://github.com/ava-mc/passion-project/wiki/Final-Article)
 For this project I also wrote a [Medium Article](https://medium.com/@ava.mirzaee.cheshmeh/what-ar-my-options-859089cb3ab2), to share a summary of my most important findings with other developers, who are looking for the best option for their AR image tracking project. You can find the link to the article, the full text and some draft notes over here.
